@@ -1,7 +1,8 @@
 # Pages CMS configuration (https://pagescms.org) — the online CMS for this site.
 # Generated from the same schema as the editor inside the site, so both edit the same files.
+# The site lives in the portfolio-site folder of this repository.
 media:
-  input: images
+  input: portfolio-site/images
   output: images
 settings:
   content:
@@ -10,7 +11,7 @@ content:
   - name: settings
     label: Settings
     type: file
-    path: content/settings.json
+    path: portfolio-site/content/settings.json
     format: json
     fields:
       - name: name
@@ -77,7 +78,7 @@ content:
   - name: home
     label: Home
     type: file
-    path: content/home.json
+    path: portfolio-site/content/home.json
     format: json
     fields:
       - name: strip
@@ -279,7 +280,7 @@ content:
   - name: projects
     label: Projects
     type: file
-    path: content/projects.json
+    path: portfolio-site/content/projects.json
     format: json
     fields:
       - name: projects
@@ -332,7 +333,7 @@ content:
   - name: playground
     label: Playground
     type: file
-    path: content/playground.json
+    path: portfolio-site/content/playground.json
     format: json
     fields:
       - name: design
@@ -388,7 +389,7 @@ content:
   - name: about
     label: About
     type: file
-    path: content/about.json
+    path: portfolio-site/content/about.json
     format: json
     fields:
       - name: photo
@@ -503,7 +504,7 @@ content:
   - name: images
     label: Page images
     type: file
-    path: content/images.json
+    path: portfolio-site/content/images.json
     format: json
     fields:
       - name: shot_cpd
@@ -557,7 +558,7 @@ content:
   - name: text-home
     label: Text · Home
     type: file
-    path: content/text/home.json
+    path: portfolio-site/content/text/home.json
     format: json
     fields:
       - name: home-1
@@ -641,7 +642,7 @@ content:
   - name: text-projects
     label: Text · Projects page
     type: file
-    path: content/text/projects.json
+    path: portfolio-site/content/text/projects.json
     format: json
     fields:
       - name: projects-1
@@ -665,7 +666,7 @@ content:
   - name: text-playground
     label: Text · Playground page
     type: file
-    path: content/text/playground.json
+    path: portfolio-site/content/text/playground.json
     format: json
     fields:
       - name: playground-1
@@ -692,7 +693,7 @@ content:
   - name: text-about
     label: Text · About page
     type: file
-    path: content/text/about.json
+    path: portfolio-site/content/text/about.json
     format: json
     fields:
       - name: about-1
@@ -770,7 +771,7 @@ content:
   - name: text-cp
     label: Text · Campus Pilot case study
     type: file
-    path: content/text/campus-pilot.json
+    path: portfolio-site/content/text/campus-pilot.json
     format: json
     fields:
       - name: cp-1
@@ -1100,7 +1101,7 @@ content:
   - name: text-dm
     label: Text · DigiMantra case study
     type: file
-    path: content/text/digimantra.json
+    path: portfolio-site/content/text/digimantra.json
     format: json
     fields:
       - name: dm-1
@@ -1358,7 +1359,7 @@ content:
   - name: text-footer
     label: Text · Footer
     type: file
-    path: content/text/footer.json
+    path: portfolio-site/content/text/footer.json
     format: json
     fields:
       - name: footer-1
