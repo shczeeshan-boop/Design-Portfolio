@@ -1686,14 +1686,14 @@ function restore(){let st=null;try{st=JSON.parse(sessionStorage.getItem('zs-pane
 /* ---------- GitHub: publish ---------- */
 const ghCfg=()=>{try{const c=JSON.parse(localStorage.getItem('zs-gh')||'null');return c&&c.owner&&c.repo&&c.token?c:null}catch(e){return null}};
 async function gh(method,path,body,cfg){const c=cfg||ghCfg(),base=`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}`;
- const url=path==null?base:`${base}/contents/${path.split('/').map(encodeURIComponent).join('/')}${method==='GET'?`?ref=${encodeURIComponent(c.branch||'main')}`:''}`;
+ const url=path==null?base:`${base}/contents/${((c.dir||'')+path).split('/').map(encodeURIComponent).join('/')}${method==='GET'?`?ref=${encodeURIComponent(c.branch||'main')}`:''}`;
  const r=await fetch(url,{method,cache:'no-store',headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
  if(method==='GET'&&r.status===404&&path!=null)return null;const j=await r.json().catch(()=>({}));
  if(!r.ok){const e=new Error(ghMsg(r.status,j.message));e.status=r.status;throw e}return j}
 const ghMsg=(s,m)=>s===401?'GitHub did not accept the token. It may have expired: create a new one and save it in Publishing settings.':s===403?'The token cannot write to this repository. Give it "Contents: Read and write" access to this repository.':s===404?'Repository or branch not found. Check the username, repository and branch in Publishing settings.':s===409?'GitHub reported a conflict. Try publishing again.':(m||'GitHub error '+s);
 const b64u=str=>{const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return btoa(s)};
 const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob((s||'').replace(/\s/g,'')),c=>c.charCodeAt(0)));
-const siteURL=c=>c.repo.toLowerCase()===(c.owner+'.github.io').toLowerCase()?`https://${c.owner}.github.io/`:`https://${c.owner}.github.io/${c.repo}/`;
+const siteURL=c=>/^https?:$/.test(location.protocol)?location.origin+location.pathname:(c.repo.toLowerCase()===(c.owner+'.github.io').toLowerCase()?`https://${c.owner}.github.io/`:`https://${c.owner}.github.io/${c.repo}/`);
 function dlg(html){const d=node(`<div class="ze ze-dlg" role="dialog" aria-modal="true"><div>${html}</div></div>`);document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)d.remove()});return d}
 function ghForm(onDone){const c=ghCfg()||{owner:'',repo:'',branch:'main',token:''};
  const d=dlg(`<h2>Connect GitHub</h2><p>Publishing saves your changes to the GitHub repository your site is hosted from. This is set up once per device.</p>
@@ -1710,9 +1710,11 @@ function ghForm(onDone){const c=ghCfg()||{owner:'',repo:'',branch:'main',token:'
   if(!v.owner||!v.repo||!v.token){msg.innerHTML='<div class="err">Fill in the username, repository and token.</div>';return}
   e.target.disabled=true;e.target.textContent='Checking…';
   try{const r=await gh('GET',null,null,v);if(r.permissions&&!r.permissions.push)throw new Error('This token can read the repository but not write to it. Set Contents to "Read and write".');
+   const tr=await fetch(`https://api.github.com/repos/${encodeURIComponent(v.owner)}/${encodeURIComponent(v.repo)}/git/trees/${encodeURIComponent(v.branch)}?recursive=1`,{cache:'no-store',headers:{Authorization:'Bearer '+v.token,Accept:'application/vnd.github+json'}}).then(x=>x.json()).catch(()=>({}));
+   const hits=(tr.tree||[]).map(x=>x.path).filter(p=>/(^|\/)content\/settings\.json$/.test(p)).sort((a,b)=>a.length-b.length);v.dir=hits.length?hits[0].replace(/content\/settings\.json$/,''):'';
    localStorage.setItem('zs-gh',JSON.stringify(v));d.remove();toast('GitHub connected');if(curSec==='publish')openSection('publish');onDone&&onDone()}
   catch(err){msg.innerHTML=`<div class="err">${esc(err.message)}</div>`;e.target.disabled=false;e.target.textContent='Test and save'}}}
-function ghSection(){const c=ghCfg();pBody.appendChild(node(`<div>${c?`<div class="ze-f"><span>Connected to</span><p class="ze-help" style="margin:0">${esc(c.owner)}/${esc(c.repo)} · branch ${esc(c.branch)}<br><a href="${siteURL(c)}" target="_blank" rel="noopener">${siteURL(c)}</a></p></div>`:'<p class="ze-help">Not connected yet. Connect GitHub to publish from this editor.</p>'}
+function ghSection(){const c=ghCfg();pBody.appendChild(node(`<div>${c?`<div class="ze-f"><span>Connected to</span><p class="ze-help" style="margin:0">${esc(c.owner)}/${esc(c.repo)} · branch ${esc(c.branch)}${c.dir?' · folder '+esc(c.dir.replace(/\/$/,'')):''}<br><a href="${siteURL(c)}" target="_blank" rel="noopener">${siteURL(c)}</a></p></div>`:'<p class="ze-help">Not connected yet. Connect GitHub to publish from this editor.</p>'}
  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ze-btn" data-a="gh">${c?'Change connection':'Connect GitHub'}</button>${c?'<button class="ze-btn ghost" data-a="forget">Forget token</button>':''}</div>
  <p class="ze-help" style="margin-top:18px">Prefer forms on any device? Your site also works with the free online CMS at <a href="https://app.pagescms.org" target="_blank" rel="noopener">app.pagescms.org</a>: sign in with GitHub and open this repository.</p></div>`));
  pBody.querySelector('[data-a=gh]').onclick=()=>ghForm();const f=pBody.querySelector('[data-a=forget]');if(f)f.onclick=()=>{localStorage.removeItem('zs-gh');openSection('publish');toast('Token removed from this device')}}
