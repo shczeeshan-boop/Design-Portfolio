@@ -1,0 +1,1408 @@
+# Pages CMS configuration (https://pagescms.org) — the online CMS for this site.
+# Generated from the same schema as the editor inside the site, so both edit the same files.
+media:
+  input: images
+  output: images
+settings:
+  content:
+    merge: true
+content:
+  - name: settings
+    label: Settings
+    type: file
+    path: content/settings.json
+    format: json
+    fields:
+      - name: name
+        label: Your name
+        type: string
+      - name: role
+        label: Role
+        type: string
+        description: Used in the browser tab title.
+      - name: location
+        label: Header subtitle
+        type: string
+        description: The small line under your name in the header, e.g. "Based in India".
+      - name: email
+        label: Email address
+        type: string
+        description: Used by every "Say hi" button, the copy buttons and the contact form.
+      - name: resume
+        label: Resume link
+        type: string
+        description: Google Drive or PDF link. Used by every Resume button.
+      - name: available
+        label: Open to work
+        type: boolean
+        description: Shows the green "Open to work" badges in the hero and footer.
+      - name: linkedin
+        label: LinkedIn URL
+        type: string
+      - name: behance
+        label: Behance URL
+        type: string
+      - name: instagram
+        label: Instagram URL
+        type: string
+      - name: x
+        label: X (Twitter) URL
+        type: string
+        description: Leave empty to hide the X icon in the footer.
+      - name: linkCampusPilotApp
+        label: Campus Pilot · live app link
+        type: string
+        description: Used by "Live web app" and "Open the live app".
+      - name: linkCampusPilotCase
+        label: Campus Pilot · Framer case study link
+        type: string
+      - name: linkDigiMantraSite
+        label: DigiMantra · website link
+        type: string
+      - name: linkDigiMantraCase
+        label: DigiMantra · Framer case study link
+        type: string
+      - name: linkPayEquity
+        label: Pay Equity · Behance link
+        type: string
+        description: Used in the footer.
+      - name: avatar
+        label: Avatar
+        type: image
+        description: Small round picture in the header and footer.
+      - name: seoDescription
+        label: Search description
+        type: text
+        description: The short text Google and link previews show.
+  - name: home
+    label: Home
+    type: file
+    path: content/home.json
+    format: json
+    fields:
+      - name: strip
+        label: Moving UI strip
+        type: object
+        description: The row of shots that slides under the hero. Mix portrait and landscape for rhythm.
+        fields:
+          - name: image
+            label: Image
+            type: image
+          - name: alt
+            label: Describe the image
+            type: string
+          - name: shape
+            label: Shape
+            type: select
+            options:
+              values:
+                - value: portrait
+                  label: Portrait (4:5)
+                - value: landscape
+                  label: Landscape (5:4)
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {alt}'
+      - name: selected
+        label: Selected work (home carousel)
+        type: object
+        fields:
+          - name: title
+            label: Title
+            type: string
+          - name: desc
+            label: One-line description
+            type: text
+          - name: tags
+            label: Tags line
+            type: string
+          - name: image
+            label: Cover image
+            type: image
+          - name: link
+            label: Link
+            type: string
+            description: 'A page on this site (like #/projects/campus-pilot) or a full web address (https://…).'
+          - name: color
+            label: Letter badge colour
+            type: string
+            description: 'Any CSS colour or gradient, e.g. #236df2 or linear-gradient(145deg,#1d4ed8,#0ea5a4).'
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {title}'
+      - name: live
+        label: Live projects list
+        type: object
+        fields:
+          - name: name
+            label: Name
+            type: string
+          - name: tags
+            label: Tags line
+            type: string
+          - name: domain
+            label: Address shown on the right
+            type: string
+            description: e.g. digimantra.com
+          - name: link
+            label: Link
+            type: string
+            description: 'A page on this site (like #/projects/campus-pilot) or a full web address (https://…).'
+          - name: preview
+            label: Hover preview image
+            type: image
+          - name: logo
+            label: Logo (optional)
+            type: image
+            description: Without a logo, the first letter is shown.
+          - name: color
+            label: Logo background
+            type: string
+            description: 'Any CSS colour or gradient, e.g. #236df2 or linear-gradient(145deg,#1d4ed8,#0ea5a4).'
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {name}'
+      - name: tools
+        label: Tools
+        type: object
+        fields:
+          - name: name
+            label: Name
+            type: string
+          - name: use
+            label: What you use it for
+            type: string
+          - name: logo
+            label: Built-in logo
+            type: select
+            options:
+              values:
+                - value: figma
+                  label: Figma
+                - value: framer
+                  label: Framer
+                - value: google-aistudio
+                  label: Google AI Studio
+                - value: adobe-illustrator
+                  label: Illustrator
+                - value: adobe-photoshop
+                  label: Photoshop
+                - value: notion-icon
+                  label: Notion
+                - value: openai-icon
+                  label: ChatGPT
+                - value: none
+                  label: None (use the uploaded icon)
+          - name: icon
+            label: Uploaded logo (optional)
+            type: image
+            description: Used instead of the built-in logo.
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {name}'
+      - name: services
+        label: Services tabs
+        type: object
+        fields:
+          - name: tab
+            label: Tab name
+            type: string
+            description: e.g. Build
+          - name: label
+            label: Small label
+            type: string
+            description: e.g. 01 • Build
+          - name: heading
+            label: Heading
+            type: text
+          - name: points
+            label: What I do
+            type: string
+            list: true
+          - name: image
+            label: Preview image
+            type: image
+          - name: link
+            label: Button link
+            type: string
+            description: 'A page on this site (like #/projects/campus-pilot) or a full web address (https://…).'
+          - name: linkLabel
+            label: Address in the preview window
+            type: string
+            description: e.g. pacefin.com
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {tab}'
+      - name: ways
+        label: Ways of working
+        type: object
+        fields:
+          - name: name
+            label: Name
+            type: string
+          - name: intro
+            label: Card subtitle
+            type: string
+          - name: description
+            label: Description
+            type: text
+          - name: points
+            label: Checklist
+            type: string
+            list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {name}'
+      - name: life
+        label: Life outside (photos)
+        type: object
+        fields:
+          - name: image
+            label: Photo
+            type: image
+          - name: caption
+            label: Caption
+            type: string
+          - name: bubble
+            label: Sticker text
+            type: string
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {caption}'
+  - name: projects
+    label: Projects
+    type: file
+    path: content/projects.json
+    format: json
+    fields:
+      - name: projects
+        label: Projects page
+        type: object
+        description: The list and grid on the Projects page, in this order.
+        fields:
+          - name: title
+            label: Title
+            type: string
+          - name: desc
+            label: Description
+            type: text
+          - name: year
+            label: Year or status
+            type: string
+            description: e.g. 2026, Live product, On Behance
+          - name: industry
+            label: Industry / tags
+            type: string
+          - name: image
+            label: Preview image
+            type: image
+          - name: link
+            label: Link
+            type: string
+            description: 'A page on this site (like #/projects/campus-pilot) or a full web address (https://…).'
+          - name: logo
+            label: Logo (optional)
+            type: image
+            description: Without a logo, the first letter is shown.
+          - name: color
+            label: Logo background
+            type: string
+            description: 'Any CSS colour or gradient, e.g. #236df2 or linear-gradient(145deg,#1d4ed8,#0ea5a4).'
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {title}'
+      - name: moreCampusPilot
+        label: More work under the Campus Pilot case study
+        type: string
+        description: Project titles from the list above, in order. Usually two.
+        list: true
+      - name: moreDigiMantra
+        label: More work under the DigiMantra case study
+        type: string
+        description: Project titles from the list above, in order. Usually two.
+        list: true
+  - name: playground
+    label: Playground
+    type: file
+    path: content/playground.json
+    format: json
+    fields:
+      - name: design
+        label: Design experiments
+        type: object
+        fields:
+          - name: image
+            label: Image
+            type: image
+          - name: title
+            label: Title
+            type: string
+          - name: category
+            label: Category
+            type: string
+            description: e.g. Web UI, Data viz
+          - name: wide
+            label: Wide tile
+            type: boolean
+            description: Spans two columns on large screens.
+          - name: brief
+            label: Brief (shown in the preview)
+            type: text
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {title}'
+      - name: ai
+        label: AI experiments
+        type: object
+        fields:
+          - name: image
+            label: Image
+            type: image
+          - name: title
+            label: Title
+            type: string
+          - name: category
+            label: Category
+            type: string
+            description: e.g. Web UI, Data viz
+          - name: wide
+            label: Wide tile
+            type: boolean
+            description: Spans two columns on large screens.
+          - name: brief
+            label: Brief (shown in the preview)
+            type: text
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {title}'
+  - name: about
+    label: About
+    type: file
+    path: content/about.json
+    format: json
+    fields:
+      - name: photo
+        label: Portrait
+        type: image
+      - name: tags
+        label: Tags next to the title
+        type: object
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: color
+            label: Dot colour
+            type: string
+            description: 'Any CSS colour or gradient, e.g. #236df2 or linear-gradient(145deg,#1d4ed8,#0ea5a4).'
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {label}'
+      - name: stats
+        label: Numbers
+        type: object
+        fields:
+          - name: value
+            label: Number
+            type: string
+          - name: label
+            label: Label
+            type: string
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {value}'
+      - name: experience
+        label: Experience
+        type: object
+        fields:
+          - name: role
+            label: Title
+            type: string
+          - name: org
+            label: Company / school
+            type: string
+          - name: years
+            label: Years
+            type: string
+            description: e.g. 2025 – 2026
+          - name: letter
+            label: Badge letter
+            type: string
+          - name: logo
+            label: Logo (optional)
+            type: image
+          - name: color
+            label: Badge colour
+            type: string
+            description: 'Any CSS colour or gradient, e.g. #236df2 or linear-gradient(145deg,#1d4ed8,#0ea5a4).'
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {role}'
+      - name: education
+        label: Education
+        type: object
+        fields:
+          - name: role
+            label: Title
+            type: string
+          - name: org
+            label: Company / school
+            type: string
+          - name: years
+            label: Years
+            type: string
+            description: e.g. 2025 – 2026
+          - name: letter
+            label: Badge letter
+            type: string
+          - name: logo
+            label: Logo (optional)
+            type: image
+          - name: color
+            label: Badge colour
+            type: string
+            description: 'Any CSS colour or gradient, e.g. #236df2 or linear-gradient(145deg,#1d4ed8,#0ea5a4).'
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {role}'
+      - name: educationPhoto
+        label: Education photo
+        type: image
+      - name: steps
+        label: How I work (steps)
+        type: string
+        list: true
+      - name: outsidePhotos
+        label: Outside of design (photos)
+        type: object
+        fields:
+          - name: image
+            label: Photo
+            type: image
+          - name: caption
+            label: Caption
+            type: string
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {caption}'
+  - name: images
+    label: Page images
+    type: file
+    path: content/images.json
+    format: json
+    fields:
+      - name: shot_cpd
+        label: Campus Pilot dashboard (services, AI tab)
+        type: image
+      - name: shot_cp
+        label: Campus Pilot website
+        type: image
+      - name: shot_dm
+        label: DigiMantra website
+        type: image
+      - name: shot_rd
+        label: Revision Dojo website
+        type: image
+      - name: cs_cp_school
+        label: Campus Pilot · school dashboard
+        type: image
+      - name: cs_cp_parent
+        label: Campus Pilot · parent dashboard
+        type: image
+      - name: cs_cp_admit
+        label: Campus Pilot · admissions
+        type: image
+      - name: cs_cp_students
+        label: Campus Pilot · students
+        type: image
+      - name: cs_cp_brand
+        label: Campus Pilot · brand
+        type: image
+      - name: cs_cp_social
+        label: Campus Pilot · social
+        type: image
+      - name: cs_dm_cover
+        label: DigiMantra · cover
+        type: image
+      - name: cs_dm_social
+        label: DigiMantra · social posts
+        type: image
+      - name: cs_dm_book
+        label: DigiMantra · brochure
+        type: image
+      - name: cs_dm_colors
+        label: DigiMantra · colours
+        type: image
+      - name: cs_dm_arch
+        label: DigiMantra · brand architecture
+        type: image
+      - name: cs_dm_web
+        label: DigiMantra · website
+        type: image
+  - name: text-home
+    label: Text · Home
+    type: file
+    path: content/text/home.json
+    format: json
+    fields:
+      - name: home-1
+        label: Product & UX/UI Designer
+        type: string
+      - name: home-2
+        label: I turn messy ideas into clear, useful digital experiences.
+        type: text
+      - name: home-3
+        label: From shop banners in a printing press to digital products.…
+        type: text
+      - name: home-4
+        label: Discover my work
+        type: string
+      - name: home-5
+        label: Selected work
+        type: string
+      - name: home-6
+        label: Case studies in product, UX/UI and brand design
+        type: string
+      - name: home-7
+        label: All projects
+        type: string
+      - name: home-8
+        label: Shipped & live
+        type: string
+      - name: home-9
+        label: Live projects
+        type: string
+      - name: home-10
+        label: Products and websites I designed that you can use right now.
+        type: string
+      - name: home-11
+        label: Tools I work with.
+        type: string
+      - name: home-12
+        label: From first sketch to shipped product, these are my everyda…
+        type: text
+      - name: home-13
+        label: Hover or tap a tool to see what I use it for
+        type: string
+      - name: home-14
+        label: Services
+        type: string
+      - name: home-15
+        label: I fit best when you need to
+        type: text
+      - name: home-16
+        label: What I do
+        type: string
+      - name: home-17
+        label: Ways of working
+        type: string
+      - name: home-18
+        label: Different ways to work together
+        type: text
+      - name: home-19
+        label: Let's connect and cook something tasty together
+        type: string
+      - name: home-20
+        label: Don't be shy, just say hiiiiii. I'm available for thoughtf…
+        type: string
+      - name: home-21
+        label: Say hi
+        type: string
+      - name: home-22
+        label: View resume
+        type: string
+      - name: home-23
+        label: Mohammad Zeeshan Product & UX/UI Designer
+        type: text
+      - name: home-24
+        label: Beyond work
+        type: string
+      - name: home-25
+        label: Life outside Pixels & Padding
+        type: text
+      - name: home-26
+        label: Chai, night walks, startups and the occasional LinkedIn ra…
+        type: text
+  - name: text-projects
+    label: Text · Projects page
+    type: file
+    path: content/text/projects.json
+    format: json
+    fields:
+      - name: projects-1
+        label: Case studies
+        type: string
+      - name: projects-2
+        label: Selected work
+        type: string
+      - name: projects-3
+        label: Available for thoughtful work
+        type: string
+      - name: projects-4
+        label: Let's connect and cook something tasty together.
+        type: string
+      - name: projects-5
+        label: Say hi
+        type: string
+      - name: projects-6
+        label: View resume
+        type: string
+  - name: text-playground
+    label: Text · Playground page
+    type: file
+    path: content/text/playground.json
+    format: json
+    fields:
+      - name: playground-1
+        label: Playground
+        type: string
+      - name: playground-2
+        label: Experiments & side quests
+        type: string
+      - name: playground-3
+        label: More to come soon…
+        type: string
+      - name: playground-4
+        label: Available for thoughtful work
+        type: string
+      - name: playground-5
+        label: Let's connect and cook something tasty together.
+        type: string
+      - name: playground-6
+        label: Say hi
+        type: string
+      - name: playground-7
+        label: View resume
+        type: string
+  - name: text-about
+    label: Text · About page
+    type: file
+    path: content/text/about.json
+    format: json
+    fields:
+      - name: about-1
+        label: About
+        type: string
+      - name: about-2
+        label: Hi, I'm Zeeshan.
+        type: string
+      - name: about-3
+        label: Currently at DigiMantra
+        type: string
+      - name: about-4
+        label: I'm a Product & UX/UI Designer who is curious about how th…
+        type: text
+      - name: about-5
+        label: I've always enjoyed creating things, exploring ideas, and …
+        type: text
+      - name: about-6
+        label: My journey started with designing shop banners and posters…
+        type: text
+      - name: about-7
+        label: I like keeping my work simple and intentional, but I also …
+        type: text
+      - name: about-8
+        label: Journey
+        type: string
+      - name: about-9
+        label: Experience & education
+        type: string
+      - name: about-10
+        label: Experience
+        type: string
+      - name: about-11
+        label: Education
+        type: string
+      - name: about-12
+        label: Convocation day at Chitkara University
+        type: string
+      - name: about-13
+        label: How I work
+        type: string
+      - name: about-14
+        label: Start with roles, then build the system.
+        type: text
+      - name: about-15
+        label: Outside of design
+        type: string
+      - name: about-16
+        label: Startups, stories and a lot of LinkedIn.
+        type: string
+      - name: about-17
+        label: I spend a lot of time exploring startups, businesses, new …
+        type: text
+      - name: about-18
+        label: I spend more time on LinkedIn than in my room, talking abo…
+        type: text
+      - name: about-19
+        label: LinkedIn
+        type: string
+      - name: about-20
+        label: Instagram
+        type: string
+      - name: about-21
+        label: Again, don't be shy, just say hiiiiii
+        type: string
+      - name: about-22
+        label: Let's connect and cook something tasty together.
+        type: string
+      - name: about-23
+        label: Say hi
+        type: string
+      - name: about-24
+        label: View resume
+        type: string
+  - name: text-cp
+    label: Text · Campus Pilot case study
+    type: file
+    path: content/text/campus-pilot.json
+    format: json
+    fields:
+      - name: cp-1
+        label: All projects
+        type: string
+      - name: cp-2
+        label: Campus Pilot. Designing one school platform for two very d…
+        type: text
+      - name: cp-3
+        label: Category
+        type: string
+      - name: cp-4
+        label: EdTech, SaaS
+        type: string
+      - name: cp-5
+        label: Period
+        type: string
+      - name: cp-6
+        label: Mar – Jul 2026
+        type: string
+      - name: cp-7
+        label: Role
+        type: string
+      - name: cp-8
+        label: Product design, UX/UI, AI development
+        type: string
+      - name: cp-9
+        label: Project
+        type: string
+      - name: cp-10
+        label: Contribution
+        type: string
+      - name: cp-11
+        label: Product design UX/UI AI development
+        type: text
+      - name: cp-12
+        label: Built with
+        type: string
+      - name: cp-13
+        label: Google AI Studio
+        type: text
+      - name: cp-14
+        label: Links
+        type: string
+      - name: cp-15
+        label: Live web app
+        type: string
+      - name: cp-16
+        label: Case study on Framer
+        type: string
+      - name: cp-17
+        label: About the project
+        type: string
+      - name: cp-18
+        label: Campus Pilot is a SaaS platform for schools and educationa…
+        type: text
+      - name: cp-19
+        label: Challenge
+        type: string
+      - name: cp-20
+        label: Schools need a lot of information. Parents need only what …
+        type: text
+      - name: cp-21
+        label: A school platform serves very different needs. School team…
+        type: text
+      - name: cp-22
+        label: Complexity
+        type: string
+      - name: cp-23
+        label: Many school workflows
+        type: string
+      - name: cp-24
+        label: Administrative users need to manage large amounts of infor…
+        type: text
+      - name: cp-25
+        label: Simplicity
+        type: string
+      - name: cp-26
+        label: Parents need a focused view
+        type: string
+      - name: cp-27
+        label: The parent experience should surface the few things that m…
+        type: text
+      - name: cp-28
+        label: Consistency
+        type: string
+      - name: cp-29
+        label: One product, different needs
+        type: string
+      - name: cp-30
+        label: Both experiences need to feel connected while still being …
+        type: text
+      - name: cp-31
+        label: Scale
+        type: string
+      - name: cp-32
+        label: Build a foundation that can grow
+        type: string
+      - name: cp-33
+        label: The platform needs reusable patterns that can support more…
+        type: text
+      - name: cp-34
+        label: Solution
+        type: string
+      - name: cp-35
+        label: I first separated the product into the jobs each user need…
+        type: text
+      - name: cp-36
+        label: What I did
+        type: string
+      - name: cp-37
+        label: Product
+        type: string
+      - name: cp-38
+        label: Interface
+        type: string
+      - name: cp-39
+        label: Brand
+        type: string
+      - name: cp-40
+        label: Product
+        type: string
+      - name: cp-41
+        label: Start with roles, then build the system.
+        type: string
+      - name: cp-42
+        label: I first separated the product into the jobs each user need…
+        type: text
+      - name: cp-43
+        label: Understand roles
+        type: string
+      - name: cp-44
+        label: Map key tasks
+        type: string
+      - name: cp-45
+        label: Structure dashboards
+        type: string
+      - name: cp-46
+        label: Design patterns
+        type: string
+      - name: cp-47
+        label: Refine
+        type: string
+      - name: cp-48
+        label: “Same platform, different priorities. The interface should…
+        type: text
+      - name: cp-49
+        label: Design decisions that shaped the product.
+        type: string
+      - name: cp-50
+        label: '01'
+        type: string
+      - name: cp-51
+        label: Role-based home
+        type: string
+      - name: cp-52
+        label: Give each role a useful starting point.
+        type: string
+      - name: cp-53
+        label: The school dashboard starts with operational health; the p…
+        type: text
+      - name: cp-54
+        label: '02'
+        type: string
+      - name: cp-55
+        label: Information hierarchy
+        type: string
+      - name: cp-56
+        label: Put the most important information first.
+        type: string
+      - name: cp-57
+        label: Summary cards, alerts and recent activity help users under…
+        type: text
+      - name: cp-58
+        label: '03'
+        type: string
+      - name: cp-59
+        label: Complex data
+        type: string
+      - name: cp-60
+        label: Make dense school data easier to scan.
+        type: string
+      - name: cp-61
+        label: Tables, filters, cards and grouped information create a cl…
+        type: text
+      - name: cp-62
+        label: '04'
+        type: string
+      - name: cp-63
+        label: Parent simplicity
+        type: string
+      - name: cp-64
+        label: Remove school-level complexity from the parent view.
+        type: string
+      - name: cp-65
+        label: Parents see relevant information instead of the operationa…
+        type: text
+      - name: cp-66
+        label: '05'
+        type: string
+      - name: cp-67
+        label: AI-assisted product building
+        type: string
+      - name: cp-68
+        label: Use AI as a building partner, not a replacement for design…
+        type: string
+      - name: cp-69
+        label: Google AI Studio helped turn product ideas into a working …
+        type: text
+      - name: cp-70
+        label: Interface
+        type: string
+      - name: cp-71
+        label: Same system. Two different mental models.
+        type: string
+      - name: cp-72
+        label: The strongest part of Campus Pilot is the contrast between…
+        type: text
+      - name: cp-73
+        label: 'Parent dashboard: one child, today''s updates and what need…'
+        type: text
+      - name: cp-74
+        label: A connected product, from overview to everyday tasks.
+        type: string
+      - name: cp-75
+        label: A few representative screens show how the same product sys…
+        type: text
+      - name: cp-76
+        label: Have a similar project in mind?
+        type: string
+      - name: cp-77
+        label: I'm open to full-time roles and freelance projects.
+        type: string
+      - name: cp-78
+        label: Say hi
+        type: string
+      - name: cp-79
+        label: Brand
+        type: string
+      - name: cp-80
+        label: A brand that speaks the product's language.
+        type: string
+      - name: cp-81
+        label: Alongside the product, I created the Campus Pilot brand bo…
+        type: text
+      - name: cp-82
+        label: Project results
+        type: string
+      - name: cp-83
+        label: A clearer foundation for a school operating system.
+        type: string
+      - name: cp-84
+        label: Campus Pilot turns a broad set of school workflows into a …
+        type: text
+      - name: cp-85
+        label: For schools
+        type: string
+      - name: cp-86
+        label: More operational clarity
+        type: string
+      - name: cp-87
+        label: Important school information is grouped into a dashboard b…
+        type: text
+      - name: cp-88
+        label: For parents
+        type: string
+      - name: cp-89
+        label: A simpler view of school life
+        type: string
+      - name: cp-90
+        label: Parents get a focused experience around their child instea…
+        type: text
+      - name: cp-91
+        label: For the product
+        type: string
+      - name: cp-92
+        label: A reusable foundation
+        type: string
+      - name: cp-93
+        label: Shared patterns create a base that can support more school…
+        type: text
+      - name: cp-94
+        label: For the designer
+        type: string
+      - name: cp-95
+        label: From idea to working product
+        type: string
+      - name: cp-96
+        label: The project combined product thinking with AI-assisted imp…
+        type: text
+      - name: cp-97
+        label: Links
+        type: string
+      - name: cp-98
+        label: Live web app
+        type: string
+      - name: cp-99
+        label: What I learned
+        type: string
+      - name: cp-100
+        label: The hardest part was not the dashboard. It was deciding wh…
+        type: text
+      - name: cp-101
+        label: This project taught me that role-based SaaS design starts …
+        type: text
+      - name: cp-102
+        label: Available for thoughtful work
+        type: string
+      - name: cp-103
+        label: Let's connect and cook something tasty together.
+        type: string
+      - name: cp-104
+        label: Say hi
+        type: string
+      - name: cp-105
+        label: View resume
+        type: string
+      - name: cp-106
+        label: Other work
+        type: string
+      - name: cp-107
+        label: Keep exploring
+        type: string
+      - name: cp-108
+        label: All projects
+        type: string
+  - name: text-dm
+    label: Text · DigiMantra case study
+    type: file
+    path: content/text/digimantra.json
+    format: json
+    fields:
+      - name: dm-1
+        label: All projects
+        type: string
+      - name: dm-2
+        label: D
+        type: string
+      - name: dm-3
+        label: DigiMantra Branding. A new identity for a company moving f…
+        type: text
+      - name: dm-4
+        label: Category
+        type: string
+      - name: dm-5
+        label: Technology & digital transformation
+        type: string
+      - name: dm-6
+        label: Period
+        type: string
+      - name: dm-7
+        label: Jan – Jun 2026
+        type: string
+      - name: dm-8
+        label: Role
+        type: string
+      - name: dm-9
+        label: Visual identity, UX/UI design
+        type: string
+      - name: dm-10
+        label: Project
+        type: string
+      - name: dm-11
+        label: Contribution
+        type: string
+      - name: dm-12
+        label: Visual identity UX/UI design
+        type: text
+      - name: dm-13
+        label: Results
+        type: string
+      - name: dm-14
+        label: 12× organic traffic 2 new clients
+        type: text
+      - name: dm-15
+        label: Links
+        type: string
+      - name: dm-16
+        label: digimantra.com
+        type: string
+      - name: dm-17
+        label: Case study on Framer
+        type: string
+      - name: dm-18
+        label: About the project
+        type: string
+      - name: dm-19
+        label: DigiMantra is a global digital transformation company and …
+        type: text
+      - name: dm-20
+        label: Building with purpose
+        type: string
+      - name: dm-21
+        label: The identity is grounded in what DigiMantra believes in an…
+        type: text
+      - name: dm-22
+        label: Purpose
+        type: string
+      - name: dm-23
+        label: Serving customers
+        type: string
+      - name: dm-24
+        label: Serving our customers with innovative and effective techno…
+        type: text
+      - name: dm-25
+        label: Vision
+        type: string
+      - name: dm-26
+        label: World-class solutions
+        type: string
+      - name: dm-27
+        label: Constantly driving innovative ideas to deliver world-class…
+        type: text
+      - name: dm-28
+        label: Impact
+        type: string
+      - name: dm-29
+        label: The rebrand helped strengthen DigiMantra's digital presenc…
+        type: text
+      - name: dm-30
+        label: What I did
+        type: string
+      - name: dm-31
+        label: Brand
+        type: string
+      - name: dm-32
+        label: Marketing
+        type: string
+      - name: dm-33
+        label: Website
+        type: string
+      - name: dm-34
+        label: Brand
+        type: string
+      - name: dm-35
+        label: A visual language built around blue.
+        type: string
+      - name: dm-36
+        label: The color system combines confident blues with lighter sup…
+        type: text
+      - name: dm-37
+        label: The principles behind the brand.
+        type: string
+      - name: dm-38
+        label: The identity reflects the way DigiMantra works, with trust…
+        type: text
+      - name: dm-39
+        label: Trust Innovation Integrity Accountability
+        type: text
+      - name: dm-40
+        label: Bold, intelligent, and human.
+        type: string
+      - name: dm-41
+        label: DigiMantra is built around progress. The identity reflects…
+        type: text
+      - name: dm-42
+        label: Deep blues, vibrant gradients, and clean typography create…
+        type: text
+      - name: dm-43
+        label: More than a visual system, the identity brings together AI…
+        type: text
+      - name: dm-44
+        label: Every element is designed to communicate with clarity and …
+        type: text
+      - name: dm-45
+        label: One system, different expressions.
+        type: string
+      - name: dm-46
+        label: The icon system extends the brand across different digital…
+        type: text
+      - name: dm-47
+        label: Line icon Solid icon Mixed line-solid icon
+        type: text
+      - name: dm-48
+        label: Marketing
+        type: string
+      - name: dm-49
+        label: One identity across every post and print.
+        type: string
+      - name: dm-50
+        label: The same blues, gradients and type carry the brand into so…
+        type: text
+      - name: dm-51
+        label: Have a similar project in mind?
+        type: string
+      - name: dm-52
+        label: I'm open to full-time roles and freelance projects.
+        type: string
+      - name: dm-53
+        label: Say hi
+        type: string
+      - name: dm-54
+        label: Website
+        type: string
+      - name: dm-55
+        label: A website that carries the new identity.
+        type: string
+      - name: dm-56
+        label: The refreshed identity was carried through into the websit…
+        type: text
+      - name: dm-57
+        label: Project results
+        type: string
+      - name: dm-58
+        label: A more consistent, credible brand, and a website people ac…
+        type: string
+      - name: dm-59
+        label: Organic traffic
+        type: string
+      - name: dm-60
+        label: <100
+        type: text
+      - name: dm-61
+        label: 1,200+
+        type: string
+      - name: dm-62
+        label: Monthly organic website visits at the peak, after the rebr…
+        type: text
+      - name: dm-63
+        label: Growth
+        type: string
+      - name: dm-64
+        label: 12×
+        type: string
+      - name: dm-65
+        label: More organic traffic compared with before the refreshed id…
+        type: text
+      - name: dm-66
+        label: Sales
+        type: string
+      - name: dm-67
+        label: 2 new clients
+        type: string
+      - name: dm-68
+        label: The improved brand presence supported the sales team in on…
+        type: text
+      - name: dm-69
+        label: Brand
+        type: string
+      - name: dm-70
+        label: One connected system
+        type: string
+      - name: dm-71
+        label: Colour, typography, icons and visual language working toge…
+        type: text
+      - name: dm-72
+        label: Links
+        type: string
+      - name: dm-73
+        label: digimantra.com
+        type: string
+      - name: dm-74
+        label: What I learned
+        type: string
+      - name: dm-75
+        label: A strong brand is not just about creating a visual identity.
+        type: string
+      - name: dm-76
+        label: It is about making sure every decision feels connected to …
+        type: text
+      - name: dm-77
+        label: I also learned how important consistency is when building …
+        type: text
+      - name: dm-78
+        label: Available for thoughtful work
+        type: string
+      - name: dm-79
+        label: Let's connect and cook something tasty together.
+        type: string
+      - name: dm-80
+        label: Say hi
+        type: string
+      - name: dm-81
+        label: View resume
+        type: string
+      - name: dm-82
+        label: Other work
+        type: string
+      - name: dm-83
+        label: Keep exploring
+        type: string
+      - name: dm-84
+        label: All projects
+        type: string
+  - name: text-footer
+    label: Text · Footer
+    type: file
+    path: content/text/footer.json
+    format: json
+    fields:
+      - name: footer-1
+        label: Socials
+        type: string
+      - name: footer-2
+        label: Let's talk
+        type: string
+      - name: footer-3
+        label: Available for thoughtful work
+        type: string
+      - name: footer-4
+        label: Full-time roles, freelance projects and brand refreshes.
+        type: string
+      - name: footer-5
+        label: Projects
+        type: string
+      - name: footer-6
+        label: About
+        type: string
+      - name: footer-7
+        label: Playground
+        type: string
+      - name: footer-8
+        label: Contact
+        type: string
+      - name: footer-9
+        label: Campus Pilot
+        type: string
+      - name: footer-10
+        label: DigiMantra
+        type: string
+      - name: footer-11
+        label: Pay Equity
+        type: string
+      - name: footer-12
+        label: View more
+        type: string
+      - name: footer-13
+        label: Where I am
+        type: string
+      - name: footer-14
+        label: 🇮🇳 India · IST
+        type: string
+      - name: footer-15
+        label: © 2027 Mohammad Zeeshan. All rights reserved.
+        type: string
