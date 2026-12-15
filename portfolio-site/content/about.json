@@ -1,0 +1,93 @@
+{
+  "photo": "images/me_pol.jpg",
+  "tags": [
+    {
+      "label": "Product Designer",
+      "color": "var(--purple)"
+    },
+    {
+      "label": "Entrepreneurship",
+      "color": "var(--orange)"
+    },
+    {
+      "label": "Cooking",
+      "color": "var(--green)"
+    }
+  ],
+  "stats": [
+    {
+      "value": "3 yrs",
+      "label": "in design"
+    },
+    {
+      "value": "1.5 yrs",
+      "label": "of industry experience"
+    },
+    {
+      "value": "500K+",
+      "label": "IB students on the search I redesigned"
+    },
+    {
+      "value": "12×",
+      "label": "organic traffic after the DigiMantra rebrand"
+    }
+  ],
+  "experience": [
+    {
+      "role": "UX/UI Designer",
+      "org": "DigiMantra",
+      "years": "2025 – 2026",
+      "letter": "D",
+      "logo": "",
+      "color": "linear-gradient(145deg,#1d4ed8,#0ea5a4)"
+    },
+    {
+      "role": "UX/UI Design Intern",
+      "org": "DigiMantra",
+      "years": "2024 – 2025",
+      "letter": "D",
+      "logo": "",
+      "color": "linear-gradient(145deg,#1d4ed8,#0ea5a4)"
+    },
+    {
+      "role": "Shop banners & posters",
+      "org": "Printing press",
+      "years": "Where it started",
+      "letter": "",
+      "logo": "images/icon-pencil.svg",
+      "color": "var(--soft)"
+    }
+  ],
+  "education": [
+    {
+      "role": "M.Design (UX/UI)",
+      "org": "Chitkara University",
+      "years": "2023 – 2025",
+      "letter": "C",
+      "logo": "",
+      "color": "#1a1a12"
+    }
+  ],
+  "educationPhoto": "images/l_conv.jpg",
+  "steps": [
+    "Understand roles",
+    "Map key tasks",
+    "Structure dashboards",
+    "Design patterns",
+    "Refine"
+  ],
+  "outsidePhotos": [
+    {
+      "image": "images/l_chai.jpg",
+      "caption": "Chai first, pixels later"
+    },
+    {
+      "image": "images/l_trails.jpg",
+      "caption": "Long-exposure nights"
+    },
+    {
+      "image": "images/l_building.jpg",
+      "caption": "Looking up, always"
+    }
+  ]
+}

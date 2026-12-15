@@ -1,0 +1,62 @@
+{
+  "projects": [
+    {
+      "title": "Campus Pilot",
+      "desc": "Designing one school platform for two very different users",
+      "year": "2026",
+      "industry": "EdTech, SaaS",
+      "image": "images/cs_cp_school.jpg",
+      "link": "#/projects/campus-pilot",
+      "logo": "images/logo-campus-pilot.svg",
+      "color": "#eef1ff"
+    },
+    {
+      "title": "DigiMantra Branding",
+      "desc": "A new identity for a company moving forward",
+      "year": "2026",
+      "industry": "Technology, Branding",
+      "image": "images/cs_dm_cover.jpg",
+      "link": "#/projects/digimantra",
+      "logo": "",
+      "color": "linear-gradient(145deg,#1d4ed8,#0ea5a4)"
+    },
+    {
+      "title": "Revision Dojo",
+      "desc": "Redesigning a comprehensive search experience for over 500,000 IB students",
+      "year": "Live product",
+      "industry": "EdTech, Search UX",
+      "image": "images/rd.jpg",
+      "link": "https://www.revisiondojo.com/",
+      "logo": "",
+      "color": "linear-gradient(145deg,#8b5cf6,#6d28d9)"
+    },
+    {
+      "title": "Pay Equity",
+      "desc": "Brand identity and a clearer, more intuitive digital experience",
+      "year": "On Behance",
+      "industry": "Brand identity, Digital experience",
+      "image": "images/pe.jpg",
+      "link": "https://www.behance.net/gallery/258072461/Pay-Equity-Brand-Identity-Digital-Experience",
+      "logo": "",
+      "color": "#14c46a"
+    },
+    {
+      "title": "PaceFin",
+      "desc": "Website redesign for pacefin.com",
+      "year": "On Behance",
+      "industry": "FinTech, Website redesign",
+      "image": "images/pf.jpg",
+      "link": "https://www.behance.net/gallery/212077997/Website-Redesign-Pacefincom",
+      "logo": "",
+      "color": "#236df2"
+    }
+  ],
+  "moreCampusPilot": [
+    "DigiMantra Branding",
+    "Revision Dojo"
+  ],
+  "moreDigiMantra": [
+    "Campus Pilot",
+    "Pay Equity"
+  ]
+}

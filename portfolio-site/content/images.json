@@ -1,0 +1,18 @@
+{
+  "shot_cpd": "images/cpd.jpg",
+  "shot_cp": "images/cp.jpg",
+  "shot_dm": "images/dm.jpg",
+  "shot_rd": "images/rd.jpg",
+  "cs_cp_school": "images/cs_cp_school.jpg",
+  "cs_cp_parent": "images/cs_cp_parent.jpg",
+  "cs_cp_admit": "images/cs_cp_admit.jpg",
+  "cs_cp_students": "images/cs_cp_students.jpg",
+  "cs_cp_brand": "images/cs_cp_brand.jpg",
+  "cs_cp_social": "images/cs_cp_social.jpg",
+  "cs_dm_cover": "images/cs_dm_cover.jpg",
+  "cs_dm_social": "images/cs_dm_social.jpg",
+  "cs_dm_book": "images/cs_dm_book.jpg",
+  "cs_dm_colors": "images/cs_dm_colors.jpg",
+  "cs_dm_arch": "images/cs_dm_arch.jpg",
+  "cs_dm_web": "images/cs_dm_web.jpg"
+}
