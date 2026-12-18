@@ -561,9 +561,6 @@ content:
       - name: cs_ct_reel
         label: "CTIKS · showreel video (MP4)"
         type: image
-      - name: cs_ct_ui_hero
-        label: "CTIKS · home page hero"
-        type: image
       - name: cs_ct_full
         label: "CTIKS · full home page (scrolls on its own)"
         type: image
@@ -1552,7 +1549,7 @@ content:
         label: "UX/UI design"
         type: string
       - name: ct-6
-        label: "Information architecture"
+        label: "Visual design"
         type: string
       - name: ct-7
         label: "Category"
@@ -1570,7 +1567,7 @@ content:
         label: "Role"
         type: string
       - name: ct-12
-        label: "Website design (UX/UI)"
+        label: "UX/UI designer"
         type: string
       - name: ct-13
         label: "Project"
@@ -1579,7 +1576,7 @@ content:
         label: "Contribution"
         type: string
       - name: ct-15
-        label: "Information architecture UX/UI design Visual design Page t…"
+        label: "UX/UI design Visual design Page layouts"
         type: text
       - name: ct-16
         label: "Built with"
@@ -1600,264 +1597,372 @@ content:
         label: "The Centre for Traditional Indian Knowledge and Skills (CT…"
         type: text
       - name: ct-22
-        label: "Challenge"
+        label: "The brief"
         type: string
       - name: ct-23
-        label: "It had to feel like IIT Bombay and like India's knowledge…"
+        label: "The centre came with a clear list of pages and the content…"
         type: text
       - name: ct-24
+        label: "Challenge"
+        type: string
+      - name: ct-25
+        label: "It had to feel like IIT Bombay and like India's knowledge…"
+        type: text
+      - name: ct-26
         label: "Most institute websites are built only for information. CT…"
         type: text
-      - name: ct-25
+      - name: ct-27
         label: "Credibility"
         type: string
-      - name: ct-26
+      - name: ct-28
         label: "An academic voice"
         type: string
-      - name: ct-27
-        label: "Prospective scholars should trust the site as part of IIT…"
+      - name: ct-29
+        label: "Students and researchers should trust the site as part of…"
         type: text
-      - name: ct-28
+      - name: ct-30
         label: "Culture"
         type: string
-      - name: ct-29
+      - name: ct-31
         label: "Rooted, not decorative"
         type: string
-      - name: ct-30
-        label: "Indian visual traditions had to carry meaning, without tur…"
-        type: text
-      - name: ct-31
-        label: "Clarity"
-        type: string
       - name: ct-32
-        label: "Dense academic content"
-        type: string
-      - name: ct-33
-        label: "Eligibility rules, six areas of specialisation and admissi…"
+        label: "Indian visual traditions had to add meaning, not turn the…"
         type: text
+      - name: ct-33
+        label: "Readability"
+        type: string
       - name: ct-34
-        label: "Growth"
+        label: "Long academic content"
         type: string
       - name: ct-35
-        label: "A new centre, still filling up"
-        type: string
-      - name: ct-36
-        label: "Events, news and projects arrive over time, so even empty…"
+        label: "Eligibility rules, programme details and faculty profiles…"
         type: text
+      - name: ct-36
+        label: "Consistency"
+        type: string
       - name: ct-37
-        label: "Solution"
+        label: "Pages that belong together"
         type: string
       - name: ct-38
-        label: "I designed the site in two layers. The structure is calm a…"
+        label: "Every page had to feel like part of one site, even when th…"
         type: text
       - name: ct-39
-        label: "What I did"
+        label: "Solution"
         type: string
       - name: ct-40
-        label: "Design"
-        type: string
+        label: "I designed the site in two layers. The structure stays cal…"
+        type: text
       - name: ct-41
-        label: "Structure"
+        label: "What I did"
         type: string
       - name: ct-42
-        label: "Visual language"
-        type: string
-      - name: ct-43
-        label: "Website"
-        type: string
-      - name: ct-44
-        label: "Full home page"
-        type: string
-      - name: ct-45
-        label: "Page templates"
-        type: string
-      - name: ct-46
-        label: "Key pages"
-        type: string
-      - name: ct-47
         label: "Design"
         type: string
-      - name: ct-48
-        label: "A sitemap built around the centre's real work."
+      - name: ct-43
+        label: "Visual direction"
         type: string
-      - name: ct-49
-        label: "The navigation mirrors how the centre is organised: people…"
-        type: text
-      - name: ct-50
-        label: "Home About us People Research Academics Activities Contact…"
-        type: text
-      - name: ct-51
-        label: "Rooted in Indian tradition. Built for reading."
+      - name: ct-44
+        label: "Key decisions"
         type: string
-      - name: ct-52
-        label: "The site starts from what the centre already stood for: it…"
-        type: text
-      - name: ct-53
-        label: "Sanskrit motto first Red for actions Cream for reading Cus…"
-        type: text
-      - name: ct-54
-        label: "The first screen: the motto in Devanagari, its meaning in…"
-        type: text
-      - name: ct-55
+      - name: ct-45
         label: "Website"
         type: string
-      - name: ct-56
-        label: "The full home page."
+      - name: ct-46
+        label: "Home page"
         type: string
-      - name: ct-57
-        label: "The motto over a carved temple hall, then the centre's thr…"
+      - name: ct-47
+        label: "Inner pages"
+        type: string
+      - name: ct-48
+        label: "Design"
+        type: string
+      - name: ct-49
+        label: "Rooted in Indian tradition. Built for reading."
+        type: string
+      - name: ct-50
+        label: "I started from what the centre already stood for: its mott…"
         type: text
+      - name: ct-51
+        label: "Sanskrit motto first Red for actions Cream for reading Cus…"
+        type: text
+      - name: ct-52
+        label: "Design decisions that shaped the website."
+        type: string
+      - name: ct-53
+        label: "01"
+        type: string
+      - name: ct-54
+        label: "Colour"
+        type: string
+      - name: ct-55
+        label: "Red for action, cream for reading."
+        type: string
+      - name: ct-56
+        label: "Red marks everything you can act on. Long text sits on a w…"
+        type: text
+      - name: ct-57
+        label: "02"
+        type: string
       - name: ct-58
-        label: "The full home page, scrolling on its own. Select it to ope…"
+        label: "Shape"
         type: string
       - name: ct-59
-        label: "Nine page templates, one calm structure."
+        label: "Buttons borrowed from cusped arches."
         type: string
       - name: ct-60
-        label: "Every page is built from the same header, page banner, car…"
+        label: "The scalloped buttons give the interface a recognisably In…"
         type: text
       - name: ct-61
-        label: "Select any page to see it larger."
+        label: "03"
         type: string
       - name: ct-62
-        label: "The pages that carry the most weight."
+        label: "Language"
         type: string
       - name: ct-63
-        label: "Home"
+        label: "Sanskrit first, English second."
         type: string
       - name: ct-64
-        label: "A first screen that sets the tone"
-        type: string
-      - name: ct-65
-        label: "The motto over a carved temple hall, then the centre's thr…"
+        label: "The motto leads in Devanagari with its meaning underneath,…"
         type: text
+      - name: ct-65
+        label: "04"
+        type: string
       - name: ct-66
-        label: "Ph.D. programme"
+        label: "Pattern"
         type: string
       - name: ct-67
-        label: "The most complex page, made scannable"
+        label: "Pattern at the edges, calm in the middle."
         type: string
       - name: ct-68
-        label: "Admissions sit at the top with dates and Apply Now. Eligib…"
+        label: "Block-print patterns appear only in page banners and the f…"
         type: text
       - name: ct-69
-        label: "Faculty profile"
+        label: "05"
         type: string
       - name: ct-70
-        label: "A long academic CV, easy to navigate"
+        label: "Readability"
         type: string
       - name: ct-71
-        label: "A contact card anchors the profile, and tabs for Education…"
-        type: text
-      - name: ct-72
-        label: "Empty states"
+        label: "Academic content, set for scanning."
         type: string
+      - name: ct-72
+        label: "Highlight cards, short steps and clear dates break eligibi…"
+        type: text
       - name: ct-73
-        label: "Ready before the content is"
+        label: "Website"
         type: string
       - name: ct-74
-        label: "Events and announcements show considered messages until th…"
-        type: text
-      - name: ct-75
-        label: "Project results"
+        label: "The home page."
         type: string
-      - name: ct-76
-        label: "A website that feels like IIT Bombay and like India's know…"
+      - name: ct-75
+        label: "The motto over a carved temple hall, then the centre's thr…"
         type: text
+      - name: ct-76
+        label: "The home page, as designed. Select it to see it larger."
+        type: string
       - name: ct-77
-        label: "For applicants"
+        label: "Every page from the same parts."
         type: string
       - name: ct-78
-        label: "Admissions in one place"
-        type: string
+        label: "Each page uses the same header, page banner, cards and foo…"
+        type: text
       - name: ct-79
-        label: "Dates, eligibility, procedure and the brochure sit togethe…"
+        label: "Select any page to see it larger."
         type: string
       - name: ct-80
-        label: "For researchers"
+        label: "The pages that carry the most weight."
         type: string
       - name: ct-81
-        label: "Expertise you can find"
+        label: "Home"
         type: string
       - name: ct-82
-        label: "Each research area links to the faculty working on it, and…"
-        type: text
-      - name: ct-83
-        label: "For the centre"
+        label: "A first screen that sets the tone"
         type: string
+      - name: ct-83
+        label: "The motto over a carved temple hall, then the centre's thr…"
+        type: text
       - name: ct-84
-        label: "Room to grow"
+        label: "Ph.D. programme"
         type: string
       - name: ct-85
-        label: "News, announcements and events have templates ready for wh…"
+        label: "The most complex page, made scannable"
         type: string
       - name: ct-86
-        label: "Scope"
-        type: string
+        label: "Admissions sit at the top with dates and Apply Now. Eligib…"
+        type: text
       - name: ct-87
-        label: "9 page templates"
+        label: "Faculty profile"
         type: string
       - name: ct-88
-        label: "Covering 4 academic programmes and 6 areas of research."
+        label: "A long academic CV, easy to navigate"
         type: string
       - name: ct-89
-        label: "At a glance"
-        type: string
+        label: "A contact card anchors the profile, followed by the profes…"
+        type: text
       - name: ct-90
-        label: "What I delivered"
+        label: "Activities"
         type: string
       - name: ct-91
-        label: "Content audit and sitemap"
+        label: "A feed that stays easy to browse"
         type: string
       - name: ct-92
-        label: "Visual language for the website"
-        type: string
+        label: "News, announcements, events and campus updates sit behind…"
+        type: text
       - name: ct-93
-        label: "Nine desktop page templates"
+        label: "Project results"
         type: string
       - name: ct-94
-        label: "Home, Ph.D. and faculty profile pages"
-        type: string
+        label: "A website that feels like IIT Bombay and like India's know…"
+        type: text
       - name: ct-95
-        label: "Empty states for news and events"
+        label: "For applicants"
         type: string
       - name: ct-96
-        label: "Figma files ready for development"
+        label: "Admissions in one place"
         type: string
       - name: ct-97
-        label: "Skills"
+        label: "Key dates, eligibility and Apply Now sit together at the t…"
         type: string
       - name: ct-98
-        label: "Information architecture UX/UI design Visual design Web de…"
-        type: text
+        label: "For researchers"
+        type: string
       - name: ct-99
-        label: "Tools"
+        label: "Faculty you can find"
         type: string
       - name: ct-100
-        label: "Figma"
+        label: "Every faculty card and profile follows the same structure,…"
         type: text
       - name: ct-101
-        label: "Visit ctiks.iitb.ac.in"
+        label: "For the centre"
         type: string
       - name: ct-102
-        label: "Available for thoughtful work"
+        label: "Room to grow"
         type: string
       - name: ct-103
-        label: "Let's connect and cook something tasty together."
+        label: "Events, announcements and news each have a place ready as…"
         type: string
       - name: ct-104
-        label: "Say hi"
+        label: "For every visitor"
         type: string
       - name: ct-105
-        label: "View resume"
+        label: "One consistent experience"
         type: string
       - name: ct-106
-        label: "Other work"
+        label: "The same header, banners and cards on every page make the…"
         type: string
       - name: ct-107
-        label: "Keep exploring"
+        label: "Challenges & what I learned"
         type: string
       - name: ct-108
+        label: "This project taught me that cultural design is a set of sm…"
+        type: text
+      - name: ct-109
+        label: "01"
+        type: string
+      - name: ct-110
+        label: "Culture vs. clarity"
+        type: string
+      - name: ct-111
+        label: "Give every traditional element one job."
+        type: string
+      - name: ct-112
+        label: "It was tempting to add motifs everywhere. Keeping patterns…"
+        type: text
+      - name: ct-113
+        label: "02"
+        type: string
+      - name: ct-114
+        label: "Two scripts"
+        type: string
+      - name: ct-115
+        label: "Devanagari needs real care."
+        type: string
+      - name: ct-116
+        label: "Sanskrit terms, diacritics and Devanagari next to English…"
+        type: text
+      - name: ct-117
+        label: "03"
+        type: string
+      - name: ct-118
+        label: "Real content"
+        type: string
+      - name: ct-119
+        label: "Design with the actual content early."
+        type: string
+      - name: ct-120
+        label: "Eligibility rules and faculty CVs are long and uneven. Wor…"
+        type: text
+      - name: ct-121
+        label: "04"
+        type: string
+      - name: ct-122
+        label: "A fixed brief"
+        type: string
+      - name: ct-123
+        label: "Do the asked-for pages really well."
+        type: string
+      - name: ct-124
+        label: "The centre asked for specific pages, so I put my effort in…"
+        type: text
+      - name: ct-125
+        label: "At a glance"
+        type: string
+      - name: ct-126
+        label: "What I delivered"
+        type: string
+      - name: ct-127
+        label: "Visual direction for the website"
+        type: string
+      - name: ct-128
+        label: "Home page design"
+        type: string
+      - name: ct-129
+        label: "Ph.D. and M.Sc. programme pages"
+        type: string
+      - name: ct-130
+        label: "People and faculty profile pages"
+        type: string
+      - name: ct-131
+        label: "About, Activities and Contact pages"
+        type: string
+      - name: ct-132
+        label: "Figma design files for development"
+        type: string
+      - name: ct-133
+        label: "Skills"
+        type: string
+      - name: ct-134
+        label: "UX/UI design Visual design Web design Typography for Devan…"
+        type: text
+      - name: ct-135
+        label: "Tools"
+        type: string
+      - name: ct-136
+        label: "Figma"
+        type: text
+      - name: ct-137
+        label: "Visit ctiks.iitb.ac.in"
+        type: string
+      - name: ct-138
+        label: "Available for thoughtful work"
+        type: string
+      - name: ct-139
+        label: "Let's connect and cook something tasty together."
+        type: string
+      - name: ct-140
+        label: "Say hi"
+        type: string
+      - name: ct-141
+        label: "View resume"
+        type: string
+      - name: ct-142
+        label: "Other work"
+        type: string
+      - name: ct-143
+        label: "Keep exploring"
+        type: string
+      - name: ct-144
         label: "All projects"
         type: string
   - name: text-pe
