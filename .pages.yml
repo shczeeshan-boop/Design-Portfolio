@@ -689,13 +689,13 @@ content:
     format: json
     fields:
       - name: home-1
-        label: Product, UX/UI & brand design
+        label: Based in Chandigarh
         type: string
       - name: home-2
         label: I turn messy ideas into clear, useful digital experiences.
         type: text
       - name: home-3
-        label: From shop banners in a printing press to digital products.…
+        label: From shop banners in a printing press to digital products, with 1+ year of industry experience.
         type: text
       - name: home-4
         label: Discover my work
@@ -828,9 +828,6 @@ content:
         type: string
       - name: about-2
         label: Hi, I'm Zeeshan.
-        type: string
-      - name: about-3
-        label: Currently at DigiMantra
         type: string
       - name: about-4
         label: I'm a Product & UX/UI Designer who is curious about how th…
