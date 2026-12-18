@@ -64,7 +64,7 @@ content:
         label: DigiMantra · Framer case study link
         type: string
       - name: linkPayEquity
-        label: Pay Equity · Behance link
+        label: Pay Equity · footer link
         type: string
         description: Used in the footer.
       - name: avatar
@@ -520,40 +520,166 @@ content:
         label: Revision Dojo website
         type: image
       - name: cs_cp_school
-        label: Campus Pilot · school dashboard
+        label: "Campus Pilot · school dashboard"
         type: image
       - name: cs_cp_parent
-        label: Campus Pilot · parent dashboard
+        label: "Campus Pilot · parent dashboard"
         type: image
       - name: cs_cp_admit
-        label: Campus Pilot · admissions
+        label: "Campus Pilot · admissions"
         type: image
       - name: cs_cp_students
-        label: Campus Pilot · students
+        label: "Campus Pilot · students"
         type: image
       - name: cs_cp_brand
-        label: Campus Pilot · brand
+        label: "Campus Pilot · brand"
         type: image
       - name: cs_cp_social
-        label: Campus Pilot · social
+        label: "Campus Pilot · social"
         type: image
       - name: cs_dm_cover
-        label: DigiMantra · cover
-        type: image
-      - name: cs_dm_social
-        label: DigiMantra · social posts
-        type: image
-      - name: cs_dm_book
-        label: DigiMantra · brochure
+        label: "DigiMantra · cover"
         type: image
       - name: cs_dm_colors
-        label: DigiMantra · colours
+        label: "DigiMantra · colours"
+        type: image
+      - name: cs_dm_book
+        label: "DigiMantra · brochure"
         type: image
       - name: cs_dm_arch
-        label: DigiMantra · brand architecture
+        label: "DigiMantra · brand architecture"
+        type: image
+      - name: cs_dm_social
+        label: "DigiMantra · social posts"
         type: image
       - name: cs_dm_web
-        label: DigiMantra · website
+        label: "DigiMantra · website"
+        type: image
+      - name: cs_ct_logo
+        label: "CTIKS · emblem"
+        type: image
+      - name: cs_ct_cover
+        label: "CTIKS · cover"
+        type: image
+      - name: cs_ct_sitemap
+        label: "CTIKS · sitemap"
+        type: image
+      - name: cs_ct_motto_home
+        label: "CTIKS · motto on home page"
+        type: image
+      - name: cs_ct_palette
+        label: "CTIKS · colour palette"
+        type: image
+      - name: cs_ct_type
+        label: "CTIKS · typefaces"
+        type: image
+      - name: cs_ct_motifs
+        label: "CTIKS · motifs"
+        type: image
+      - name: cs_ct_figma
+        label: "CTIKS · Figma templates"
+        type: image
+      - name: cs_ct_b_phd
+        label: "CTIKS showcase · Ph.D."
+        type: image
+      - name: cs_ct_b_home
+        label: "CTIKS showcase · home (full page)"
+        type: image
+      - name: cs_ct_b_people
+        label: "CTIKS showcase · people"
+        type: image
+      - name: cs_ct_b_prof
+        label: "CTIKS showcase · faculty profile"
+        type: image
+      - name: cs_ct_b_aca
+        label: "CTIKS showcase · academics"
+        type: image
+      - name: cs_ct_b_research
+        label: "CTIKS showcase · research"
+        type: image
+      - name: cs_ct_b_about
+        label: "CTIKS showcase · about"
+        type: image
+      - name: cs_ct_b_act
+        label: "CTIKS showcase · activities"
+        type: image
+      - name: cs_ct_b_contact
+        label: "CTIKS showcase · contact"
+        type: image
+      - name: cs_ct_phones
+        label: "CTIKS · mobile screens"
+        type: image
+      - name: cs_pe_poster
+        label: "Pay Equity · showreel poster"
+        type: image
+      - name: cs_pe_reel
+        label: "Pay Equity · showreel video (MP4)"
+        type: image
+      - name: cs_pe_after
+        label: "Pay Equity · new first screen"
+        type: image
+      - name: cs_pe_before
+        label: "Pay Equity · old home page"
+        type: image
+      - name: cs_pe_lockup
+        label: "Pay Equity · logo lockup"
+        type: image
+      - name: cs_pe_mark
+        label: "Pay Equity · mark and construction"
+        type: image
+      - name: cs_pe_palette
+        label: "Pay Equity · colour palette"
+        type: image
+      - name: cs_pe_type
+        label: "Pay Equity · typography"
+        type: image
+      - name: cs_pe_pattern
+        label: "Pay Equity · pattern"
+        type: image
+      - name: cs_pe_bbv
+        label: "Pay Equity · street billboard"
+        type: image
+      - name: cs_pe_tote
+        label: "Pay Equity · tote bag"
+        type: image
+      - name: cs_pe_deck
+        label: "Pay Equity · pitch deck"
+        type: image
+      - name: cs_pe_bbh
+        label: "Pay Equity · building billboard"
+        type: image
+      - name: cs_pe_igfolder
+        label: "Pay Equity · Instagram post"
+        type: image
+      - name: cs_pe_igwoman
+        label: "Pay Equity · Instagram post with photo"
+        type: image
+      - name: cs_pe_posts
+        label: "Pay Equity · social posts"
+        type: image
+      - name: cs_pe_linkedin
+        label: "Pay Equity · LinkedIn page"
+        type: image
+      - name: cs_pe_profile
+        label: "Pay Equity · profile, browser tab and app icon"
+        type: image
+      - name: cs_pe_b_full
+        label: "Pay Equity · full home page (scrolls on its own)"
+        type: image
+      - name: cs_pe_mobile
+        label: "Pay Equity · full mobile home page (scrolls on its own)"
+        type: image
+      - name: cs_pe_laptop
+        label: "Pay Equity · website on a laptop"
+        type: image
+      - name: cs_pe_phone
+        label: "Pay Equity · mobile website and business cards"
+        type: image
+      - name: cs_pe_notify
+        label: "Pay Equity · product notification"
+        type: image
+      - name: cs_pe_collage
+        label: "Pay Equity · results collage"
         type: image
   - name: text-home
     label: Text · Home
@@ -775,328 +901,370 @@ content:
     format: json
     fields:
       - name: cp-1
-        label: All projects
+        label: "All projects"
         type: string
       - name: cp-2
-        label: Campus Pilot. Designing one school platform for two very d…
+        label: "Campus Pilot. Designing one school platform for two very d…"
         type: text
       - name: cp-3
-        label: Category
+        label: "Services"
         type: string
       - name: cp-4
-        label: EdTech, SaaS
+        label: "Product design"
         type: string
       - name: cp-5
-        label: Period
+        label: "UX/UI design"
         type: string
       - name: cp-6
-        label: Mar – Jul 2026
+        label: "AI-assisted development"
         type: string
       - name: cp-7
-        label: Role
+        label: "Category"
         type: string
       - name: cp-8
-        label: Product design, UX/UI, AI development
+        label: "EdTech, SaaS"
         type: string
       - name: cp-9
-        label: Project
+        label: "Period"
         type: string
       - name: cp-10
-        label: Contribution
+        label: "Mar – Jul 2026"
         type: string
       - name: cp-11
-        label: Product design UX/UI AI development
-        type: text
+        label: "Role"
+        type: string
       - name: cp-12
-        label: Built with
+        label: "Product design, UX/UI, AI development"
         type: string
       - name: cp-13
-        label: Google AI Studio
-        type: text
+        label: "Project"
+        type: string
       - name: cp-14
-        label: Links
+        label: "Contribution"
         type: string
       - name: cp-15
-        label: Live web app
-        type: string
+        label: "Product design UX/UI AI development"
+        type: text
       - name: cp-16
-        label: Case study on Framer
+        label: "Built with"
         type: string
       - name: cp-17
-        label: About the project
-        type: string
-      - name: cp-18
-        label: Campus Pilot is a SaaS platform for schools and educationa…
+        label: "Google AI Studio"
         type: text
+      - name: cp-18
+        label: "Links"
+        type: string
       - name: cp-19
-        label: Challenge
+        label: "Live web app"
         type: string
       - name: cp-20
-        label: Schools need a lot of information. Parents need only what …
-        type: text
+        label: "About the project"
+        type: string
       - name: cp-21
-        label: A school platform serves very different needs. School team…
+        label: "Campus Pilot is a SaaS platform for schools and educationa…"
         type: text
       - name: cp-22
-        label: Complexity
+        label: "Challenge"
         type: string
       - name: cp-23
-        label: Many school workflows
-        type: string
+        label: "Schools need a lot of information. Parents need only what…"
+        type: text
       - name: cp-24
-        label: Administrative users need to manage large amounts of infor…
+        label: "A school platform serves very different needs. School team…"
         type: text
       - name: cp-25
-        label: Simplicity
+        label: "Complexity"
         type: string
       - name: cp-26
-        label: Parents need a focused view
+        label: "Many school workflows"
         type: string
       - name: cp-27
-        label: The parent experience should surface the few things that m…
+        label: "Administrative users need to manage large amounts of infor…"
         type: text
       - name: cp-28
-        label: Consistency
+        label: "Simplicity"
         type: string
       - name: cp-29
-        label: One product, different needs
+        label: "Parents need a focused view"
         type: string
       - name: cp-30
-        label: Both experiences need to feel connected while still being …
+        label: "The parent experience should surface the few things that m…"
         type: text
       - name: cp-31
-        label: Scale
+        label: "Consistency"
         type: string
       - name: cp-32
-        label: Build a foundation that can grow
+        label: "One product, different needs"
         type: string
       - name: cp-33
-        label: The platform needs reusable patterns that can support more…
+        label: "Both experiences need to feel connected while still being…"
         type: text
       - name: cp-34
-        label: Solution
+        label: "Scale"
         type: string
       - name: cp-35
-        label: I first separated the product into the jobs each user need…
-        type: text
-      - name: cp-36
-        label: What I did
+        label: "Build a foundation that can grow"
         type: string
+      - name: cp-36
+        label: "The platform needs reusable patterns that can support more…"
+        type: text
       - name: cp-37
-        label: Product
+        label: "Solution"
         type: string
       - name: cp-38
-        label: Interface
-        type: string
+        label: "I first separated the product into the jobs each user need…"
+        type: text
       - name: cp-39
-        label: Brand
+        label: "What I did"
         type: string
       - name: cp-40
-        label: Product
+        label: "Product"
         type: string
       - name: cp-41
-        label: Start with roles, then build the system.
+        label: "Approach"
         type: string
       - name: cp-42
-        label: I first separated the product into the jobs each user need…
-        type: text
+        label: "Key decisions"
+        type: string
       - name: cp-43
-        label: Understand roles
+        label: "Interface"
         type: string
       - name: cp-44
-        label: Map key tasks
+        label: "Two dashboards"
         type: string
       - name: cp-45
-        label: Structure dashboards
+        label: "Product screens"
         type: string
       - name: cp-46
-        label: Design patterns
+        label: "Brand"
         type: string
       - name: cp-47
-        label: Refine
+        label: "Brand & marketing assets"
         type: string
       - name: cp-48
-        label: “Same platform, different priorities. The interface should…
-        type: text
+        label: "Product"
+        type: string
       - name: cp-49
-        label: Design decisions that shaped the product.
+        label: "Start with roles, then build the system."
         type: string
       - name: cp-50
-        label: '01'
-        type: string
+        label: "I first separated the product into the jobs each user need…"
+        type: text
       - name: cp-51
-        label: Role-based home
+        label: "Understand roles"
         type: string
       - name: cp-52
-        label: Give each role a useful starting point.
+        label: "Map key tasks"
         type: string
       - name: cp-53
-        label: The school dashboard starts with operational health; the p…
-        type: text
+        label: "Structure dashboards"
+        type: string
       - name: cp-54
-        label: '02'
+        label: "Design patterns"
         type: string
       - name: cp-55
-        label: Information hierarchy
+        label: "Refine"
         type: string
       - name: cp-56
-        label: Put the most important information first.
-        type: string
-      - name: cp-57
-        label: Summary cards, alerts and recent activity help users under…
+        label: "“Same platform, different priorities. The interface should…"
         type: text
+      - name: cp-57
+        label: "Design decisions that shaped the product."
+        type: string
       - name: cp-58
-        label: '03'
+        label: "01"
         type: string
       - name: cp-59
-        label: Complex data
+        label: "Role-based home"
         type: string
       - name: cp-60
-        label: Make dense school data easier to scan.
+        label: "Give each role a useful starting point."
         type: string
       - name: cp-61
-        label: Tables, filters, cards and grouped information create a cl…
+        label: "The school dashboard starts with operational health; the p…"
         type: text
       - name: cp-62
-        label: '04'
+        label: "02"
         type: string
       - name: cp-63
-        label: Parent simplicity
+        label: "Information hierarchy"
         type: string
       - name: cp-64
-        label: Remove school-level complexity from the parent view.
+        label: "Put the most important information first."
         type: string
       - name: cp-65
-        label: Parents see relevant information instead of the operationa…
+        label: "Summary cards, alerts and recent activity help users under…"
         type: text
       - name: cp-66
-        label: '05'
+        label: "03"
         type: string
       - name: cp-67
-        label: AI-assisted product building
+        label: "Complex data"
         type: string
       - name: cp-68
-        label: Use AI as a building partner, not a replacement for design…
+        label: "Make dense school data easier to scan."
         type: string
       - name: cp-69
-        label: Google AI Studio helped turn product ideas into a working …
+        label: "Tables, filters, cards and grouped information create a cl…"
         type: text
       - name: cp-70
-        label: Interface
+        label: "04"
         type: string
       - name: cp-71
-        label: Same system. Two different mental models.
+        label: "Parent simplicity"
         type: string
       - name: cp-72
-        label: The strongest part of Campus Pilot is the contrast between…
-        type: text
+        label: "Remove school-level complexity from the parent view."
+        type: string
       - name: cp-73
-        label: 'Parent dashboard: one child, today''s updates and what need…'
+        label: "Parents see relevant information instead of the operationa…"
         type: text
       - name: cp-74
-        label: A connected product, from overview to everyday tasks.
+        label: "05"
         type: string
       - name: cp-75
-        label: A few representative screens show how the same product sys…
-        type: text
+        label: "AI-assisted product building"
+        type: string
       - name: cp-76
-        label: Have a similar project in mind?
+        label: "Use AI as a building partner, not a replacement for design…"
         type: string
       - name: cp-77
-        label: I'm open to full-time roles and freelance projects.
-        type: string
+        label: "Google AI Studio helped turn product ideas into a working…"
+        type: text
       - name: cp-78
-        label: Say hi
+        label: "Interface"
         type: string
       - name: cp-79
-        label: Brand
+        label: "Same system. Two different mental models."
         type: string
       - name: cp-80
-        label: A brand that speaks the product's language.
-        type: string
+        label: "The strongest part of Campus Pilot is the contrast between…"
+        type: text
       - name: cp-81
-        label: Alongside the product, I created the Campus Pilot brand bo…
+        label: "The school dashboard, built for daily operations, and the…"
         type: text
       - name: cp-82
-        label: Project results
+        label: "A connected product, from overview to everyday tasks."
         type: string
       - name: cp-83
-        label: A clearer foundation for a school operating system.
-        type: string
-      - name: cp-84
-        label: Campus Pilot turns a broad set of school workflows into a …
+        label: "A few representative screens show how the same product sys…"
         type: text
+      - name: cp-84
+        label: "Select any screen to see it larger."
+        type: string
       - name: cp-85
-        label: For schools
+        label: "Brand"
         type: string
       - name: cp-86
-        label: More operational clarity
+        label: "A brand that speaks the product's language."
         type: string
       - name: cp-87
-        label: Important school information is grouped into a dashboard b…
+        label: "Alongside the product, I created the Campus Pilot brand bo…"
         type: text
       - name: cp-88
-        label: For parents
+        label: "Project results"
         type: string
       - name: cp-89
-        label: A simpler view of school life
+        label: "A clearer foundation for a school operating system."
         type: string
       - name: cp-90
-        label: Parents get a focused experience around their child instea…
+        label: "Campus Pilot turns a broad set of school workflows into a…"
         type: text
       - name: cp-91
-        label: For the product
+        label: "For schools"
         type: string
       - name: cp-92
-        label: A reusable foundation
+        label: "More operational clarity"
         type: string
       - name: cp-93
-        label: Shared patterns create a base that can support more school…
+        label: "Important school information is grouped into a dashboard b…"
         type: text
       - name: cp-94
-        label: For the designer
+        label: "For parents"
         type: string
       - name: cp-95
-        label: From idea to working product
+        label: "A simpler view of school life"
         type: string
       - name: cp-96
-        label: The project combined product thinking with AI-assisted imp…
+        label: "Parents get a focused experience around their child instea…"
         type: text
       - name: cp-97
-        label: Links
+        label: "For the product"
         type: string
       - name: cp-98
-        label: Live web app
+        label: "A reusable foundation"
         type: string
       - name: cp-99
-        label: What I learned
-        type: string
+        label: "Shared patterns create a base that can support more school…"
+        type: text
       - name: cp-100
-        label: The hardest part was not the dashboard. It was deciding wh…
-        type: text
-      - name: cp-101
-        label: This project taught me that role-based SaaS design starts …
-        type: text
-      - name: cp-102
-        label: Available for thoughtful work
+        label: "For the designer"
         type: string
+      - name: cp-101
+        label: "From idea to working product"
+        type: string
+      - name: cp-102
+        label: "The project combined product thinking with AI-assisted imp…"
+        type: text
       - name: cp-103
-        label: Let's connect and cook something tasty together.
+        label: "At a glance"
         type: string
       - name: cp-104
-        label: Say hi
+        label: "What I delivered"
         type: string
       - name: cp-105
-        label: View resume
+        label: "Role-based product structure"
         type: string
       - name: cp-106
-        label: Other work
+        label: "School dashboard"
         type: string
       - name: cp-107
-        label: Keep exploring
+        label: "Parent dashboard"
         type: string
       - name: cp-108
-        label: All projects
+        label: "Admissions and student screens"
+        type: string
+      - name: cp-109
+        label: "Brand board and social posts"
+        type: string
+      - name: cp-110
+        label: "A working web app"
+        type: string
+      - name: cp-111
+        label: "Skills"
+        type: string
+      - name: cp-112
+        label: "Product thinking UX/UI design Information architecture Das…"
+        type: text
+      - name: cp-113
+        label: "Tools"
+        type: string
+      - name: cp-114
+        label: "Google AI Studio"
+        type: text
+      - name: cp-115
+        label: "Open the live web app"
+        type: string
+      - name: cp-116
+        label: "Available for thoughtful work"
+        type: string
+      - name: cp-117
+        label: "Let's connect and cook something tasty together."
+        type: string
+      - name: cp-118
+        label: "Say hi"
+        type: string
+      - name: cp-119
+        label: "View resume"
+        type: string
+      - name: cp-120
+        label: "Other work"
+        type: string
+      - name: cp-121
+        label: "Keep exploring"
+        type: string
+      - name: cp-122
+        label: "All projects"
         type: string
   - name: text-dm
     label: Text · DigiMantra case study
@@ -1105,256 +1273,1132 @@ content:
     format: json
     fields:
       - name: dm-1
-        label: All projects
+        label: "All projects"
         type: string
       - name: dm-2
-        label: D
+        label: "D"
         type: string
       - name: dm-3
-        label: DigiMantra Branding. A new identity for a company moving f…
+        label: "DigiMantra Branding. A new identity for a company moving f…"
         type: text
       - name: dm-4
-        label: Category
+        label: "Services"
         type: string
       - name: dm-5
-        label: Technology & digital transformation
+        label: "Rebranding"
         type: string
       - name: dm-6
-        label: Period
+        label: "Visual identity"
         type: string
       - name: dm-7
-        label: Jan – Jun 2026
+        label: "Website design"
         type: string
       - name: dm-8
-        label: Role
+        label: "Category"
         type: string
       - name: dm-9
-        label: Visual identity, UX/UI design
+        label: "Technology & digital transformation"
         type: string
       - name: dm-10
-        label: Project
+        label: "Period"
         type: string
       - name: dm-11
-        label: Contribution
+        label: "Jan – Jun 2026"
         type: string
       - name: dm-12
-        label: Visual identity UX/UI design
-        type: text
+        label: "Role"
+        type: string
       - name: dm-13
-        label: Results
+        label: "Visual identity, UX/UI design"
         type: string
       - name: dm-14
-        label: 12× organic traffic 2 new clients
-        type: text
+        label: "Project"
+        type: string
       - name: dm-15
-        label: Links
+        label: "Contribution"
         type: string
       - name: dm-16
-        label: digimantra.com
-        type: string
+        label: "Visual identity UX/UI design"
+        type: text
       - name: dm-17
-        label: Case study on Framer
+        label: "Results"
         type: string
       - name: dm-18
-        label: About the project
-        type: string
-      - name: dm-19
-        label: DigiMantra is a global digital transformation company and …
+        label: "12× organic traffic 2 new clients"
         type: text
+      - name: dm-19
+        label: "Links"
+        type: string
       - name: dm-20
-        label: Building with purpose
+        label: "digimantra.com"
         type: string
       - name: dm-21
-        label: The identity is grounded in what DigiMantra believes in an…
-        type: text
-      - name: dm-22
-        label: Purpose
+        label: "About the project"
         type: string
+      - name: dm-22
+        label: "DigiMantra is a global digital transformation company and…"
+        type: text
       - name: dm-23
-        label: Serving customers
+        label: "Building with purpose"
         type: string
       - name: dm-24
-        label: Serving our customers with innovative and effective techno…
+        label: "The identity is grounded in what DigiMantra believes in an…"
         type: text
       - name: dm-25
-        label: Vision
+        label: "Purpose"
         type: string
       - name: dm-26
-        label: World-class solutions
+        label: "Serving customers"
         type: string
       - name: dm-27
-        label: Constantly driving innovative ideas to deliver world-class…
+        label: "Serving our customers with innovative and effective techno…"
         type: text
       - name: dm-28
-        label: Impact
+        label: "Vision"
         type: string
       - name: dm-29
-        label: The rebrand helped strengthen DigiMantra's digital presenc…
-        type: text
-      - name: dm-30
-        label: What I did
+        label: "World-class solutions"
         type: string
+      - name: dm-30
+        label: "Constantly driving innovative ideas to deliver world-class…"
+        type: text
       - name: dm-31
-        label: Brand
+        label: "Impact"
         type: string
       - name: dm-32
-        label: Marketing
-        type: string
+        label: "The rebrand helped strengthen DigiMantra's digital presenc…"
+        type: text
       - name: dm-33
-        label: Website
+        label: "What I did"
         type: string
       - name: dm-34
-        label: Brand
+        label: "Brand"
         type: string
       - name: dm-35
-        label: A visual language built around blue.
+        label: "Colour"
         type: string
       - name: dm-36
-        label: The color system combines confident blues with lighter sup…
-        type: text
+        label: "Brand values"
+        type: string
       - name: dm-37
-        label: The principles behind the brand.
+        label: "Identity"
         type: string
       - name: dm-38
-        label: The identity reflects the way DigiMantra works, with trust…
-        type: text
+        label: "Icon system"
+        type: string
       - name: dm-39
-        label: Trust Innovation Integrity Accountability
-        type: text
+        label: "Marketing"
+        type: string
       - name: dm-40
-        label: Bold, intelligent, and human.
+        label: "Social & print"
         type: string
       - name: dm-41
-        label: DigiMantra is built around progress. The identity reflects…
-        type: text
-      - name: dm-42
-        label: Deep blues, vibrant gradients, and clean typography create…
-        type: text
-      - name: dm-43
-        label: More than a visual system, the identity brings together AI…
-        type: text
-      - name: dm-44
-        label: Every element is designed to communicate with clarity and …
-        type: text
-      - name: dm-45
-        label: One system, different expressions.
+        label: "Website"
         type: string
-      - name: dm-46
-        label: The icon system extends the brand across different digital…
+      - name: dm-42
+        label: "Website experience"
+        type: string
+      - name: dm-43
+        label: "Brand"
+        type: string
+      - name: dm-44
+        label: "A visual language built around blue."
+        type: string
+      - name: dm-45
+        label: "The color system combines confident blues with lighter sup…"
         type: text
+      - name: dm-46
+        label: "The principles behind the brand."
+        type: string
       - name: dm-47
-        label: Line icon Solid icon Mixed line-solid icon
+        label: "The identity reflects the way DigiMantra works, with trust…"
         type: text
       - name: dm-48
-        label: Marketing
-        type: string
+        label: "Trust Innovation Integrity Accountability"
+        type: text
       - name: dm-49
-        label: One identity across every post and print.
+        label: "Bold, intelligent, and human."
         type: string
       - name: dm-50
-        label: The same blues, gradients and type carry the brand into so…
+        label: "DigiMantra is built around progress. The identity reflects…"
         type: text
       - name: dm-51
-        label: Have a similar project in mind?
-        type: string
+        label: "Deep blues, vibrant gradients, and clean typography create…"
+        type: text
       - name: dm-52
-        label: I'm open to full-time roles and freelance projects.
+        label: "One system, different expressions."
         type: string
       - name: dm-53
-        label: Say hi
-        type: string
+        label: "The icon system extends the brand across different digital…"
+        type: text
       - name: dm-54
-        label: Website
-        type: string
+        label: "Line icon Solid icon Mixed line-solid icon"
+        type: text
       - name: dm-55
-        label: A website that carries the new identity.
+        label: "Marketing"
         type: string
       - name: dm-56
-        label: The refreshed identity was carried through into the websit…
-        type: text
-      - name: dm-57
-        label: Project results
+        label: "One identity across every post and print."
         type: string
+      - name: dm-57
+        label: "The same blues, gradients and type carry the brand into so…"
+        type: text
       - name: dm-58
-        label: A more consistent, credible brand, and a website people ac…
+        label: "Website"
         type: string
       - name: dm-59
-        label: Organic traffic
+        label: "A website that carries the new identity."
         type: string
       - name: dm-60
-        label: <100
+        label: "The refreshed identity was carried through into the websit…"
         type: text
       - name: dm-61
-        label: 1,200+
+        label: "Project results"
         type: string
       - name: dm-62
-        label: Monthly organic website visits at the peak, after the rebr…
-        type: text
+        label: "A more consistent, credible brand, and a website people ac…"
+        type: string
       - name: dm-63
-        label: Growth
+        label: "Organic traffic"
         type: string
       - name: dm-64
-        label: 12×
-        type: string
-      - name: dm-65
-        label: More organic traffic compared with before the refreshed id…
+        label: "<100"
         type: text
+      - name: dm-65
+        label: "1,200+"
+        type: string
       - name: dm-66
-        label: Sales
+        label: "Monthly organic website visits at the peak, after the rebr…"
         type: string
       - name: dm-67
-        label: 2 new clients
+        label: "Growth"
         type: string
       - name: dm-68
-        label: The improved brand presence supported the sales team in on…
-        type: text
-      - name: dm-69
-        label: Brand
+        label: "12×"
         type: string
+      - name: dm-69
+        label: "More organic traffic compared with before the refreshed id…"
+        type: text
       - name: dm-70
-        label: One connected system
+        label: "Sales"
         type: string
       - name: dm-71
-        label: Colour, typography, icons and visual language working toge…
-        type: text
+        label: "2 new clients"
+        type: string
       - name: dm-72
-        label: Links
+        label: "The improved brand presence supported the sales team in on…"
         type: string
       - name: dm-73
-        label: digimantra.com
+        label: "Brand"
         type: string
       - name: dm-74
-        label: What I learned
+        label: "One connected system"
         type: string
       - name: dm-75
-        label: A strong brand is not just about creating a visual identity.
-        type: string
+        label: "Colour, typography, icons and visual language working toge…"
+        type: text
       - name: dm-76
-        label: It is about making sure every decision feels connected to …
-        type: text
+        label: "At a glance"
+        type: string
       - name: dm-77
-        label: I also learned how important consistency is when building …
-        type: text
+        label: "What I delivered"
+        type: string
       - name: dm-78
-        label: Available for thoughtful work
+        label: "Colour system"
         type: string
       - name: dm-79
-        label: Let's connect and cook something tasty together.
+        label: "Brand values and principles"
         type: string
       - name: dm-80
-        label: Say hi
+        label: "Visual language and imagery"
         type: string
       - name: dm-81
-        label: View resume
+        label: "Icon system in three styles"
         type: string
       - name: dm-82
-        label: Other work
+        label: "Social media and print designs"
         type: string
       - name: dm-83
-        label: Keep exploring
+        label: "Website visual refresh"
         type: string
       - name: dm-84
-        label: All projects
+        label: "Skills"
+        type: string
+      - name: dm-85
+        label: "Brand identity Visual design Iconography Marketing design…"
+        type: text
+      - name: dm-86
+        label: "Visit digimantra.com"
+        type: string
+      - name: dm-87
+        label: "Available for thoughtful work"
+        type: string
+      - name: dm-88
+        label: "Let's connect and cook something tasty together."
+        type: string
+      - name: dm-89
+        label: "Say hi"
+        type: string
+      - name: dm-90
+        label: "View resume"
+        type: string
+      - name: dm-91
+        label: "Other work"
+        type: string
+      - name: dm-92
+        label: "Keep exploring"
+        type: string
+      - name: dm-93
+        label: "All projects"
+        type: string
+  - name: text-ct
+    label: Text · CTIKS case study
+    type: file
+    path: portfolio-site/content/text/ctiks.json
+    format: json
+    fields:
+      - name: ct-1
+        label: "All projects"
+        type: string
+      - name: ct-2
+        label: "CTIKS, IIT Bombay. A digital home for India's living knowl…"
+        type: text
+      - name: ct-3
+        label: "Services"
+        type: string
+      - name: ct-4
+        label: "Information architecture"
+        type: string
+      - name: ct-5
+        label: "UX/UI design"
+        type: string
+      - name: ct-6
+        label: "Visual language"
+        type: string
+      - name: ct-7
+        label: "Category"
+        type: string
+      - name: ct-8
+        label: "Education, Institutional website"
+        type: string
+      - name: ct-9
+        label: "Period"
+        type: string
+      - name: ct-10
+        label: "2026"
+        type: string
+      - name: ct-11
+        label: "Role"
+        type: string
+      - name: ct-12
+        label: "UX/UI design, Visual design"
+        type: string
+      - name: ct-13
+        label: "Project"
+        type: string
+      - name: ct-14
+        label: "Contribution"
+        type: string
+      - name: ct-15
+        label: "Research & IA UX/UI design Visual language Responsive desi…"
+        type: text
+      - name: ct-16
+        label: "Built with"
+        type: string
+      - name: ct-17
+        label: "Figma"
+        type: text
+      - name: ct-18
+        label: "Links"
+        type: string
+      - name: ct-19
+        label: "Live website"
+        type: string
+      - name: ct-20
+        label: "About the project"
+        type: string
+      - name: ct-21
+        label: "The Centre for Traditional Indian Knowledge and Skills (CT…"
+        type: text
+      - name: ct-22
+        label: "Challenge"
+        type: string
+      - name: ct-23
+        label: "It had to feel like IIT Bombay and like India's knowledge…"
+        type: text
+      - name: ct-24
+        label: "Most institute websites are built only for information. CT…"
+        type: text
+      - name: ct-25
+        label: "Credibility"
+        type: string
+      - name: ct-26
+        label: "An academic voice"
+        type: string
+      - name: ct-27
+        label: "Prospective scholars should trust the site as part of IIT…"
+        type: text
+      - name: ct-28
+        label: "Culture"
+        type: string
+      - name: ct-29
+        label: "Rooted, not decorative"
+        type: string
+      - name: ct-30
+        label: "Indian visual traditions had to carry meaning, without tur…"
+        type: text
+      - name: ct-31
+        label: "Clarity"
+        type: string
+      - name: ct-32
+        label: "Dense academic content"
+        type: string
+      - name: ct-33
+        label: "Eligibility rules, six areas of specialisation and admissi…"
+        type: text
+      - name: ct-34
+        label: "Growth"
+        type: string
+      - name: ct-35
+        label: "A new centre, still filling up"
+        type: string
+      - name: ct-36
+        label: "Events, news and projects arrive over time, so even empty…"
+        type: text
+      - name: ct-37
+        label: "Solution"
+        type: string
+      - name: ct-38
+        label: "I designed the site in two layers. The structure is calm a…"
+        type: text
+      - name: ct-39
+        label: "What I did"
+        type: string
+      - name: ct-40
+        label: "Strategy"
+        type: string
+      - name: ct-41
+        label: "Audiences"
+        type: string
+      - name: ct-42
+        label: "Information architecture"
+        type: string
+      - name: ct-43
+        label: "Design language"
+        type: string
+      - name: ct-44
+        label: "Motto and colour"
+        type: string
+      - name: ct-45
+        label: "Type and motifs"
+        type: string
+      - name: ct-46
+        label: "Key decisions"
+        type: string
+      - name: ct-47
+        label: "Interface"
+        type: string
+      - name: ct-48
+        label: "Website showcase"
+        type: string
+      - name: ct-49
+        label: "Mobile"
+        type: string
+      - name: ct-50
+        label: "Strategy"
+        type: string
+      - name: ct-51
+        label: "Start with who visits, then decide what they need to find."
+        type: string
+      - name: ct-52
+        label: "Before any visuals, I listed everything the centre wanted…"
+        type: text
+      - name: ct-53
+        label: "Prospective scholars"
+        type: string
+      - name: ct-54
+        label: "Academics → Ph.D. → Apply"
+        type: string
+      - name: ct-55
+        label: "Ph.D. and M.Sc. applicants checking eligibility, key dates…"
+        type: string
+      - name: ct-56
+        label: "Researchers"
+        type: string
+      - name: ct-57
+        label: "Research → People → Profile"
+        type: string
+      - name: ct-58
+        label: "People exploring research areas, faculty expertise and pub…"
+        type: string
+      - name: ct-59
+        label: "Community"
+        type: string
+      - name: ct-60
+        label: "Activities → Events"
+        type: string
+      - name: ct-61
+        label: "Workshop participants and readers following events, confer…"
+        type: string
+      - name: ct-62
+        label: "The centre"
+        type: string
+      - name: ct-63
+        label: "Templates that grow"
+        type: string
+      - name: ct-64
+        label: "Faculty and staff need a structure that can grow as progra…"
+        type: text
+      - name: ct-65
+        label: "Content audit"
+        type: string
+      - name: ct-66
+        label: "Audience paths"
+        type: string
+      - name: ct-67
+        label: "Sitemap"
+        type: string
+      - name: ct-68
+        label: "Wireframes"
+        type: string
+      - name: ct-69
+        label: "Visual language"
+        type: string
+      - name: ct-70
+        label: "UI and handoff"
+        type: string
+      - name: ct-71
+        label: "“Let tradition live in the details, and let the layout sta…"
+        type: text
+      - name: ct-72
+        label: "A sitemap built around the centre's real work."
+        type: string
+      - name: ct-73
+        label: "The navigation mirrors how the centre is organised: people…"
+        type: text
+      - name: ct-74
+        label: "Design language"
+        type: string
+      - name: ct-75
+        label: "Rooted in Indian tradition. Built for reading."
+        type: string
+      - name: ct-76
+        label: "I started from what the centre already stood for: its mott…"
+        type: text
+      - name: ct-77
+        label: "The motto on the home page: Sanskrit in Devanagari first,…"
+        type: text
+      - name: ct-78
+        label: "Colours taken from Indian materials."
+        type: string
+      - name: ct-79
+        label: "Six colours, each named after a material from everyday Ind…"
+        type: text
+      - name: ct-80
+        label: "Four typefaces, two scripts, six motifs."
+        type: string
+      - name: ct-81
+        label: "Red Rose carries section titles like a stone inscription,…"
+        type: text
+      - name: ct-82
+        label: "Padma (lotus) Kolam Cusped arch Jaal pattern Surya (sun) M…"
+        type: text
+      - name: ct-83
+        label: "Design decisions that shaped the website."
+        type: string
+      - name: ct-84
+        label: "01"
+        type: string
+      - name: ct-85
+        label: "Colour"
+        type: string
+      - name: ct-86
+        label: "Sindoor for action, chandan for reading."
+        type: string
+      - name: ct-87
+        label: "Red marks everything you can act on. Long text sits on a w…"
+        type: text
+      - name: ct-88
+        label: "02"
+        type: string
+      - name: ct-89
+        label: "Shape"
+        type: string
+      - name: ct-90
+        label: "Buttons borrowed from cusped arches."
+        type: string
+      - name: ct-91
+        label: "The scalloped buttons and the \"IIT Bombay\" label give the…"
+        type: text
+      - name: ct-92
+        label: "03"
+        type: string
+      - name: ct-93
+        label: "Language"
+        type: string
+      - name: ct-94
+        label: "Sanskrit first, English second."
+        type: string
+      - name: ct-95
+        label: "The motto leads in Devanagari, followed by its translitera…"
+        type: text
+      - name: ct-96
+        label: "04"
+        type: string
+      - name: ct-97
+        label: "Pattern"
+        type: string
+      - name: ct-98
+        label: "Pattern at the edges, calm in the middle."
+        type: string
+      - name: ct-99
+        label: "Block-print patterns appear only in page banners and the f…"
+        type: text
+      - name: ct-100
+        label: "05"
+        type: string
+      - name: ct-101
+        label: "Readability"
+        type: string
+      - name: ct-102
+        label: "Academic content, set for scanning."
+        type: string
+      - name: ct-103
+        label: "Highlight cards, accordions and numbered steps break eligi…"
+        type: text
+      - name: ct-104
+        label: "Interface"
+        type: string
+      - name: ct-105
+        label: "Nine page templates, one calm structure."
+        type: string
+      - name: ct-106
+        label: "In Figma, I designed nine page templates, from the home pa…"
+        type: text
+      - name: ct-107
+        label: "The nine desktop templates in Figma: Home, About, People,…"
+        type: text
+      - name: ct-108
+        label: "Ph.D.: admissions and key dates first"
+        type: string
+      - name: ct-109
+        label: "The full home page"
+        type: string
+      - name: ct-110
+        label: "Figma to live site"
+        type: string
+      - name: ct-111
+        label: "9"
+        type: string
+      - name: ct-112
+        label: "page templates"
+        type: string
+      - name: ct-113
+        label: "Home About People Faculty profile Academics Ph.D. M.Sc. Ac…"
+        type: text
+      - name: ct-114
+        label: "People: faculty and their areas of work"
+        type: string
+      - name: ct-115
+        label: "Faculty profile: contact card first"
+        type: string
+      - name: ct-116
+        label: "Knowledge as disciplined pursuit"
+        type: string
+      - name: ct-117
+        label: "The motto, set in Laila"
+        type: string
+      - name: ct-118
+        label: "Academics: four programmes"
+        type: string
+      - name: ct-119
+        label: "Research: six areas, one image each"
+        type: string
+      - name: ct-120
+        label: "About: the story behind the emblem"
+        type: string
+      - name: ct-121
+        label: "Activities: filter by type and time"
+        type: string
+      - name: ct-122
+        label: "Contact: address, travel and map"
+        type: string
+      - name: ct-123
+        label: "The home page scrolls on its own. Select any screen to see…"
+        type: string
+      - name: ct-124
+        label: "The pages that carry the most weight."
+        type: string
+      - name: ct-125
+        label: "Home"
+        type: string
+      - name: ct-126
+        label: "A first screen that sets the tone"
+        type: string
+      - name: ct-127
+        label: "The motto over a carved temple hall, then the centre's thr…"
+        type: text
+      - name: ct-128
+        label: "Ph.D. programme"
+        type: string
+      - name: ct-129
+        label: "The most complex page, made scannable"
+        type: string
+      - name: ct-130
+        label: "Admissions sit at the top with dates and Apply Now. Eligib…"
+        type: text
+      - name: ct-131
+        label: "Faculty profile"
+        type: string
+      - name: ct-132
+        label: "A long academic CV, easy to navigate"
+        type: string
+      - name: ct-133
+        label: "A contact card anchors the profile, and tabs for Education…"
+        type: text
+      - name: ct-134
+        label: "Empty states"
+        type: string
+      - name: ct-135
+        label: "Ready before the content is"
+        type: string
+      - name: ct-136
+        label: "Events and announcements show considered messages until th…"
+        type: text
+      - name: ct-137
+        label: "Mobile"
+        type: string
+      - name: ct-138
+        label: "The same character on a small screen."
+        type: string
+      - name: ct-139
+        label: "On mobile, the header keeps both emblems and the \"IIT Bomb…"
+        type: text
+      - name: ct-140
+        label: "Project results"
+        type: string
+      - name: ct-141
+        label: "A website that feels like IIT Bombay and like India's know…"
+        type: text
+      - name: ct-142
+        label: "For applicants"
+        type: string
+      - name: ct-143
+        label: "Admissions in one place"
+        type: string
+      - name: ct-144
+        label: "Dates, eligibility, procedure and the brochure sit togethe…"
+        type: string
+      - name: ct-145
+        label: "For researchers"
+        type: string
+      - name: ct-146
+        label: "Expertise you can find"
+        type: string
+      - name: ct-147
+        label: "Each research area links to the faculty working on it, and…"
+        type: text
+      - name: ct-148
+        label: "For the centre"
+        type: string
+      - name: ct-149
+        label: "Room to grow"
+        type: string
+      - name: ct-150
+        label: "News, announcements and events have templates ready for wh…"
+        type: string
+      - name: ct-151
+        label: "Scope"
+        type: string
+      - name: ct-152
+        label: "9 templates"
+        type: string
+      - name: ct-153
+        label: "Desktop and mobile, covering 4 academic programmes and 6 a…"
+        type: string
+      - name: ct-154
+        label: "At a glance"
+        type: string
+      - name: ct-155
+        label: "What I delivered"
+        type: string
+      - name: ct-156
+        label: "Content audit and sitemap"
+        type: string
+      - name: ct-157
+        label: "Paths for four visitor groups"
+        type: string
+      - name: ct-158
+        label: "Visual language: colour, type and motifs"
+        type: string
+      - name: ct-159
+        label: "Nine desktop page templates"
+        type: string
+      - name: ct-160
+        label: "Mobile layouts"
+        type: string
+      - name: ct-161
+        label: "Figma files ready for development"
+        type: string
+      - name: ct-162
+        label: "Skills"
+        type: string
+      - name: ct-163
+        label: "User research Information architecture UX/UI design Visual…"
+        type: text
+      - name: ct-164
+        label: "Tools"
+        type: string
+      - name: ct-165
+        label: "Figma"
+        type: text
+      - name: ct-166
+        label: "Visit ctiks.iitb.ac.in"
+        type: string
+      - name: ct-167
+        label: "Available for thoughtful work"
+        type: string
+      - name: ct-168
+        label: "Let's connect and cook something tasty together."
+        type: string
+      - name: ct-169
+        label: "Say hi"
+        type: string
+      - name: ct-170
+        label: "View resume"
+        type: string
+      - name: ct-171
+        label: "Other work"
+        type: string
+      - name: ct-172
+        label: "Keep exploring"
+        type: string
+      - name: ct-173
+        label: "All projects"
+        type: string
+  - name: text-pe
+    label: Text · Pay Equity case study
+    type: file
+    path: portfolio-site/content/text/payequity.json
+    format: json
+    fields:
+      - name: pe-1
+        label: "All projects"
+        type: string
+      - name: pe-2
+        label: "Pay Equity. A fresh brand identity and website for fairer…"
+        type: text
+      - name: pe-3
+        label: "Services"
+        type: string
+      - name: pe-4
+        label: "Brand identity"
+        type: string
+      - name: pe-5
+        label: "Logo design"
+        type: string
+      - name: pe-6
+        label: "Website redesign"
+        type: string
+      - name: pe-7
+        label: "Category"
+        type: string
+      - name: pe-8
+        label: "HR technology"
+        type: string
+      - name: pe-9
+        label: "Period"
+        type: string
+      - name: pe-10
+        label: "2026"
+        type: string
+      - name: pe-11
+        label: "Role"
+        type: string
+      - name: pe-12
+        label: "Brand identity, UX/UI design"
+        type: string
+      - name: pe-13
+        label: "Project"
+        type: string
+      - name: pe-14
+        label: "Contribution"
+        type: string
+      - name: pe-15
+        label: "Brand strategy Visual identity Website design Responsive d…"
+        type: text
+      - name: pe-16
+        label: "Built with"
+        type: string
+      - name: pe-17
+        label: "Figma"
+        type: text
+      - name: pe-18
+        label: "Links"
+        type: string
+      - name: pe-19
+        label: "payequity.in"
+        type: string
+      - name: pe-20
+        label: "About the project"
+        type: string
+      - name: pe-21
+        label: "Pay Equity helps companies find and fix unfair pay gaps wi…"
+        type: text
+      - name: pe-22
+        label: "Challenge"
+        type: string
+      - name: pe-23
+        label: "An important message, hidden behind an outdated look."
+        type: text
+      - name: pe-24
+        label: "The old website mixed dark photo overlays, blue buttons an…"
+        type: text
+      - name: pe-25
+        label: "Logo"
+        type: string
+      - name: pe-26
+        label: "A mark that works everywhere"
+        type: string
+      - name: pe-27
+        label: "Clear on a browser tab and on a billboard, in colour and i…"
+        type: string
+      - name: pe-28
+        label: "Identity"
+        type: string
+      - name: pe-29
+        label: "A look people remember"
+        type: string
+      - name: pe-30
+        label: "Colour, type and pattern that feel fresh, confident and ea…"
+        type: string
+      - name: pe-31
+        label: "Consistency"
+        type: string
+      - name: pe-32
+        label: "One brand on every channel"
+        type: string
+      - name: pe-33
+        label: "Website, social media, print and merchandise that feel lik…"
+        type: string
+      - name: pe-34
+        label: "Website"
+        type: string
+      - name: pe-35
+        label: "A clear path to action"
+        type: string
+      - name: pe-36
+        label: "Solutions, free guides and insights, each with one obvious…"
+        type: string
+      - name: pe-37
+        label: "Solution"
+        type: string
+      - name: pe-38
+        label: "I kept the idea behind the old logo, two overlapping squar…"
+        type: text
+      - name: pe-39
+        label: "Before"
+        type: string
+      - name: pe-40
+        label: "After"
+        type: string
+      - name: pe-41
+        label: "Drag the handle to compare the old home page with the new…"
+        type: string
+      - name: pe-42
+        label: "What I did"
+        type: string
+      - name: pe-43
+        label: "Brand"
+        type: string
+      - name: pe-44
+        label: "Logo"
+        type: string
+      - name: pe-45
+        label: "Colour, type and pattern"
+        type: string
+      - name: pe-46
+        label: "Brand in use"
+        type: string
+      - name: pe-47
+        label: "Website"
+        type: string
+      - name: pe-48
+        label: "Website design"
+        type: string
+      - name: pe-49
+        label: "Mobile design"
+        type: string
+      - name: pe-50
+        label: "Laptop, phone and product"
+        type: string
+      - name: pe-51
+        label: "Brand"
+        type: string
+      - name: pe-52
+        label: "A mark made of two equal squares."
+        type: string
+      - name: pe-53
+        label: "The old logo already used two overlapping squares. I made…"
+        type: text
+      - name: pe-54
+        label: "Colour, type and pattern from one idea."
+        type: string
+      - name: pe-55
+        label: "Deep green carries the brand and lime marks every action,…"
+        type: text
+      - name: pe-56
+        label: "One identity wherever people meet it."
+        type: string
+      - name: pe-57
+        label: "From street billboards and a pitch deck to a tote bag and…"
+        type: text
+      - name: pe-58
+        label: "Select any image to see it larger."
+        type: string
+      - name: pe-59
+        label: "Social media, ready to reuse."
+        type: string
+      - name: pe-60
+        label: "Post templates, the LinkedIn page and profile images share…"
+        type: text
+      - name: pe-61
+        label: "Website"
+        type: string
+      - name: pe-62
+        label: "A website that explains, then leads to action."
+        type: string
+      - name: pe-63
+        label: "The home page now follows the visitor's questions: what Pa…"
+        type: text
+      - name: pe-64
+        label: "The full home page, scrolling on its own. Select it to ope…"
+        type: string
+      - name: pe-65
+        label: "Real content, new structure."
+        type: string
+      - name: pe-66
+        label: "I kept Pay Equity's own content, its solution packs, free…"
+        type: text
+      - name: pe-67
+        label: "Hero"
+        type: string
+      - name: pe-68
+        label: "Championing Pay Equity"
+        type: string
+      - name: pe-69
+        label: "The promise in one line, a short explanation and a single…"
+        type: string
+      - name: pe-70
+        label: "Solutions"
+        type: string
+      - name: pe-71
+        label: "Three focus areas"
+        type: string
+      - name: pe-72
+        label: "Pay Equity & Transparency, Communication and the JPA Solut…"
+        type: string
+      - name: pe-73
+        label: "Free resources"
+        type: string
+      - name: pe-74
+        label: "Four guides to download"
+        type: string
+      - name: pe-75
+        label: "Making equal work visible, from talk to action, a practica…"
+        type: text
+      - name: pe-76
+        label: "Insights"
+        type: string
+      - name: pe-77
+        label: "The latest thinking"
+        type: string
+      - name: pe-78
+        label: "Articles on the ROI of pay equity, what employees should k…"
+        type: string
+      - name: pe-79
+        label: "Built for phones, too."
+        type: string
+      - name: pe-80
+        label: "On phones every section stacks into one column with the sa…"
+        type: text
+      - name: pe-81
+        label: "The mobile home page, scrolling on its own. Select it to o…"
+        type: string
+      - name: pe-82
+        label: "The same brand on every screen."
+        type: string
+      - name: pe-83
+        label: "The website, a phone in hand and product moments, like the…"
+        type: text
+      - name: pe-84
+        label: "Project results"
+        type: string
+      - name: pe-85
+        label: "A new logo, a complete visual identity and a redesigned we…"
+        type: string
+      - name: pe-86
+        label: "Pay Equity now has a mark that works at every size, colour…"
+        type: text
+      - name: pe-87
+        label: "At a glance"
+        type: string
+      - name: pe-88
+        label: "What I delivered"
+        type: string
+      - name: pe-89
+        label: "Logo and brand mark"
+        type: string
+      - name: pe-90
+        label: "Colour palette and typography"
+        type: string
+      - name: pe-91
+        label: "Checker pattern"
+        type: string
+      - name: pe-92
+        label: "Social media templates"
+        type: string
+      - name: pe-93
+        label: "Print and outdoor designs"
+        type: string
+      - name: pe-94
+        label: "Website design for desktop and mobile"
+        type: string
+      - name: pe-95
+        label: "Skills"
+        type: string
+      - name: pe-96
+        label: "Brand strategy Logo design Visual identity Art direction U…"
+        type: text
+      - name: pe-97
+        label: "Tools"
+        type: string
+      - name: pe-98
+        label: "Figma"
+        type: text
+      - name: pe-99
+        label: "Visit payequity.in"
+        type: string
+      - name: pe-100
+        label: "Available for thoughtful work"
+        type: string
+      - name: pe-101
+        label: "Let's connect and cook something tasty together."
+        type: string
+      - name: pe-102
+        label: "Say hi"
+        type: string
+      - name: pe-103
+        label: "View resume"
+        type: string
+      - name: pe-104
+        label: "Other work"
+        type: string
+      - name: pe-105
+        label: "Keep exploring"
+        type: string
+      - name: pe-106
+        label: "All projects"
         type: string
   - name: text-footer
     label: Text · Footer
