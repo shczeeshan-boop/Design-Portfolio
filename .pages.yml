@@ -24,7 +24,7 @@ content:
       - name: location
         label: Header subtitle
         type: string
-        description: The small line under your name in the header, e.g. "Based in India".
+        description: The small line under your name in the header, e.g. "Product & UX/UI Designer".
       - name: email
         label: Email address
         type: string
@@ -66,7 +66,7 @@ content:
       - name: linkPayEquity
         label: Pay Equity · footer link
         type: string
-        description: Used in the footer.
+        description: 'Used in the footer. A page on this site (like #/projects/payequity) or a full web address.'
       - name: avatar
         label: Avatar
         type: image
@@ -192,6 +192,8 @@ content:
                   label: Notion
                 - value: openai-icon
                   label: ChatGPT
+                - value: claude
+                  label: Claude
                 - value: none
                   label: None (use the uploaded icon)
           - name: icon
@@ -232,6 +234,10 @@ content:
             label: Address in the preview window
             type: string
             description: e.g. pacefin.com
+          - name: button
+            label: Button text
+            type: string
+            description: 'e.g. See the case study, Open the live app. Empty: chosen from the link.'
         list:
           collapsible:
             collapsed: true
@@ -313,6 +319,10 @@ content:
             label: Logo background
             type: string
             description: 'Any CSS colour or gradient, e.g. #236df2 or linear-gradient(145deg,#1d4ed8,#0ea5a4).'
+          - name: logoFill
+            label: Logo fills the square
+            type: boolean
+            description: Turn on for a logo that has its own background, like a seal or a badge.
         list:
           collapsible:
             collapsed: true
@@ -326,6 +336,16 @@ content:
         label: More work under the DigiMantra case study
         type: string
         description: Project titles from the list above, in order. Usually two.
+        list: true
+      - name: moreCtiks
+        label: More work under the CTIKS case study
+        type: string
+        description: Project titles from the list above, in order.
+        list: true
+      - name: morePayEquity
+        label: More work under the Pay Equity case study
+        type: string
+        description: Project titles from the list above, in order.
         list: true
   - name: playground
     label: Playground
@@ -347,10 +367,14 @@ content:
             label: Category
             type: string
             description: e.g. Web UI, Data viz
-          - name: wide
-            label: Wide tile
-            type: boolean
-            description: Spans two columns on large screens.
+          - name: video
+            label: Video (optional)
+            type: file
+            description: An .mp4 that plays in the grid and in the preview. The image above is its cover.
+          - name: embed
+            label: Interactive embed (optional)
+            type: string
+            description: Paste an embed link or the full iframe code (Figma prototype, CodePen, an AI Studio app…). The preview then opens it live, so people can use it.
           - name: brief
             label: Brief (shown in the preview)
             type: text
@@ -372,10 +396,14 @@ content:
             label: Category
             type: string
             description: e.g. Web UI, Data viz
-          - name: wide
-            label: Wide tile
-            type: boolean
-            description: Spans two columns on large screens.
+          - name: video
+            label: Video (optional)
+            type: file
+            description: An .mp4 that plays in the grid and in the preview. The image above is its cover.
+          - name: embed
+            label: Interactive embed (optional)
+            type: string
+            description: Paste an embed link or the full iframe code (Figma prototype, CodePen, an AI Studio app…). The preview then opens it live, so people can use it.
           - name: brief
             label: Brief (shown in the preview)
             type: text
@@ -513,9 +541,6 @@ content:
       - name: shot_dm
         label: DigiMantra website
         type: image
-      - name: shot_rd
-        label: Revision Dojo website
-        type: image
       - name: cs_cp_school
         label: "Campus Pilot · school dashboard"
         type: image
@@ -552,8 +577,8 @@ content:
       - name: cs_dm_web
         label: "DigiMantra · website"
         type: image
-      - name: cs_ct_logo
-        label: "CTIKS · emblem"
+      - name: cs_ct_mark
+        label: "CTIKS · logo (square, beige)"
         type: image
       - name: cs_ct_poster
         label: "CTIKS · showreel poster"
@@ -664,7 +689,7 @@ content:
     format: json
     fields:
       - name: home-1
-        label: Product & UX/UI Designer
+        label: Product, UX/UI & brand design
         type: string
       - name: home-2
         label: I turn messy ideas into clear, useful digital experiences.
@@ -2320,10 +2345,7 @@ content:
         label: Contact
         type: string
       - name: footer-9
-        label: Campus Pilot
-        type: string
-      - name: footer-10
-        label: DigiMantra
+        label: CTIKS, IIT Bombay
         type: string
       - name: footer-11
         label: Pay Equity

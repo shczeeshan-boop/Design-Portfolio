@@ -53,20 +53,12 @@
   ],
   "selected": [
     {
-      "title": "Campus Pilot",
-      "desc": "Designing one school platform for two very different users.",
-      "tags": "EdTech SaaS · Product Design · AI development",
-      "image": "images/cpd.jpg",
-      "link": "#/projects/campus-pilot",
-      "color": "#236df2"
-    },
-    {
-      "title": "DigiMantra Branding",
-      "desc": "A new identity for a company moving forward.",
-      "tags": "Visual identity · UX/UI",
-      "image": "images/dm.jpg",
-      "link": "#/projects/digimantra",
-      "color": "#1a1a12"
+      "title": "CTIKS, IIT Bombay",
+      "desc": "A website for India's living knowledge traditions.",
+      "tags": "Website design · UX/UI design",
+      "image": "images/ctiks/cs_ct_t_home.webp",
+      "link": "#/projects/ctiks",
+      "color": "#F3E7D4"
     },
     {
       "title": "Pay Equity",
@@ -75,22 +67,6 @@
       "image": "images/payequity/cs_pe_collage.webp",
       "link": "#/projects/payequity",
       "color": "#04392A"
-    },
-    {
-      "title": "PaceFin",
-      "desc": "Website redesign for pacefin.com.",
-      "tags": "FinTech · Website redesign",
-      "image": "images/pf.jpg",
-      "link": "https://www.behance.net/gallery/212077997/Website-Redesign-Pacefincom",
-      "color": "#236df2"
-    },
-    {
-      "title": "Revision Dojo",
-      "desc": "Redesigning a search experience for over 500,000 IB students.",
-      "tags": "EdTech · Search UX",
-      "image": "images/rd.jpg",
-      "link": "https://www.revisiondojo.com/",
-      "color": "#ef6300"
     }
   ],
   "live": [
@@ -111,15 +87,6 @@
       "preview": "images/dm.jpg",
       "logo": "",
       "color": "linear-gradient(145deg,#1d4ed8,#0ea5a4)"
-    },
-    {
-      "name": "Revision Dojo",
-      "tags": "EdTech, Search UX",
-      "domain": "revisiondojo.com",
-      "link": "https://www.revisiondojo.com/",
-      "preview": "images/rd.jpg",
-      "logo": "",
-      "color": "linear-gradient(145deg,#8b5cf6,#6d28d9)"
     }
   ],
   "tools": [
@@ -142,12 +109,6 @@
       "icon": ""
     },
     {
-      "name": "Illustrator",
-      "use": "Brand marks & icon systems",
-      "logo": "adobe-illustrator",
-      "icon": ""
-    },
-    {
       "name": "Photoshop",
       "use": "Visuals & marketing assets",
       "logo": "adobe-photoshop",
@@ -164,6 +125,12 @@
       "use": "Research, ideation & UX writing",
       "logo": "openai-icon",
       "icon": ""
+    },
+    {
+      "name": "Claude",
+      "use": "Thinking partner for research, writing & prototypes",
+      "logo": "claude",
+      "icon": ""
     }
   ],
   "services": [
@@ -178,8 +145,9 @@
         "AI-assisted prototypes that work"
       ],
       "image": "images/cpd.jpg",
-      "link": "#/projects/campus-pilot",
-      "linkLabel": "campuspilot · dashboard"
+      "link": "https://campus-pilot-platform-695157361080.asia-southeast1.run.app/",
+      "linkLabel": "campuspilot · live app",
+      "button": "Open the live app"
     },
     {
       "tab": "Redesign",
@@ -191,9 +159,10 @@
         "Website redesign in Figma & Framer",
         "Responsive UI & design handoff"
       ],
-      "image": "images/pf.jpg",
-      "link": "https://www.behance.net/gallery/212077997/Website-Redesign-Pacefincom",
-      "linkLabel": "pacefin.com"
+      "image": "images/payequity/cs_pe_after.webp",
+      "link": "#/projects/payequity",
+      "linkLabel": "payequity · website",
+      "button": "See the case study"
     },
     {
       "tab": "Brand",
@@ -206,8 +175,9 @@
         "Brand-led website experience"
       ],
       "image": "images/cs_dm_cover.jpg",
-      "link": "#/projects/digimantra",
-      "linkLabel": "digimantra · brand book"
+      "link": "https://digimantra.com/",
+      "linkLabel": "digimantra · brand book",
+      "button": "Visit digimantra.com"
     }
   ],
   "ways": [

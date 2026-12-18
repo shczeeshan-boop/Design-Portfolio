@@ -1,44 +1,15 @@
 {
   "projects": [
     {
-      "title": "Campus Pilot",
-      "desc": "Designing one school platform for two very different users",
-      "year": "2026",
-      "industry": "EdTech, SaaS",
-      "image": "images/cs_cp_school.jpg",
-      "link": "#/projects/campus-pilot",
-      "logo": "images/logo-campus-pilot.svg",
-      "color": "#eef1ff"
-    },
-    {
-      "title": "DigiMantra Branding",
-      "desc": "A new identity for a company moving forward",
-      "year": "2026",
-      "industry": "Technology, Branding",
-      "image": "images/cs_dm_cover.jpg",
-      "link": "#/projects/digimantra",
-      "logo": "",
-      "color": "linear-gradient(145deg,#1d4ed8,#0ea5a4)"
-    },
-    {
       "title": "CTIKS, IIT Bombay",
       "desc": "A digital home for India's living knowledge traditions",
       "year": "2026",
       "industry": "Education, Web design",
       "image": "images/ctiks/cs_ct_t_home.webp",
       "link": "#/projects/ctiks",
-      "logo": "images/ctiks/cs_ct_logo.webp",
-      "color": "#ffffff"
-    },
-    {
-      "title": "Revision Dojo",
-      "desc": "Redesigning a comprehensive search experience for over 500,000 IB students",
-      "year": "Live product",
-      "industry": "EdTech, Search UX",
-      "image": "images/rd.jpg",
-      "link": "https://www.revisiondojo.com/",
-      "logo": "",
-      "color": "linear-gradient(145deg,#8b5cf6,#6d28d9)"
+      "logo": "images/ctiks/cs_ct_mark.webp",
+      "color": "#F3E7D4",
+      "logoFill": true
     },
     {
       "title": "Pay Equity",
@@ -47,26 +18,23 @@
       "industry": "HR technology, Brand identity",
       "image": "images/payequity/cs_pe_collage.webp",
       "link": "#/projects/payequity",
-      "logo": "images/payequity/pe-mark.svg",
-      "color": "#ffffff"
-    },
-    {
-      "title": "PaceFin",
-      "desc": "Website redesign for pacefin.com",
-      "year": "On Behance",
-      "industry": "FinTech, Website redesign",
-      "image": "images/pf.jpg",
-      "link": "https://www.behance.net/gallery/212077997/Website-Redesign-Pacefincom",
-      "logo": "",
-      "color": "#236df2"
+      "logo": "images/payequity/pe-mark-light.svg",
+      "color": "#04392A",
+      "logoFill": false
     }
   ],
   "moreCampusPilot": [
-    "DigiMantra Branding",
-    "Revision Dojo"
+    "CTIKS, IIT Bombay",
+    "Pay Equity"
   ],
   "moreDigiMantra": [
-    "Campus Pilot",
+    "Pay Equity",
+    "CTIKS, IIT Bombay"
+  ],
+  "moreCtiks": [
     "Pay Equity"
+  ],
+  "morePayEquity": [
+    "CTIKS, IIT Bombay"
   ]
 }
