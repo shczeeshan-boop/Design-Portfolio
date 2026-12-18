@@ -151,9 +151,6 @@ content:
             label: Link
             type: string
             description: 'A page on this site (like #/projects/campus-pilot) or a full web address (https://…).'
-          - name: preview
-            label: Hover preview image
-            type: image
           - name: logo
             label: Logo (optional)
             type: image
