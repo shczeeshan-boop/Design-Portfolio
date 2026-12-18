@@ -555,56 +555,38 @@ content:
       - name: cs_ct_logo
         label: "CTIKS · emblem"
         type: image
-      - name: cs_ct_cover
-        label: "CTIKS · cover"
+      - name: cs_ct_poster
+        label: "CTIKS · showreel poster"
         type: image
-      - name: cs_ct_sitemap
-        label: "CTIKS · sitemap"
+      - name: cs_ct_reel
+        label: "CTIKS · showreel video (MP4)"
         type: image
-      - name: cs_ct_motto_home
-        label: "CTIKS · motto on home page"
+      - name: cs_ct_ui_hero
+        label: "CTIKS · home page hero"
         type: image
-      - name: cs_ct_palette
-        label: "CTIKS · colour palette"
+      - name: cs_ct_full
+        label: "CTIKS · full home page (scrolls on its own)"
         type: image
-      - name: cs_ct_type
-        label: "CTIKS · typefaces"
+      - name: cs_ct_t_phd
+        label: "CTIKS page · Ph.D. programme"
         type: image
-      - name: cs_ct_motifs
-        label: "CTIKS · motifs"
+      - name: cs_ct_t_people
+        label: "CTIKS page · People"
         type: image
-      - name: cs_ct_figma
-        label: "CTIKS · Figma templates"
+      - name: cs_ct_t_about
+        label: "CTIKS page · About us"
         type: image
-      - name: cs_ct_b_phd
-        label: "CTIKS showcase · Ph.D."
+      - name: cs_ct_t_prof
+        label: "CTIKS page · Faculty profile"
         type: image
-      - name: cs_ct_b_home
-        label: "CTIKS showcase · home (full page)"
+      - name: cs_ct_t_academics
+        label: "CTIKS page · Academics"
         type: image
-      - name: cs_ct_b_people
-        label: "CTIKS showcase · people"
+      - name: cs_ct_t_activities
+        label: "CTIKS page · Activities"
         type: image
-      - name: cs_ct_b_prof
-        label: "CTIKS showcase · faculty profile"
-        type: image
-      - name: cs_ct_b_aca
-        label: "CTIKS showcase · academics"
-        type: image
-      - name: cs_ct_b_research
-        label: "CTIKS showcase · research"
-        type: image
-      - name: cs_ct_b_about
-        label: "CTIKS showcase · about"
-        type: image
-      - name: cs_ct_b_act
-        label: "CTIKS showcase · activities"
-        type: image
-      - name: cs_ct_b_contact
-        label: "CTIKS showcase · contact"
-        type: image
-      - name: cs_ct_phones
-        label: "CTIKS · mobile screens"
+      - name: cs_ct_t_contact
+        label: "CTIKS page · Contact us"
         type: image
       - name: cs_pe_poster
         label: "Pay Equity · showreel poster"
@@ -1558,19 +1540,19 @@ content:
         label: "All projects"
         type: string
       - name: ct-2
-        label: "CTIKS, IIT Bombay. A digital home for India's living knowl…"
+        label: "CTIKS, IIT Bombay. A website for India's living knowledge…"
         type: text
       - name: ct-3
         label: "Services"
         type: string
       - name: ct-4
-        label: "Information architecture"
+        label: "Website design"
         type: string
       - name: ct-5
         label: "UX/UI design"
         type: string
       - name: ct-6
-        label: "Visual language"
+        label: "Information architecture"
         type: string
       - name: ct-7
         label: "Category"
@@ -1588,7 +1570,7 @@ content:
         label: "Role"
         type: string
       - name: ct-12
-        label: "UX/UI design, Visual design"
+        label: "Website design (UX/UI)"
         type: string
       - name: ct-13
         label: "Project"
@@ -1597,7 +1579,7 @@ content:
         label: "Contribution"
         type: string
       - name: ct-15
-        label: "Research & IA UX/UI design Visual language Responsive desi…"
+        label: "Information architecture UX/UI design Visual design Page t…"
         type: text
       - name: ct-16
         label: "Built with"
@@ -1672,405 +1654,210 @@ content:
         label: "What I did"
         type: string
       - name: ct-40
-        label: "Strategy"
+        label: "Design"
         type: string
       - name: ct-41
-        label: "Audiences"
+        label: "Structure"
         type: string
       - name: ct-42
-        label: "Information architecture"
-        type: string
-      - name: ct-43
-        label: "Design language"
-        type: string
-      - name: ct-44
-        label: "Motto and colour"
-        type: string
-      - name: ct-45
-        label: "Type and motifs"
-        type: string
-      - name: ct-46
-        label: "Key decisions"
-        type: string
-      - name: ct-47
-        label: "Interface"
-        type: string
-      - name: ct-48
-        label: "Website showcase"
-        type: string
-      - name: ct-49
-        label: "Mobile"
-        type: string
-      - name: ct-50
-        label: "Strategy"
-        type: string
-      - name: ct-51
-        label: "Start with who visits, then decide what they need to find."
-        type: string
-      - name: ct-52
-        label: "Before any visuals, I listed everything the centre wanted…"
-        type: text
-      - name: ct-53
-        label: "Prospective scholars"
-        type: string
-      - name: ct-54
-        label: "Academics → Ph.D. → Apply"
-        type: string
-      - name: ct-55
-        label: "Ph.D. and M.Sc. applicants checking eligibility, key dates…"
-        type: string
-      - name: ct-56
-        label: "Researchers"
-        type: string
-      - name: ct-57
-        label: "Research → People → Profile"
-        type: string
-      - name: ct-58
-        label: "People exploring research areas, faculty expertise and pub…"
-        type: string
-      - name: ct-59
-        label: "Community"
-        type: string
-      - name: ct-60
-        label: "Activities → Events"
-        type: string
-      - name: ct-61
-        label: "Workshop participants and readers following events, confer…"
-        type: string
-      - name: ct-62
-        label: "The centre"
-        type: string
-      - name: ct-63
-        label: "Templates that grow"
-        type: string
-      - name: ct-64
-        label: "Faculty and staff need a structure that can grow as progra…"
-        type: text
-      - name: ct-65
-        label: "Content audit"
-        type: string
-      - name: ct-66
-        label: "Audience paths"
-        type: string
-      - name: ct-67
-        label: "Sitemap"
-        type: string
-      - name: ct-68
-        label: "Wireframes"
-        type: string
-      - name: ct-69
         label: "Visual language"
         type: string
-      - name: ct-70
-        label: "UI and handoff"
+      - name: ct-43
+        label: "Website"
         type: string
-      - name: ct-71
-        label: "“Let tradition live in the details, and let the layout sta…"
-        type: text
-      - name: ct-72
+      - name: ct-44
+        label: "Full home page"
+        type: string
+      - name: ct-45
+        label: "Page templates"
+        type: string
+      - name: ct-46
+        label: "Key pages"
+        type: string
+      - name: ct-47
+        label: "Design"
+        type: string
+      - name: ct-48
         label: "A sitemap built around the centre's real work."
         type: string
-      - name: ct-73
+      - name: ct-49
         label: "The navigation mirrors how the centre is organised: people…"
         type: text
-      - name: ct-74
-        label: "Design language"
-        type: string
-      - name: ct-75
+      - name: ct-50
+        label: "Home About us People Research Academics Activities Contact…"
+        type: text
+      - name: ct-51
         label: "Rooted in Indian tradition. Built for reading."
         type: string
-      - name: ct-76
-        label: "I started from what the centre already stood for: its mott…"
+      - name: ct-52
+        label: "The site starts from what the centre already stood for: it…"
         type: text
-      - name: ct-77
-        label: "The motto on the home page: Sanskrit in Devanagari first,…"
+      - name: ct-53
+        label: "Sanskrit motto first Red for actions Cream for reading Cus…"
         type: text
-      - name: ct-78
-        label: "Colours taken from Indian materials."
-        type: string
-      - name: ct-79
-        label: "Six colours, each named after a material from everyday Ind…"
+      - name: ct-54
+        label: "The first screen: the motto in Devanagari, its meaning in…"
         type: text
-      - name: ct-80
-        label: "Four typefaces, two scripts, six motifs."
+      - name: ct-55
+        label: "Website"
         type: string
-      - name: ct-81
-        label: "Red Rose carries section titles like a stone inscription,…"
-        type: text
-      - name: ct-82
-        label: "Padma (lotus) Kolam Cusped arch Jaal pattern Surya (sun) M…"
-        type: text
-      - name: ct-83
-        label: "Design decisions that shaped the website."
+      - name: ct-56
+        label: "The full home page."
         type: string
-      - name: ct-84
-        label: "01"
-        type: string
-      - name: ct-85
-        label: "Colour"
-        type: string
-      - name: ct-86
-        label: "Sindoor for action, chandan for reading."
-        type: string
-      - name: ct-87
-        label: "Red marks everything you can act on. Long text sits on a w…"
-        type: text
-      - name: ct-88
-        label: "02"
-        type: string
-      - name: ct-89
-        label: "Shape"
-        type: string
-      - name: ct-90
-        label: "Buttons borrowed from cusped arches."
-        type: string
-      - name: ct-91
-        label: "The scalloped buttons and the \"IIT Bombay\" label give the…"
-        type: text
-      - name: ct-92
-        label: "03"
-        type: string
-      - name: ct-93
-        label: "Language"
-        type: string
-      - name: ct-94
-        label: "Sanskrit first, English second."
-        type: string
-      - name: ct-95
-        label: "The motto leads in Devanagari, followed by its translitera…"
-        type: text
-      - name: ct-96
-        label: "04"
-        type: string
-      - name: ct-97
-        label: "Pattern"
-        type: string
-      - name: ct-98
-        label: "Pattern at the edges, calm in the middle."
-        type: string
-      - name: ct-99
-        label: "Block-print patterns appear only in page banners and the f…"
-        type: text
-      - name: ct-100
-        label: "05"
-        type: string
-      - name: ct-101
-        label: "Readability"
-        type: string
-      - name: ct-102
-        label: "Academic content, set for scanning."
-        type: string
-      - name: ct-103
-        label: "Highlight cards, accordions and numbered steps break eligi…"
-        type: text
-      - name: ct-104
-        label: "Interface"
-        type: string
-      - name: ct-105
-        label: "Nine page templates, one calm structure."
-        type: string
-      - name: ct-106
-        label: "In Figma, I designed nine page templates, from the home pa…"
-        type: text
-      - name: ct-107
-        label: "The nine desktop templates in Figma: Home, About, People,…"
-        type: text
-      - name: ct-108
-        label: "Ph.D.: admissions and key dates first"
-        type: string
-      - name: ct-109
-        label: "The full home page"
-        type: string
-      - name: ct-110
-        label: "Figma to live site"
-        type: string
-      - name: ct-111
-        label: "9"
-        type: string
-      - name: ct-112
-        label: "page templates"
-        type: string
-      - name: ct-113
-        label: "Home About People Faculty profile Academics Ph.D. M.Sc. Ac…"
-        type: text
-      - name: ct-114
-        label: "People: faculty and their areas of work"
-        type: string
-      - name: ct-115
-        label: "Faculty profile: contact card first"
-        type: string
-      - name: ct-116
-        label: "Knowledge as disciplined pursuit"
-        type: string
-      - name: ct-117
-        label: "The motto, set in Laila"
-        type: string
-      - name: ct-118
-        label: "Academics: four programmes"
-        type: string
-      - name: ct-119
-        label: "Research: six areas, one image each"
-        type: string
-      - name: ct-120
-        label: "About: the story behind the emblem"
-        type: string
-      - name: ct-121
-        label: "Activities: filter by type and time"
-        type: string
-      - name: ct-122
-        label: "Contact: address, travel and map"
-        type: string
-      - name: ct-123
-        label: "The home page scrolls on its own. Select any screen to see…"
-        type: string
-      - name: ct-124
-        label: "The pages that carry the most weight."
-        type: string
-      - name: ct-125
-        label: "Home"
-        type: string
-      - name: ct-126
-        label: "A first screen that sets the tone"
-        type: string
-      - name: ct-127
+      - name: ct-57
         label: "The motto over a carved temple hall, then the centre's thr…"
         type: text
-      - name: ct-128
+      - name: ct-58
+        label: "The full home page, scrolling on its own. Select it to ope…"
+        type: string
+      - name: ct-59
+        label: "Nine page templates, one calm structure."
+        type: string
+      - name: ct-60
+        label: "Every page is built from the same header, page banner, car…"
+        type: text
+      - name: ct-61
+        label: "Select any page to see it larger."
+        type: string
+      - name: ct-62
+        label: "The pages that carry the most weight."
+        type: string
+      - name: ct-63
+        label: "Home"
+        type: string
+      - name: ct-64
+        label: "A first screen that sets the tone"
+        type: string
+      - name: ct-65
+        label: "The motto over a carved temple hall, then the centre's thr…"
+        type: text
+      - name: ct-66
         label: "Ph.D. programme"
         type: string
-      - name: ct-129
+      - name: ct-67
         label: "The most complex page, made scannable"
         type: string
-      - name: ct-130
+      - name: ct-68
         label: "Admissions sit at the top with dates and Apply Now. Eligib…"
         type: text
-      - name: ct-131
+      - name: ct-69
         label: "Faculty profile"
         type: string
-      - name: ct-132
+      - name: ct-70
         label: "A long academic CV, easy to navigate"
         type: string
-      - name: ct-133
+      - name: ct-71
         label: "A contact card anchors the profile, and tabs for Education…"
         type: text
-      - name: ct-134
+      - name: ct-72
         label: "Empty states"
         type: string
-      - name: ct-135
+      - name: ct-73
         label: "Ready before the content is"
         type: string
-      - name: ct-136
+      - name: ct-74
         label: "Events and announcements show considered messages until th…"
         type: text
-      - name: ct-137
-        label: "Mobile"
-        type: string
-      - name: ct-138
-        label: "The same character on a small screen."
-        type: string
-      - name: ct-139
-        label: "On mobile, the header keeps both emblems and the \"IIT Bomb…"
-        type: text
-      - name: ct-140
+      - name: ct-75
         label: "Project results"
         type: string
-      - name: ct-141
+      - name: ct-76
         label: "A website that feels like IIT Bombay and like India's know…"
         type: text
-      - name: ct-142
+      - name: ct-77
         label: "For applicants"
         type: string
-      - name: ct-143
+      - name: ct-78
         label: "Admissions in one place"
         type: string
-      - name: ct-144
+      - name: ct-79
         label: "Dates, eligibility, procedure and the brochure sit togethe…"
         type: string
-      - name: ct-145
+      - name: ct-80
         label: "For researchers"
         type: string
-      - name: ct-146
+      - name: ct-81
         label: "Expertise you can find"
         type: string
-      - name: ct-147
+      - name: ct-82
         label: "Each research area links to the faculty working on it, and…"
         type: text
-      - name: ct-148
+      - name: ct-83
         label: "For the centre"
         type: string
-      - name: ct-149
+      - name: ct-84
         label: "Room to grow"
         type: string
-      - name: ct-150
+      - name: ct-85
         label: "News, announcements and events have templates ready for wh…"
         type: string
-      - name: ct-151
+      - name: ct-86
         label: "Scope"
         type: string
-      - name: ct-152
-        label: "9 templates"
+      - name: ct-87
+        label: "9 page templates"
         type: string
-      - name: ct-153
-        label: "Desktop and mobile, covering 4 academic programmes and 6 a…"
+      - name: ct-88
+        label: "Covering 4 academic programmes and 6 areas of research."
         type: string
-      - name: ct-154
+      - name: ct-89
         label: "At a glance"
         type: string
-      - name: ct-155
+      - name: ct-90
         label: "What I delivered"
         type: string
-      - name: ct-156
+      - name: ct-91
         label: "Content audit and sitemap"
         type: string
-      - name: ct-157
-        label: "Paths for four visitor groups"
+      - name: ct-92
+        label: "Visual language for the website"
         type: string
-      - name: ct-158
-        label: "Visual language: colour, type and motifs"
-        type: string
-      - name: ct-159
+      - name: ct-93
         label: "Nine desktop page templates"
         type: string
-      - name: ct-160
-        label: "Mobile layouts"
+      - name: ct-94
+        label: "Home, Ph.D. and faculty profile pages"
         type: string
-      - name: ct-161
+      - name: ct-95
+        label: "Empty states for news and events"
+        type: string
+      - name: ct-96
         label: "Figma files ready for development"
         type: string
-      - name: ct-162
+      - name: ct-97
         label: "Skills"
         type: string
-      - name: ct-163
-        label: "User research Information architecture UX/UI design Visual…"
+      - name: ct-98
+        label: "Information architecture UX/UI design Visual design Web de…"
         type: text
-      - name: ct-164
+      - name: ct-99
         label: "Tools"
         type: string
-      - name: ct-165
+      - name: ct-100
         label: "Figma"
         type: text
-      - name: ct-166
+      - name: ct-101
         label: "Visit ctiks.iitb.ac.in"
         type: string
-      - name: ct-167
+      - name: ct-102
         label: "Available for thoughtful work"
         type: string
-      - name: ct-168
+      - name: ct-103
         label: "Let's connect and cook something tasty together."
         type: string
-      - name: ct-169
+      - name: ct-104
         label: "Say hi"
         type: string
-      - name: ct-170
+      - name: ct-105
         label: "View resume"
         type: string
-      - name: ct-171
+      - name: ct-106
         label: "Other work"
         type: string
-      - name: ct-172
+      - name: ct-107
         label: "Keep exploring"
         type: string
-      - name: ct-173
+      - name: ct-108
         label: "All projects"
         type: string
   - name: text-pe
