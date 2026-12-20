@@ -1,0 +1,40 @@
+{
+  "projects": [
+    {
+      "title": "CTIKS, IIT Bombay",
+      "desc": "A digital home for India's living knowledge traditions",
+      "year": "2026",
+      "industry": "Education, Web design",
+      "image": "images/ctiks/cs_ct_thumb.webp",
+      "link": "#/projects/ctiks",
+      "logo": "images/ctiks/cs_ct_mark.webp",
+      "color": "#F3E7D4",
+      "logoFill": true
+    },
+    {
+      "title": "Pay Equity",
+      "desc": "A fresh brand identity and website for fairer pay",
+      "year": "2026",
+      "industry": "HR technology, Brand identity",
+      "image": "images/payequity/cs_pe_thumb.webp",
+      "link": "#/projects/payequity",
+      "logo": "images/payequity/pe-mark-light.svg",
+      "color": "#04392A",
+      "logoFill": false
+    }
+  ],
+  "moreCampusPilot": [
+    "CTIKS, IIT Bombay",
+    "Pay Equity"
+  ],
+  "moreDigiMantra": [
+    "Pay Equity",
+    "CTIKS, IIT Bombay"
+  ],
+  "moreCtiks": [
+    "Pay Equity"
+  ],
+  "morePayEquity": [
+    "CTIKS, IIT Bombay"
+  ]
+}

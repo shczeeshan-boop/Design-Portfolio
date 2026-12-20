@@ -1,0 +1,167 @@
+import base64, json, re, html
+A='/home/claude/variation/a2/'; A3='/home/claude/variation/a3/'; C='/home/claude/site/portfolio-site/content/'
+B='/home/claude/site/_base/'
+src=open('/home/claude/variation/src5.html',encoding='utf-8').read()
+MIME={'webp':'image/webp','woff2':'font/woff2','png':'image/png','jpg':'image/jpeg','mp4':'video/mp4'}
+def b64(path): return f'data:{MIME[path.rsplit(".",1)[1]]};base64,'+base64.b64encode(open(path,'rb').read()).decode()
+def uri(f): return b64(A+f)
+def L(p): return json.load(open(C+p,encoding='utf-8'))
+def img(path):
+    n=path.split('/')[-1]
+    n={'cs_dm_book.jpg':'s_book.webp','cpd.jpg':'sv_build.webp','cs_pe_after.webp':'sv_redesign.webp','cs_dm_cover.jpg':'sv_brand.webp'}.get(n,n)
+    return uri(re.sub(r'\.(jpg|png)$','.webp',n))
+home=L('home.json'); proj=L('projects.json'); ab=L('about.json'); pg=L('playground.json'); st=L('settings.json')
+LOGO=json.load(open(A+'logos.json'))
+pe_svg='<svg viewBox="0 0 136 136" style="width:58%;height:58%"><path fill="#fff" d="M0 0H100V36H36V100H0Z"/><path fill="#C7FB6E" d="M100 36H136V136H36V100H100Z"/></svg>'
+cp_svg=open(A+'cp_logo.svg').read().strip()
+sel={x['title']:x for x in home['selected']}
+P=[]
+for x in proj['projects']:
+    ct=x['title'].startswith('CTIKS'); s=sel[x['title']]
+    P.append(dict(t=x['title'],short=s['desc'],d=x['desc'],tags=s['tags'].split(' · '),dots=['#b3261e','#c8932c'] if ct else ['#04392a','#7cc51f'],
+      y=x['year'],ind=x['industry'],link=x['link'],bg=x['color'],
+      logo=f'<img src="{uri("ct_mark.webp")}" alt="">' if ct else pe_svg,
+      panel='beige' if ct else 'lime',url='ctiks.iitb.ac.in' if ct else 'payequity',
+      shot=uri('ct_shot.webp') if ct else uri('pe_mobile.webp'),thumb=uri('th_ct.webp') if ct else uri('th_pe.webp')))
+LIVE_D={'Campus Pilot':'A school SaaS with role-based dashboards, designed and built as a working web app.','DigiMantra':'A rebrand and website refresh for an IT services company, with 12× organic traffic after launch.'}
+live=[dict(t=l['name'],d=LIVE_D[l['name']],ind=l['tags'],dom=l['domain'],link=l['link'],bg=l['color'],live=True,
+      thumb=uri('cp.webp') if l['name']=='Campus Pilot' else uri('dm.webp'),
+      logo=f'<span style="width:62%;height:62%;display:block">{cp_svg}</span>' if l['logo'] else l['name'][0]) for l in home['live']]
+tools=[dict(n=t['name'],use=t['use'],svg=LOGO.get(t['logo'],'')) for t in home['tools']]
+svc=[dict({k:v for k,v in s.items() if k!='image'},link=(s['link'] if s['link'].startswith(('#/projects/','http')) else 'https://zeeshandesign.space/'+s['link'])) for s in home['services']]
+pencil=open(A+'pencil.svg').read().strip().replace('<svg ','<svg style="width:20px;height:20px" ',1)
+def jr(r): return dict(role=r['role'],org=r['org'],years=r['years'],letter=r.get('letter',''),color=('#efefea' if 'var(' in r['color'] else r['color']),logo=(pencil if r.get('logo') else ''))
+about=dict(tags=ab['tags'],stats=ab['stats'],experience=[jr(r) for r in ab['experience']],education=[jr(r) for r in ab['education']],steps=ab['steps'],
+      outside=[dict(img=img(x['image']),caption=x['caption']) for x in ab['outsidePhotos']])
+pgd={k:[dict(img=img(x['image']),title=x['title'],cat=x['category'],brief=x['brief']) for x in pg[k]] for k in ('design','ai')}
+EMO=re.compile('[\u2600-\u27bf\U0001F000-\U0001FAFF\uFE0F]')
+for x in home['life']: x['bubble']=EMO.sub('',x['bubble']).strip()
+DATA=dict(email=st['email'],projects=P,live=live,tools=tools,services=svc,
+      life=[dict(img=img(x['image']),caption=x['caption'],bubble=x['bubble']) for x in home['life']],about=about,pg=pgd)
+
+# ======================= case studies: the original content, drawn with the new card system =======================
+OLD={p: json.load(open(B+f,encoding='utf-8')) for p,f in [('ct','ctiks.json'),('cp','campus-pilot.json'),('dm','digimantra.json'),('pe','payequity.json')]}
+def o(k): return OLD[k.split('-')[0]][k]
+def X(s): return s if '<' in s else html.escape(s,quote=False)
+def A_(s): return html.escape(s)
+I_OUT='<svg viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>'
+I_BACK='<svg viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>'
+I_DOWN='<svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>'
+I_CHECK='<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>'
+I_LR='<svg viewBox="0 0 24 24"><path d="m9 6-6 6 6 6"/><path d="m15 6 6 6-6 6"/></svg>'
+I_STEP='<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
+PANEL={'ct':'beige','pe':'lime'}
+cur={'p':'pe'}
+def pic(key,alt): return f'<img src="@@cs:{key}@@" alt="{A_(alt)}" decoding="async">'
+def img_(key,alt,lazy=True): return pic(key,alt)
+def row(label,body,sub=False,rid=None):
+    lab=f'<p class="eyebrow cr-l">{X(label)}</p>' if label else '<span class="cr-l"></span>'
+    i=f' id="{rid}"' if rid else ''
+    return f'<div class="cr{" sub" if sub else ""}"{i}>{lab}<div class="cr-b rv">{body}</div></div>'
+def text(h3,ps,hid=None,extra=''):
+    a=f' id="{hid}"' if hid else ''
+    out=f'<h3 class="ch"{a}>{X(h3)}</h3>' if h3 else ''
+    out+=''.join(f'<p class="cp">{X(p)}</p>' for p in ps)
+    return out+extra
+def cards(items): return '<div class="cg">'+''.join(f'<div class="card mc"><small class="eyebrow">{X(a)}</small><b>{X(b)}</b><p>{X(c)}</p></div>' for a,b,c in items)+'</div>'
+def fig(*figs,cap=None,kind=''):
+    two=' two' if kind in ('cs-pair','cs-2') else ''
+    return f'<div class="cfw rv"><div class="cfig{two}">{"".join(figs)}</div>{f"<p class=ccap>{X(cap)}</p>" if cap else ""}</div>'
+def im(key,alt,cls='',z=None): return f'<button type="button" class="card cim" data-z="{A_(z or alt)}"><span class="media">{pic(key,alt)}</span></button>'
+def strip(items,cap,ar=16/9):
+    tiles=''.join(f'<button type="button" class="card st" data-z="{A_(alt)}"><span class="media">{pic(k,alt)}</span></button>' for k,alt in items)
+    dur=round(len(items)*(300*ar+14)/45)
+    return f'<div class="cfw rv"><div class="cstrip" style="--ar:{ar:.3f}"><div class="tr" style="--d:{dur}s">{tiles}</div></div><p class="ccap">{X(cap)}</p></div>'
+def site(key,alt,cap):
+    return (f'<div class="cfw rv"><div class="card cwin"><div class="bar"><i></i><i></i><i></i><span>payequity.in</span></div>'
+            f'<button type="button" class="cauto media" data-z="{A_(alt)}">{pic(key,alt)}</button></div><p class="ccap">{X(cap)}</p></div>')
+def compare(before,after,cap):
+    return (f'<div class="cfw rv"><div class="card cwin"><div class="bar"><i></i><i></i><i></i><span>payequity.in · before and after</span></div>'
+            f'<div class="ccmp media" style="--p:50%">{pic(after[0],after[1])}<img class="b4" src="@@cs:{before[0]}@@" alt="{A_(before[1])}">'
+            f'<span class="pill l">Before</span><span class="pill r">After</span><input type="range" min="0" max="100" value="50" step="1" aria-label="Compare the old and the new design">'
+            f'<span class="cbar" aria-hidden="true"><i>{I_LR}</i></span></div></div><p class="ccap">{X(cap)}</p></div>')
+def phones(key,alt,cap,sides=(34,51)):
+    side=lambda v:f'<div class="pf side" aria-hidden="true"><div class="pf-s"><img src="@@cs:{key}@@" alt="" style="--o:-{v}%"></div></div>'
+    mid=f'<div class="pf"><button type="button" class="cauto pf-s" data-speed="110" data-z="{A_(alt)}">{pic(key,alt)}</button></div>'
+    return f'<div class="cfw rv"><div class="card"><div class="panel {PANEL[cur["p"]]} cphones">{side(sides[0])}{mid}{side(sides[1])}</div></div><p class="ccap">{X(cap)}</p></div>'
+def fullpage(key,alt,cap):
+    return (f'<div class="cfw rv"><div class="card"><div class="panel {PANEL[cur["p"]]} cfull"><button type="button" class="cwin2" data-z="{A_(alt)}"><span class="bar"><i></i><i></i><i></i></span>{pic(key,alt)}</button></div></div>'
+            f'<p class="ccap">{X(cap)}</p></div>')
+def steps(items): return ''
+def quote(s): return ''
+def decisions(items): return '<div class="cdec">'+''.join(f'<div class="card dc"><span class="n">{X(n)}</span><div><small class="eyebrow">{X(e)}</small><b>{X(b)}</b><p>{X(p)}</p></div></div>' for n,e,b,p in items)+'</div>'
+def vals(items): return '<div class="cvals">'+''.join(f'<span>{X(i)}</span>' for i in items)+'</div>'
+def spans(items): return ''.join(f'<span>{X(i)}</span>' for i in items)
+G={'o':o,'img':img_,'row':row,'text':text,'cards':cards,'fig':fig,'im':im,'strip':strip,'site':site,'compare':compare,'phones':phones,'fullpage':fullpage,'steps':steps,'quote':quote,'decisions':decisions,'vals':vals}
+spec_src=open('/home/claude/variation/cs_specs.py',encoding='utf-8').read()
+# render the Pay Equity spec with Pay Equity panels, then the CTIKS spec with CTIKS panels
+a=spec_src.find('# ======================= CTIKS')
+cur['p']='pe'; exec(spec_src[:a],G)
+cur['p']='ct'; exec(spec_src[a:],G)
+PE,CT=G['PE'],G['CT']
+LOGOS={'pe':'<span class="lg" style="background:#04392A">'+pe_svg+'</span>','ct':'<span class="lg" style="background:#F3E7D4"><img src="@@cs:cs_ct_mark@@" alt=""></span>'}
+TONE={'pe':('#04392A','#3f8f1f'),'ct':('#FFF6ED','#b3261e')}
+def page(c):
+    p=c['p']; slug=c['slug']
+    tags=''.join(f'<span class="tg"><i style="background:var(--acc)"></i>{X(s)}</span>' for s in c['tags'])
+    meta=''.join(f'<div><dt>{X(a)}</dt><dd>{X(b)}</dd></div>' for a,b in c['meta'])
+    info=''
+    for h,kind,val in c['info']:
+        if kind=='list': v='<div class="cl">'+spans(val)+'</div>'
+        elif kind=='chips': v='<div class="cc">'+spans(val)+'</div>'
+        else: v='<div class="ck2">'+''.join(f'<a href="{u}" target="_blank" rel="noopener">{X(l)}{I_OUT}</a>' for u,l,dl in val)+'</div>'
+        info+=f'<div><h4>{X(h)}</h4>{v}</div>'
+    ab=c['about']; about=f'<p class="clead">{X(ab["lead"])}</p>'
+    for h3,ps,cd in ab['parts']: about+=text(h3,ps)+(cards(cd) if cd else '')
+    toc='<div class="ctoc">'+''.join(f'<div class="card"><span class="eyebrow">{X(g)}</span>'+''.join(f'<button class="tl" type="button" data-to="{to}">{X(l)}{I_DOWN}</button>' for to,l in links)+'</div>' for g,links in c['toc'])+'</div>'
+    chaps=''.join(f'<section class="cchap" id="{cid}" data-chap>{body}</section>' for cid,name,body in c['chapters'])
+    r=c['results']
+    res=f'<p class="clead">{X(r["lead"])}</p>'+(f'<p class="cp" style="margin-top:18px">{X(r["p"])}</p>' if r.get('p') else '')+(cards(r['cards']) if r.get('cards') else '')+r.get('html','')
+    learned=''
+    if c.get('learned'):
+        lab,lead,items=c['learned']; learned=row(lab,f'<p class="clead">{X(lead)}</p>'+decisions(items))
+    gt,deliver,skills,tools,link=c['glance']
+    li=''.join(f'<li>{I_CHECK}<span>{X(d)}</span></li>' for d in deliver)
+    tl=f'<div><h4>Tools</h4><div class="cc">{spans(tools)}</div></div>' if tools else ''
+    glance=(f'<div class="card cgl rv"><div><p class="eyebrow">At a glance</p><h3>{X(gt)}</h3><ul>{li}</ul></div>'
+            f'<div class="r"><div><h4>Skills</h4><div class="cc">{spans(skills)}</div></div>{tl}<a class="btn light" href="{link[0]}" target="_blank" rel="noopener">{X(link[1])}{I_OUT}</a></div></div>')
+    nav=f'<button type="button" data-to="ov-{slug}">Overview</button>'+''.join(f'<button type="button" data-to="{cid}">{html.escape(name)}</button>' for cid,name,_ in c['chapters'])+f'<button type="button" data-to="res-{slug}">Results</button>'
+    bg,acc=TONE[p]
+    title=c['title'].replace('<span>','<span>',1)
+    return f'''<template id="tpl-{slug}"><div class="csx" style="--acc:{acc};--cvbg:{bg}">
+<section class="band pband csb" data-band data-base="0.16"><div class="hero-bg" aria-hidden="true"></div><canvas class="glow" aria-hidden="true"></canvas>
+<div class="wrap pb-in stagger" data-fade><div class="pb-l"><a class="btn light sm back" href="#/projects">{I_BACK}All projects</a>
+<div class="cs-id">{LOGOS[p]}<h1>{title}</h1></div><div class="tgs"><em>Services</em>{tags}</div></div>
+<dl class="pb-r cmeta frost">{meta}</dl></div><canvas class="px" aria-hidden="true"></canvas></section>
+<section class="sec1"><div class="wrap">
+<div class="card cvid rv"><span class="media"><video src="@@csv:cs_{p}_reel@@" poster="@@cs:cs_{p}_poster@@" muted loop playsinline autoplay preload="auto" aria-label="{A_(slug)} showreel"></video></span></div>
+{row('Project','<div class="card cinfo">'+info+'</div>')}
+<section class="cchap" id="ov-{slug}" data-chap>{row('About the project',about)}{c.get('key_fig','')}</section>
+{row('What I did',toc)}
+{chaps}
+<section class="cchap" id="res-{slug}" data-chap>{row('Project results',res)}{r.get('fig','')}{learned}</section>
+{glance}
+</div></section>
+<section class="sec"><div class="wrap">@@CTA@@</div></section>
+<section class="sec"><div class="wrap"><div class="sh rv"><div><p class="eyebrow">Other work</p><h2 class="h2">Keep exploring<br><span>One more case study, a click away.</span></h2></div><a class="btn light sm" href="#/projects">All projects <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div><div class="lcs ow"></div></div></section>
+<nav class="chn" aria-label="Chapters">{nav}</nav>
+</div></template>'''
+CSTPL=page(CT)+'\n'+page(PE)
+CTA=('<div class="card pcta rv"><div class="panel"><p class="eyebrow">Available for thoughtful work</p><h2>Let\'s connect and cook something tasty together.</h2>'
+     '<div class="acts"><a class="btn dark" href="mailto:@@EMAIL@@">Say hi <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a>'
+     '<a class="btn light" href="@@RESUME@@" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>View resume</a></div></div></div>')
+src=src.replace('@@CSTPL@@',CSTPL).replace('@@CTA@@',CTA)
+js=json.dumps(DATA,ensure_ascii=False).replace('</','<\\/')
+src=src.replace('@@DATA@@',js)
+for k,v in {'EMAIL':st['email'],'RESUME':st['resume'],'LINKEDIN':st['linkedin'],'INSTAGRAM':st['instagram'],'BEHANCE':st['behance']}.items():
+    src=src.replace(f'@@{k}@@',v)
+src=re.sub(r'@@cs:([\w]+)@@',lambda m:b64(A3+m.group(1)+'.webp'),src)
+src=re.sub(r'@@csv:([\w]+)@@',lambda m:b64(A3+m.group(1)+'.mp4'),src)
+def rep(m):
+    f=m.group(1)
+    if f.endswith('.svg'): return open(A+f,encoding='utf-8').read().strip()
+    return uri(f)
+out=re.sub(r'@@([\w.\-]+)@@',rep,src)
+assert '@@' not in out, re.findall(r'@@[^@]{0,30}@@',out)[:3]
+p='/home/claude/variation/out/Zeeshan-Portfolio-Final-2.html'
+open(p,'w',encoding='utf-8').write(out); print(p,len(out)//1024,'KB')
