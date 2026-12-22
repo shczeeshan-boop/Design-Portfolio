@@ -716,7 +716,7 @@ a.card:hover .cauto img,button.cauto:hover img{transform:none}
 @media (hover:none){.pc .go{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.stagger>*{opacity:1;transform:none}}
 </style>
-</head>
+<script>(function(){var h=location.hostname;if(h!=='zeeshandesign.space'&&h!=='www.zeeshandesign.space')return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-SJL88WGTW3',{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-SJL88WGTW3';document.head.appendChild(s)})();</script></head>
 <body>
 
 <header class="hd" id="hd">
@@ -1596,9 +1596,10 @@ function show(pg){if(pg===cur)return false;cur=pg;if(pg.startsWith('cs-'))buildC
 function route(){const h=location.hash,m=h.match(/^#\/(?:(projects|playground|about)(?:\/(ctiks|payequity))?)?\/?$/);drop.classList.remove('open');
  if(!m&&h.length>1){const t=document.getElementById(h.slice(1));if(t){const mm=t.closest('main');if(mm)show(mm.dataset.page);requestAnimationFrame(()=>t.scrollIntoView({behavior:'smooth'}))}return}
  const pg=m&&m[2]?'cs-'+m[2]:(m&&m[1])||'home';show(pg);scrollTo({top:0,behavior:'instant'});pageview('/'+[m&&m[1],m&&m[2]].filter(Boolean).join('/'))}
-/* visitor stats: one clean page view per page (/, /projects, /projects/ctiks ...), sent once the stats script has loaded */
-const PV={last:'',q:null};function pageview(path){if(path===PV.last)return;PV.last=path;PV.q=path;window.__pvFlush()}
-window.__pvFlush=()=>{if(!PV.q||!window.umami||!umami.track)return;const url=PV.q;PV.q=null;try{umami.track(p=>({...p,url,title:document.title}))}catch(e){}};
+/* visitor stats (Google Analytics): one clean page view per page (/, /projects, /projects/ctiks ...); gtag exists only on the live domain */
+const PV={last:'',ref:''};function pageview(path){if(path===PV.last)return;PV.last=path;if(typeof window.gtag!=='function')return;
+ const loc=location.origin+path+location.search,p={page_location:loc,page_title:document.title};if(PV.ref)p.page_referrer=PV.ref;PV.ref=loc;
+ try{gtag('set',{page_location:loc,page_title:document.title});gtag('event','page_view',p)}catch(e){}}
 addEventListener('hashchange',route);
 $('#toTop').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})});
 const menu=$('#menu'),drop=$('#drop');

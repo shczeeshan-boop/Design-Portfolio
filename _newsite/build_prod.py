@@ -43,16 +43,15 @@ head=('<link rel="canonical" href="https://zeeshandesign.space/">'
 anchor='<meta name="description" content="Mohammad Zeeshan, product and UX/UI designer based in Chandigarh.">'
 assert out.count(anchor)==1
 out=out.replace(anchor,anchor+head)
-# visitor stats (Umami): added only when analytics.json holds the site's script address and website id
-AJ='/home/claude/variation/analytics.json'
-if os.path.exists(AJ):
-    import json as _j, html as _h
-    an=_j.load(open(AJ))
-    tag=(f'<script defer src="{_h.escape(an["src"])}" data-website-id="{_h.escape(an["id"])}" data-auto-track="false" '
-         f'data-domains="zeeshandesign.space" onload="window.__pvFlush&&window.__pvFlush()"></script>')
-    if an.get('test'): tag=tag.replace(' data-domains="zeeshandesign.space"','')
-    out=out.replace('</head>',tag+'</head>',1); print('analytics: on')
-else: print('analytics: off (no analytics.json yet)')
+# visitor stats (Google Analytics 4): page views are sent by the site's own router (send_page_view:false),
+# and only on the live domain, so local copies and previews never count
+GA_ID='G-SJL88WGTW3'
+tag=("<script>(function(){var h=location.hostname;if(h!=='zeeshandesign.space'&&h!=='www.zeeshandesign.space')return;"
+ "window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());"
+ f"gtag('config','{GA_ID}',{{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false}});"
+ f"var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id={GA_ID}';document.head.appendChild(s)}})();</script>")
+assert out.count('</head>')==1
+out=out.replace('</head>',tag+'</head>',1); print('analytics: Google Analytics',GA_ID)
 open(OUT+'index.html','w',encoding='utf-8').write(out)
 open(OUT+'.nojekyll','w').write('')
 # tab icon and home-screen icon from the pixel character (crisp, nearest-neighbour), so every build has them
