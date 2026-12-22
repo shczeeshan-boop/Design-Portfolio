@@ -55,4 +55,12 @@ if os.path.exists(AJ):
 else: print('analytics: off (no analytics.json yet)')
 open(OUT+'index.html','w',encoding='utf-8').write(out)
 open(OUT+'.nojekyll','w').write('')
+# tab icon and home-screen icon from the pixel character (crisp, nearest-neighbour), so every build has them
+from PIL import Image as _I
+_c=_I.open('/home/claude/variation/a2/zee_char.png').convert('RGBA');_c=_c.crop(_c.getbbox());_w,_h=_c.size
+for _size,_name,_pad,_bg in [(64,'favicon.png',2,None),(180,'apple-touch-icon.png',18,(245,245,242,255))]:
+    _s=(_size-2*_pad)/_h;_im=_c.resize((max(1,round(_w*_s)),_size-2*_pad),_I.NEAREST)
+    _cv=_I.new('RGBA',(_size,_size),_bg or (0,0,0,0));_cv.paste(_im,((_size-_im.width)//2,_pad),_im);_cv.save(OUT+'assets/'+_name)
+# link-preview image: reuse the saved one
+if os.path.exists('/home/claude/variation/og.jpg'): shutil.copy('/home/claude/variation/og.jpg',OUT+'assets/og.jpg')
 print('index.html',len(out)//1024,'KB | assets',len(os.listdir(OUT+'assets')),'files,',sum(os.path.getsize(OUT+'assets/'+f) for f in os.listdir(OUT+'assets'))//1024,'KB | playground lazy',n0)
