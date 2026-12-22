@@ -43,6 +43,16 @@ head=('<link rel="canonical" href="https://zeeshandesign.space/">'
 anchor='<meta name="description" content="Mohammad Zeeshan, product and UX/UI designer based in Chandigarh.">'
 assert out.count(anchor)==1
 out=out.replace(anchor,anchor+head)
+# visitor stats (Umami): added only when analytics.json holds the site's script address and website id
+AJ='/home/claude/variation/analytics.json'
+if os.path.exists(AJ):
+    import json as _j, html as _h
+    an=_j.load(open(AJ))
+    tag=(f'<script defer src="{_h.escape(an["src"])}" data-website-id="{_h.escape(an["id"])}" data-auto-track="false" '
+         f'data-domains="zeeshandesign.space" onload="window.__pvFlush&&window.__pvFlush()"></script>')
+    if an.get('test'): tag=tag.replace(' data-domains="zeeshandesign.space"','')
+    out=out.replace('</head>',tag+'</head>',1); print('analytics: on')
+else: print('analytics: off (no analytics.json yet)')
 open(OUT+'index.html','w',encoding='utf-8').write(out)
 open(OUT+'.nojekyll','w').write('')
 print('index.html',len(out)//1024,'KB | assets',len(os.listdir(OUT+'assets')),'files,',sum(os.path.getsize(OUT+'assets/'+f) for f in os.listdir(OUT+'assets'))//1024,'KB | playground lazy',n0)

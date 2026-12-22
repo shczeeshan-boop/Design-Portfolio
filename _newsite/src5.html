@@ -371,7 +371,7 @@ button.bf.card:hover{transform:none}
 .bld .say::after{content:"";position:absolute;left:calc(50% - var(--sx,0px));top:100%;width:8px;height:8px;margin:-4px 0 0 -4px;background:#fff;rotate:45deg}
 .bld .say.on{opacity:1;translate:-50% 0}
 @keyframes shine{0%,86%,100%{background-color:rgba(255,255,255,.36)}92%{background-color:rgba(255,255,255,.6)}}
-.nmb{position:absolute;right:max(var(--pad),calc((100% - var(--max))/2));bottom:12px;z-index:7}.nmb.ic{width:36px;padding:0;justify-content:center}.nmb.ic span{display:none}
+.nmb{position:absolute;right:max(var(--pad),calc((100% - var(--max))/2));bottom:12px;z-index:7}.sndchip{position:absolute;left:50%;top:0;z-index:7;transform:translate(-50%,8px);opacity:0;pointer-events:none;transition:opacity .4s,transform .4s}.sndchip.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}.sndchip svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sndchip .w1,.sndchip .w2{animation:sndw 1.4s ease-in-out infinite}.sndchip .w2{animation-delay:.25s}@keyframes sndw{50%{opacity:.2}}.nmb.ic{width:36px;padding:0;justify-content:center}.nmb.ic span{display:none}
 .nmk{position:absolute;right:max(var(--pad),calc((100% - var(--max))/2));bottom:60px;z-index:8;width:300px;padding:18px;border-radius:var(--r);background:var(--card);box-shadow:var(--card-sh),0 24px 50px -20px rgba(0,30,70,.5);color:var(--ink);animation:dropin .25s var(--ease)}
 .nmk[hidden]{display:none}
 .nmk p{margin-top:8px;font-size:13.5px;line-height:1.45;color:var(--body)}
@@ -954,7 +954,7 @@ a.card:hover .cauto img,button.cauto:hover img{transform:none}
   <div class="fsky" id="fsky">
     <canvas id="skyCv" aria-hidden="true"></canvas>
     <div class="pxw" id="pxw" role="img" aria-label="ZEESHAN"></div>
-    <button class="btn light sm nmb" id="nmb" type="button" title="Build your name" aria-label="Build your name" aria-expanded="false" aria-controls="nmk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg><span>Build your name</span></button>
+    <button class="btn light sm nmb" id="nmb" type="button" title="Build your name" aria-label="Build your name" aria-expanded="false" aria-controls="nmk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg><span>Build your name</span></button><button class="btn light sm sndchip" id="sndchip" type="button" aria-label="Turn on sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w1" d="M15.5 9.5a4 4 0 0 1 0 5"/><path class="w2" d="M18.5 7a8 8 0 0 1 0 10"/></svg><span>Tap for sound</span></button>
     <form class="nmk" id="nmk" hidden><label class="eyebrow" for="nmi">Build any name</label><p>Type a name and the two of them will look after it.</p><div class="nmr"><input id="nmi" maxlength="12" placeholder="Your name" autocomplete="off" spellcheck="false"><button class="btn dark sm" type="submit">Build</button></div><button type="button" class="nmreset" id="nmreset">Back to ZEESHAN</button></form>
   </div>
 </footer>
@@ -1301,11 +1301,23 @@ const CLICK=[[[0,'That\'s my girlfriend over there.'],[1,'Hi!']],[[1,'Hi! I\'m h
 /* ---- sound: everything is synthesised, nothing is downloaded; it starts after your first click or tap ---- */
 const SND={ctx:null,m:null,on:true,nz:null,lb:0,ll:0};
 try{SND.on=localStorage.getItem('zee-snd')!=='off'}catch(e){}
-function au(){if(!SND.on)return null;if(!SND.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;SND.ctx=new AC();SND.m=SND.ctx.createGain();SND.m.gain.value=.5;SND.m.connect(SND.ctx.destination);
-  const n=SND.ctx.createBuffer(1,Math.floor(SND.ctx.sampleRate*.25),SND.ctx.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;SND.nz=n}
- if(SND.ctx.state==='suspended')SND.ctx.resume();return SND.ctx.state==='running'?SND.ctx:null}
+/* the audio engine is created on demand; browsers only let it play after a click, tap or key press on the page */
+function ctxReady(){if(!SND.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;SND.ctx=new AC();SND.m=SND.ctx.createGain();SND.m.gain.value=.5;SND.m.connect(SND.ctx.destination);
+  const n=SND.ctx.createBuffer(1,Math.floor(SND.ctx.sampleRate*.25),SND.ctx.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;SND.nz=n;
+  try{SND.ctx.addEventListener('statechange',()=>sndState())}catch(e){}}
+ if(SND.ctx.state!=='running'&&SND.on){try{const r=SND.ctx.resume();if(r&&r.catch)r.catch(()=>{})}catch(e){}}
+ return SND.ctx.state==='running'?SND.ctx:null}
+/* sounds only ever play while the footer is on screen */
+function au(){if(!SND.on||!GM.on)return null;return ctxReady()}
 const sndLive=()=>!!(SND.ctx&&SND.ctx.state==='running');
-['pointerdown','pointerup','mousedown','click','keydown','touchend'].forEach(ev=>addEventListener(ev,()=>{if(!SND.on||sndLive())return;au();setTimeout(()=>{if(sndLive()&&window.__sndOK)window.__sndOK()},80)},{capture:true,passive:true}));
+const TOUCH=matchMedia('(pointer:coarse)').matches;
+/* the first click, tap or key press anywhere on the site switches sound on (iPhone: also past the silent switch) */
+function unlockAudio(){if(!SND.on)return;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ const a=ctxReady()||SND.ctx;if(!a)return;
+ try{const b=a.createBuffer(1,1,a.sampleRate),src=a.createBufferSource();src.buffer=b;src.connect(a.destination);src.start(0)}catch(e){}
+ setTimeout(sndState,60);setTimeout(sndState,400)}
+function sndState(){if(typeof sndUI==='function')sndUI();if(typeof chipUI==='function')chipUI();if(sndLive()&&window.__sndOK)window.__sndOK()}
+['pointerdown','pointerup','mousedown','click','keydown','touchstart','touchend'].forEach(ev=>addEventListener(ev,()=>{if(SND.on&&!sndLive())unlockAudio()},{capture:true,passive:true}));
 function tone(f0,f1,dur,type,vol,delay){const a=au();if(!a)return;const t=a.currentTime+(delay||0),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.12,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(g).connect(SND.m);o.start(t);o.stop(t+dur+.02)}
 function noise(dur,freq,vol){const a=au();if(!a)return;const t=a.currentTime,s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=SND.nz;f.type='bandpass';f.frequency.value=freq;f.Q.value=1.1;
@@ -1334,8 +1346,13 @@ function babble(type,text){const a=au();if(!a)return;const L=text.replace(/[^a-z
   if(type){const l=a.createOscillator(),lg=a.createGain();l.frequency.value=9;lg.gain.value=f*.03;l.connect(lg).connect(o.frequency);l.start(t);l.stop(t+.08)}
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(type?.15:.17,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+.072);g2.gain.value=type?.18:.12;
   o.connect(g).connect(SND.m);o2.connect(g2).connect(g);o.start(t);o2.start(t);o.stop(t+.08);o2.stop(t+.08)}}
-const sndB=$('#snd');const sndUI=()=>{sndB.setAttribute('aria-pressed',String(SND.on));sndB.querySelector('span').textContent=SND.on?'Sound on':'Sound off';sndB.classList.toggle('off',!SND.on)};
-sndB.addEventListener('click',()=>{SND.on=!SND.on;try{localStorage.setItem('zee-snd',SND.on?'on':'off')}catch(e){}if(SND.on){au();sfx.love()}else if(SND.ctx)SND.ctx.suspend();sndUI()});sndUI();
+const sndB=$('#snd');function sndUI(){const live=sndLive();sndB.setAttribute('aria-pressed',String(SND.on));sndB.querySelector('span').textContent=!SND.on?'Sound off':(live||!GM.seen)?'Sound on':(TOUCH?'Tap for sound':'Click for sound');sndB.classList.toggle('off',!SND.on)}
+sndB.addEventListener('click',()=>{if(SND.on&&!sndLive()){unlockAudio();return}SND.on=!SND.on;try{localStorage.setItem('zee-snd',SND.on?'on':'off')}catch(e){}
+ if(SND.on){unlockAudio();setTimeout(()=>{if(au())sfx.love()},150)}else if(SND.ctx)SND.ctx.suspend();sndUI();chipUI()});sndUI();
+/* a small chip in the sky that invites the first tap when sound is still blocked */
+const chip=$('#sndchip');chip.querySelector('span').textContent=TOUCH?'Tap for sound':'Click for sound';
+function chipUI(){chip.classList.toggle('on',!!(SND.on&&GM.on&&GM.chipOK&&!sndLive()))}
+chip.addEventListener('click',e=>{e.stopPropagation();unlockAudio()});
 
 /* ---- the two characters, drawn pixel by pixel ---- */
 const BPAL=[{cap:'#e9cfae',capD:'#cdaa83',hair:'#3b2418',skin:'#d08a57',eye:'#1b1310',mouth:'#8a3f2a',body:'#3a2b29',shirt:'#ead3b5',pant:'#2c2221',shoe:'#f4f1ec',bag:'#56403a'},
@@ -1407,7 +1424,7 @@ function buildWord(intro){const NG=phone(),GL=NG?G4:G5,rows=NG?5:7,word=GM.name,
  const rs=getComputedStyle(document.documentElement),pad=parseFloat(rs.getPropertyValue('--pad'))||16,mx=parseFloat(rs.getPropertyValue('--max'))||1100,nbEl=$('#nmb'),cw=Math.min(fsky.clientWidth-pad*2,mx),span=cw,cz=Math.min(NG?36:50,Math.floor(span/gz),Math.floor(avail/(rows+1.25)));const c=Math.max(NG?5:8,Math.min(cz,Math.floor(span/gw)));
  const s=Math.max(3,Math.round(c*2.6/18)),floor=Math.max(Math.round(c*1.15)+8,18*s+(NG?6:10));
  const ex=Math.min(c*.5,Math.max(0,(span-gw*c)/Math.max(1,word.length-1)));GM.c=c;GM.s=s;GM.rows=rows;GM.W=Math.round(gw*c+ex*(word.length-1));GM.ground=rows*c+floor-3;GM.mode='play';music.stop();GM.cafeK=-1;
- pxw.style.bottom=floor+'px';GM.pl=Math.round((fsky.clientWidth-GM.W)/2);pxw.style.left=GM.pl+'px';pxw.style.translate='0 0';
+ pxw.style.bottom=floor+'px';{const ch=$('#sndchip');if(ch)ch.style.top=Math.max(12,fsky.clientHeight-floor-rows*c-(NG?52:64))+'px'}GM.pl=Math.round((fsky.clientWidth-GM.W)/2);pxw.style.left=GM.pl+'px';pxw.style.translate='0 0';
  /* Build your name: in the right-hand margin beside the last letter when it fits (icon only if that's all that fits), else top-right of the sky */
  {const nk=$('#nmk'),fw=fsky.clientWidth,ov=-parseFloat(getComputedStyle(fsky).marginTop)||0,g=10,rm=fw-GM.pl-GM.W;nbEl.classList.remove('ic');let bw2=nbEl.offsetWidth||(NG?36:152);
   let out=rm>=bw2+g+6;if(!out&&!NG&&rm>=36+g+6){nbEl.classList.add('ic');bw2=36;out=true}
@@ -1461,7 +1478,7 @@ function step(dt){const c=GM.c,g=c*80,G=GM.ground,bs=GM.bs,s=GM.s,now=performanc
  const open=GM.tiles.filter(t=>t.st==='ground'&&!t.by),lots=GM.tiles.filter(t=>t.st!=='home'&&t.st!=='fly').length,hurry=lots>5;
  if(lots>10&&now-(GM.lotsT||0)>15000){GM.lotsT=now;talk(nLots(),true)}
  /* first visit: she drops the hint herself */
- if(GM.on&&!GM.seen){GM.seen=true;GM.hintT=now;setTimeout(()=>{const ua=navigator.userActivation;if(SND.on&&!sndLive()&&!(ua&&ua.hasBeenActive)){GM.needSnd=true;talk(sndAsk(0))}else if(!GM.broke)talk(FIRST)},1300)}
+ if(GM.on&&!GM.seen){GM.seen=true;GM.hintT=now;if(SND.on)ctxReady();setTimeout(()=>{if(SND.on&&!sndLive()){GM.needSnd=true;GM.chipOK=true;chipUI();sndUI();talk(sndAsk(0),true)}else if(!GM.broke)talk(FIRST,true)},1300)}
  if(GM.on&&!GM.broke&&GM.hintT&&now-GM.hintT>(GM.needSnd?22000:40000)&&!CV.busy){GM.hintT=0;talk(GM.needSnd?sndAsk(1):HINT2)}
  const free=b=>['idle','wander','meet','chat','bench','sit'].includes(b.st);
  if(GM.mode==='play'&&!lots&&!CV.busy&&GM.tiles.every(t=>t.st==='home')&&bs.every(b=>['idle','wander'].includes(b.st))){GM.calm=(GM.calm||0)+dt;if(GM.calm>2.5){GM.calm=0;goBench()}}else GM.calm=0;
@@ -1526,7 +1543,7 @@ function kickGame(){if(!GM.raf&&GM.on&&!RM){GM.last=0;GM.raf=requestAnimationFra
  nk.addEventListener('submit',e=>{e.preventDefault();const v=ni.value.toUpperCase().replace(/[^A-Z0-9 !-]/g,'').replace(/\s+/g,' ').trim().slice(0,12);if(!v){ni.focus();return}go(v)});
  $('#nmreset').addEventListener('click',()=>go('ZEESHAN'));
  addEventListener('resize',()=>{if(!nk.hidden)place()});window.__nmPlace=place;}
-new IntersectionObserver(([en])=>{GM.on=en.isIntersecting;if(GM.on){kickGame();if(GM.mode==='walk'||GM.mode==='love'&&GM.bs.every(b=>b.st==='sit'))music.start()}else{music.stop();cancelAnimationFrame(GM.raf);GM.raf=0}},{threshold:.2}).observe(fsky);
+new IntersectionObserver(([en])=>{GM.on=en.isIntersecting;chipUI();if(GM.on){kickGame();if(GM.mode==='walk'||GM.mode==='love'&&GM.bs.every(b=>b.st==='sit'))music.start()}else{music.stop();cancelAnimationFrame(GM.raf);GM.raf=0}},{threshold:.2}).observe(fsky);
 buildWord();
 const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
 function tick(){const [h,m,s]=fmt.format(new Date()).split(':').map(Number);$('#time').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
@@ -1543,7 +1560,10 @@ function show(pg){if(pg===cur)return false;cur=pg;if(pg.startsWith('cs-'))buildC
  onScroll();watch();media();return true}
 function route(){const h=location.hash,m=h.match(/^#\/(?:(projects|playground|about)(?:\/(ctiks|payequity))?)?\/?$/);drop.classList.remove('open');
  if(!m&&h.length>1){const t=document.getElementById(h.slice(1));if(t){const mm=t.closest('main');if(mm)show(mm.dataset.page);requestAnimationFrame(()=>t.scrollIntoView({behavior:'smooth'}))}return}
- const pg=m&&m[2]?'cs-'+m[2]:(m&&m[1])||'home';show(pg);scrollTo({top:0,behavior:'instant'})}
+ const pg=m&&m[2]?'cs-'+m[2]:(m&&m[1])||'home';show(pg);scrollTo({top:0,behavior:'instant'});pageview('/'+[m&&m[1],m&&m[2]].filter(Boolean).join('/'))}
+/* visitor stats: one clean page view per page (/, /projects, /projects/ctiks ...), sent once the stats script has loaded */
+const PV={last:'',q:null};function pageview(path){if(path===PV.last)return;PV.last=path;PV.q=path;window.__pvFlush()}
+window.__pvFlush=()=>{if(!PV.q||!window.umami||!umami.track)return;const url=PV.q;PV.q=null;try{umami.track(p=>({...p,url,title:document.title}))}catch(e){}};
 addEventListener('hashchange',route);
 $('#toTop').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})});
 const menu=$('#menu'),drop=$('#drop');
