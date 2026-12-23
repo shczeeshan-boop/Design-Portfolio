@@ -715,6 +715,22 @@ a.card:hover .cauto img,button.cauto:hover img{transform:none}
 }
 @media (hover:none){.pc .go{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.stagger>*{opacity:1;transform:none}}
+/* ---------- UI shot strip: playground cards drifting in one row ---------- */
+.strip{--fade:max(28px,calc((100vw - var(--max)) / 2 - 24px));position:relative;overflow:hidden;padding:10px 0 34px;margin-bottom:-24px;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent)}
+.strip.drag{cursor:grabbing}
+.strip.drag .sc{pointer-events:none}
+.strip-t{display:flex;gap:18px;width:max-content;will-change:transform}
+.sc{flex:none;width:clamp(216px,21vw,288px)}
+.sc .media{aspect-ratio:4/5}
+.sc .media img,.sc .media video{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;transition:transform .9s var(--ease)}
+button.card:hover .media video{transform:scale(1.035)}
+.sc.fit .media img{object-fit:contain}
+.lbx-im video{width:auto;max-width:100%;height:auto;max-height:min(66vh,640px);object-fit:contain;border-radius:14px;background:#111;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);transition:opacity .2s}
+.lbx-im [hidden]{display:none}
+.lbx:not(.tall) .lbx-im img{max-height:min(66vh,640px)}
+@media(max-width:767px){.strip{padding-bottom:30px}.strip-t{gap:14px}.lbx-im video,.lbx:not(.tall) .lbx-im img{max-height:min(56vh,440px)}}
+
 </style>
 </head>
 <body>
@@ -753,6 +769,12 @@ a.card:hover .cauto img,button.cauto:hover img{transform:none}
   </div>
   <a class="see" href="#work" data-fade-pill><i class="dot"></i>Open to work · see two case studies<svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
   <canvas class="px" aria-hidden="true"></canvas>
+</section>
+
+<section class="sec" id="shots"><div class="wrap">
+  <div class="sh rv"><div><p class="eyebrow">UI shots</p><h2 class="h2">Fresh from the desk<br><span>Small UI experiments, made between projects.</span></h2></div><a class="btn light sm" href="#/playground">Playground <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div>
+</div>
+<div class="strip rv" id="strip" role="region" aria-label="UI shots. Drag or swipe to browse."><div class="strip-t" id="stripT"></div></div>
 </section>
 
 <section class="sec" id="work"><div class="wrap">
@@ -962,7 +984,7 @@ a.card:hover .cauto img,button.cauto:hover img{transform:none}
 <div class="lbx" id="lbx" hidden role="dialog" aria-modal="true" aria-label="Preview">
   <button class="lbx-x" id="lbxx" type="button" aria-label="Close preview"><svg viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
   <button class="lbx-nav prev" id="lbxp" type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
-  <figure class="lbx-f"><div class="lbx-im" id="lbxw"><img id="lbxi" alt=""></div><figcaption class="lbx-cap"><div class="lbx-row"><b id="lbxt"></b><span class="lbx-tag" id="lbxg"></span><span class="lbx-n" id="lbxn"></span></div><p id="lbxd"></p></figcaption></figure>
+  <figure class="lbx-f"><div class="lbx-im" id="lbxw"><img id="lbxi" alt=""><video id="lbxv" muted loop playsinline hidden></video></div><figcaption class="lbx-cap"><div class="lbx-row"><b id="lbxt"></b><span class="lbx-tag" id="lbxg"></span><span class="lbx-n" id="lbxn"></span></div><p id="lbxd"></p></figcaption></figure>
   <button class="lbx-nav next" id="lbxnx" type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1047,6 +1069,49 @@ const rePg=[masonry($('#pgd'),D.pg.design,'d'),masonry($('#pga'),D.pg.ai,'a')];
 $('#pn0').textContent=D.pg.design.length;$('#pn1').textContent=D.pg.ai.length;
 $$('[data-t]').forEach(b=>b.addEventListener('click',()=>{const t=+b.dataset.t;$$('[data-t]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});$('#pgd').hidden=t!==0;$('#pga').hidden=t!==1;rePg[t]()}));
 
+/* ---------- UI shot strip: drifts left, waits under the pointer, drag or swipe to browse ---------- */
+{const box=$('#strip'),tr=$('#stripT'),L=D.strip||[];
+if(box&&L.length){
+ /* a picture that is not 4:5 shows whole, on its own edge colour */
+ const SP=32,card=(x,i,dup)=>{const t=esc(x.title);return `<button class="card pc sc${x.bg?' fit':''}" type="button" data-set="s" data-i="${i}"${dup?' aria-hidden="true" tabindex="-1"':''} aria-label="Preview ${t}"><span class="go">${EXP}</span><span class="media"${x.bg?` style="background:${x.bg}"`:''}>${x.video
+  ?`<video muted loop playsinline preload="none" poster="${x.img}" src="${x.video}" aria-label="${t}"></video>`
+  :`<img src="${x.img}" alt="${t}" loading="lazy" draggable="false">`}</span></button>`};
+ const one=L.map((x,i)=>card(x,i,false)).join(''),dup=L.map((x,i)=>card(x,i,true)).join('');
+ tr.innerHTML=one+dup;
+ let W=0,x=0,v=0,tv=RM?0:SP,last=0,raf=0,vis=false,dr=null,moved=false,hold=false,kb=false;
+ /* one set's width; keep enough copies to cover the screen twice over */
+ const measure=()=>{const c=tr.children;W=c[L.length].offsetLeft-c[0].offsetLeft;while(tr.scrollWidth<box.clientWidth+W+40)tr.insertAdjacentHTML('beforeend',dup);watch()};
+ const wrapX=()=>{if(!W||kb)return;x%=W;if(x>0)x-=W};
+ const draw=()=>{wrapX();tr.style.transform=`translate3d(${x}px,0,0)`};
+ const frame=t=>{const dt=Math.min(.05,(t-last)/1000||0);last=t;
+  if(!dr){const tgt=hold?0:tv;v+=(tgt-v)*Math.min(1,dt*(Math.abs(v)>SP*2?1.8:hold?7:3.2));if(hold&&Math.abs(v)<.4)v=0;x-=v*dt}
+  draw();raf=vis?requestAnimationFrame(frame):0};
+ const run=()=>{if(vis&&!raf){last=performance.now();raf=requestAnimationFrame(frame)}};
+ /* videos play only while their card is on screen */
+ const vio=new IntersectionObserver(es=>es.forEach(e=>{const m=e.target;if(e.isIntersecting&&!RM)m.play().catch(()=>{});else m.pause()}),{threshold:.15});
+ const watch=()=>$$('video:not([data-w])',tr).forEach(m=>{m.dataset.w=1;vio.observe(m)});
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;vis?run():(cancelAnimationFrame(raf),raf=0)}).observe(box);
+ /* start with the first card on the content edge */
+ const start=()=>{const w=$('#shots .wrap');x=w?w.getBoundingClientRect().left+parseFloat(getComputedStyle(w).paddingLeft):24;draw()};
+ measure();start();
+ addEventListener('resize',()=>{const f=W?(x/W):0;measure();x=f*W;draw()});
+ box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hold=true});
+ box.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hold=false});
+ box.addEventListener('pointerdown',e=>{if(e.button)return;dr={x0:e.clientX,xs:x,lx:e.clientX,lt:performance.now(),vx:0,id:e.pointerId};moved=false;v=0});
+ box.addEventListener('pointermove',e=>{if(!dr||e.pointerId!==dr.id)return;const dx=e.clientX-dr.x0;
+  if(!moved&&Math.abs(dx)>6){moved=true;box.setPointerCapture(e.pointerId);box.classList.add('drag')}
+  if(moved){x=dr.xs+dx;const n=performance.now(),dt=n-dr.lt;if(dt>0){dr.vx=.75*((e.clientX-dr.lx)/dt*1000)+.25*dr.vx;dr.lx=e.clientX;dr.lt=n}draw()}});
+ const up=e=>{if(!dr)return;if(moved&&performance.now()-dr.lt<90)v=Math.max(-2600,Math.min(2600,-dr.vx));dr=null;box.classList.remove('drag');if(e.pointerType!=='mouse')hold=false;run()};
+ box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+ box.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+ /* trackpads: a sideways swipe moves the strip, a vertical one still scrolls the page */
+ box.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();x-=e.deltaX;v=0;draw()}},{passive:false});
+ /* keyboard only: hold still and bring the focused card into view (a tap or click never moves the strip) */
+ box.addEventListener('focusin',e=>{const c=e.target.closest('.sc');if(!c||!c.matches(':focus-visible'))return;hold=kb=true;const r=c.getBoundingClientRect(),b=box.getBoundingClientRect(),pad=Math.min(80,b.width*.08);
+  if(r.left<b.left+pad)x+=b.left+pad-r.left;else if(r.right>b.right-pad)x-=r.right-(b.right-pad);draw()});
+ box.addEventListener('focusout',e=>{if(!box.contains(e.relatedTarget)&&kb){kb=hold=false;draw()}});
+}}
+
 /* ---------- about page ---------- */
 const A=D.about;
 $('#abTags').innerHTML=A.tags.map(t=>`<span class="tg"><i style="background:${t.color}"></i>${esc(t.label)}</span>`).join('');
@@ -1058,12 +1123,12 @@ $('#abSteps').innerHTML=A.steps.map((s,i)=>`<li class="card rv" style="--c:${SC[
 $('#abPh3').innerHTML=A.outside.map(x=>`<figure class="apol"><img src="${x.img}" alt="${esc(x.caption)}" loading="lazy"><span>${esc(x.caption)}</span></figure>`).join('');
 
 /* ---------- one preview for every picture ---------- */
-const lb=$('#lbx'),im=$('#lbxi'),lbw=$('#lbxw');
-const SETS={d:D.pg.design,a:D.pg.ai,l:D.life.map(x=>({img:x.img,title:x.caption,cat:'Beyond work',brief:x.bubble}))};let set=[],idx=0,last=null,mode='';
-const fill=()=>{const x=set[idx];im.src=x.img;im.alt=x.title;$('#lbxt').textContent=x.title;$('#lbxg').textContent=x.cat||'';$('#lbxd').textContent=x.brief||'';$('#lbxn').textContent=`${idx+1} / ${set.length}`;$('#lbxp').hidden=$('#lbxnx').hidden=set.length<2;
- lb.classList.toggle('small',mode==='l');lbw.scrollTop=0;const chk=()=>lb.classList.toggle('tall',im.naturalHeight/im.naturalWidth>1.9);im.complete?chk():im.onload=chk};
-const go=d=>{idx=(idx+d+set.length)%set.length;im.style.opacity=0;setTimeout(()=>{fill();im.style.opacity=1},150)};
-const close=()=>{lb.hidden=true;document.body.style.overflow='';last&&last.focus()};
+const lb=$('#lbx'),im=$('#lbxi'),lbw=$('#lbxw'),vd=$('#lbxv');
+const SETS={d:D.pg.design,a:D.pg.ai,s:D.strip||[],l:D.life.map(x=>({img:x.img,title:x.caption,cat:'Beyond work',brief:x.bubble}))};let set=[],idx=0,last=null,mode='';
+const fill=()=>{const x=set[idx];if(x.video){im.hidden=true;vd.hidden=false;vd.poster=x.img;if(vd.getAttribute('src')!==x.video)vd.src=x.video;vd.play().catch(()=>{})}else{vd.pause();vd.hidden=true;vd.removeAttribute('src');im.hidden=false}im.src=x.img;im.alt=x.title;$('#lbxt').textContent=x.title;$('#lbxg').textContent=x.cat||'';$('#lbxd').textContent=x.brief||'';$('#lbxn').textContent=`${idx+1} / ${set.length}`;$('#lbxp').hidden=$('#lbxnx').hidden=set.length<2;
+ lb.classList.toggle('small',mode==='l');lbw.scrollTop=0;const chk=()=>lb.classList.toggle('tall',!x.video&&im.naturalHeight/im.naturalWidth>1.9);im.complete?chk():im.onload=chk};
+const go=d=>{idx=(idx+d+set.length)%set.length;im.style.opacity=vd.style.opacity=0;setTimeout(()=>{fill();im.style.opacity=vd.style.opacity=1},150)};
+const close=()=>{vd.pause();lb.hidden=true;document.body.style.overflow='';last&&last.focus()};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-set],[data-z]');if(!b||lb.contains(b))return;
  if(b.dataset.set){set=SETS[b.dataset.set];idx=+b.dataset.i;mode=b.dataset.set}
  else{const m=b.closest('main');let o=b;if(b.dataset.zr!=null)o=b.parentNode.children[+b.dataset.zr];const list=$$('[data-z]:not([aria-hidden])',m);set=list.map(x=>({img:(x.querySelector('img')||{}).src,title:x.dataset.z}));idx=Math.max(0,list.indexOf(o));mode='z'}
@@ -1124,7 +1189,7 @@ function buildCS(slug){const m=$(`main[data-page="cs-${slug}"]`);if(m.dataset.bu
  return m}
 function chapNav(){$$('.chn').forEach(n=>{const m=n.closest('main');if(m.hidden){n.classList.remove('show');return}const cta=m.querySelector('.pcta'),ct=cta?cta.getBoundingClientRect().top:1e9;
  n.classList.toggle('show',!!B&&scrollY>B.el.offsetHeight-60&&ct>innerHeight-60);let act=null;$$('[data-chap]',m).forEach(x=>{if(x.getBoundingClientRect().top<innerHeight*.45)act=x.id});$$('button',n).forEach(b=>b.classList.toggle('on',b.dataset.to===act))})}
-function media(){$$('video').forEach(v=>{const on=!v.closest('main').hidden&&!RM;if(on){const p=v.play();p&&p.catch(()=>{})}else v.pause()})}
+function media(){$$('main video').forEach(v=>{if(v.dataset.w)return;const on=!v.closest('main').hidden&&!RM;if(on){const p=v.play();p&&p.catch(()=>{})}else v.pause()})}
 
 /* ---------- footer sky made of pixels ---------- */
 const fsky=$('#fsky'),scv=$('#skyCv'),sx=scv.getContext('2d');let SW=0,SH=0,SC2=24,Sc=0,Sr=0,ST=[],SK=[],SB=new Float32Array(0),sq=0,sOn=false,mx=-1e3,my=-1e3,sRaf=0;

@@ -151,6 +151,20 @@ CTA=('<div class="card pcta rv"><div class="panel"><p class="eyebrow">Available 
      '<div class="acts"><a class="btn dark" href="mailto:@@EMAIL@@">Say hi <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a>'
      '<a class="btn light" href="@@RESUME@@" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>View resume</a></div></div></div>')
 src=src.replace('@@CSTPL@@',CSTPL).replace('@@CTA@@',CTA)
+# UI strip on the home page: the playground's design experiments; a picture that is not 4:5 gets its own edge colours around it
+def _edge(n):
+    from PIL import Image
+    im=Image.open(A+n).convert('RGB');w,h=im.size;r=h/w
+    if abs(r-1.25)<.03: return ''
+    def avg(box):
+        c=im.crop(box).resize((1,1),Image.BOX).getpixel((0,0));return 'rgb(%d,%d,%d)'%c
+    if r<1.25: return 'linear-gradient(180deg,%s,%s)'%(avg((0,0,w,3)),avg((0,h-3,w,h)))
+    return 'linear-gradient(90deg,%s,%s)'%(avg((0,0,3,h)),avg((w-3,0,w,h)))
+def _name(path):
+    n=path.split('/')[-1]
+    n={'cs_dm_book.jpg':'s_book.webp','cpd.jpg':'sv_build.webp','cs_pe_after.webp':'sv_redesign.webp','cs_dm_cover.jpg':'sv_brand.webp'}.get(n,n)
+    return re.sub(r'\.(jpg|png)$','.webp',n)
+DATA['strip']=[dict(img=img(x['image']),title=x['title'],cat=x['category'],brief=x['brief'],bg=_edge(_name(x['image']))) for x in pg['design']]
 js=json.dumps(DATA,ensure_ascii=False).replace('</','<\\/')
 src=src.replace('@@DATA@@',js)
 for k,v in {'EMAIL':st['email'],'RESUME':st['resume'],'LINKEDIN':st['linkedin'],'INSTAGRAM':st['instagram'],'BEHANCE':st['behance']}.items():
