@@ -869,6 +869,11 @@ button.card:hover .media video{transform:scale(1.035)}
 @media(max-width:1000px){.g-a.rev{grid-template-columns:1fr}}
 /* ---------- project without a case study yet ---------- */
 .panel.sky{background:radial-gradient(90% 80% at 15% 0%,rgba(244,252,247,.95),rgba(244,252,247,0) 60%),radial-gradient(70% 60% at 100% 100%,rgba(31,143,95,.28),rgba(31,143,95,0) 70%),#d6f0e2}
+/* project cards: the screens themselves, no browser window or phone frame */
+.win.plain{top:34px}
+.win.plain .scr{margin:0;border-radius:12px 12px 0 0;box-shadow:0 30px 60px -30px rgba(60,20,0,.45),0 0 0 1px rgba(0,0,0,.07)}
+.phone.plain{padding:0;background:none;border-radius:26px;box-shadow:0 30px 56px -24px rgba(20,50,0,.42),0 0 0 1px rgba(0,0,0,.08)}
+.phone.plain .scr{border-radius:26px}
 .soon{cursor:default}
 .soonb{position:absolute;top:20px;right:20px;z-index:3;padding:7px 10px;border-radius:8px;background:var(--bg);box-shadow:0 0 0 .8px rgba(32,32,32,.1),inset 0 1.5px 0 #fff;font:400 11px/1 var(--mono);letter-spacing:.04em;color:var(--mute)}
 .lc .soonb{top:auto;bottom:calc(var(--in) + 12px);right:calc(var(--in) + 12px)}
@@ -1154,7 +1159,7 @@ $('#nl').addEventListener('submit',e=>{e.preventDefault();location.href='mailto:
 const logo=p=>`<span class="lg" style="background:${p.bg}">${p.logo}</span>`;
 const wcard=p=>`<${p.link?'a':'div'} class="card wc rv${p.link?'':' soon'}"${p.link?` href="${p.link}"`:''}>${p.link?`<span class="go">${ARR}</span>`:'<span class="soonb">Case study soon</span>'}
  <div class="ct">${logo(p)}<h3>${esc(p.t)}<span>${esc(p.short)}</span></h3><div class="chips">${p.tags.map((t,i)=>`<span class="chip"><i style="background:${p.dots[i%p.dots.length]}"></i>${esc(t)}</span>`).join('')}</div><p class="meta">${esc(p.y)} · ${esc(p.ind)}</p></div>
- <div class="panel ${p.panel}">${!p.shot?'':p.panel==='beige'?`<div class="win frost"><div class="bar"><i></i><i></i><i></i><span>${esc(p.url)}</span></div><div class="scr"><img src="${p.shot}" alt="${esc(p.t)} website" loading="lazy"></div></div>`:`<div class="phone"><span class="isl"></span><div class="scr"><img src="${p.shot}" alt="${esc(p.t)} mobile website" loading="lazy"></div></div>`}</div></${p.link?'a':'div'}>`;
+ <div class="panel ${p.panel}">${!p.shot?'':p.panel==='beige'?`<div class="win plain"><div class="scr"><img src="${p.shot}" alt="${esc(p.t)} website" loading="lazy"></div></div>`:`<div class="phone plain"><div class="scr"><img src="${p.shot}" alt="${esc(p.t)} mobile website" loading="lazy"></div></div>`}</div></${p.link?'a':'div'}>`;
 const lcard=p=>`<${p.link?'a':'div'} class="card lc rv${p.link?'':' soon'}"${p.link?` href="${p.link}"${ext(p.link)}`:''}>${p.link?`<span class="go">${ARR}</span>`:'<span class="soonb">Case study soon</span>'}${logo(p)}
  <span class="tx"><b>${esc(p.t)}</b><span>${esc(p.d)}</span></span>
  <span class="m">${p.live?`<span class="lv"><i></i>Live</span> · ${esc(p.dom)}<br>${esc(p.ind)}`:`${esc(p.y)}<br>${esc(p.ind)}`}</span>
