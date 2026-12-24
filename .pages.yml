@@ -140,6 +140,15 @@ content:
           - name: name
             label: Name
             type: string
+          - name: type
+            label: Tab
+            type: select
+            description: Which tab it shows under.
+            options:
+              values: [Product, Website]
+          - name: desc
+            label: One-line description
+            type: string
           - name: tags
             label: Tags line
             type: string

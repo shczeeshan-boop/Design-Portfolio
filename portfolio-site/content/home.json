@@ -87,7 +87,31 @@
   ],
   "live": [
     {
+      "name": "BeenAround",
+      "type": "Product",
+      "desc": "A social travel app for iPhone and Android, with reviews only from people you follow.",
+      "tags": "Travel, Social app",
+      "domain": "App Store · Google Play",
+      "link": "https://beenaround.app/",
+      "preview": "images/beenaround/th_ba2.webp",
+      "logo": "",
+      "color": "linear-gradient(145deg,#1caf80,#127f5c)"
+    },
+    {
+      "name": "Prepia",
+      "type": "Product",
+      "desc": "An Android app for CompTIA exam prep, with 50K+ downloads on Google Play.",
+      "tags": "EdTech, Android app",
+      "domain": "Google Play",
+      "link": "https://play.google.com/store/apps/details?id=com.aleosapps.QuizzAppComptiaFull",
+      "preview": "images/prepia/th_pr.webp",
+      "logo": "images/prepia/pr_mark.webp",
+      "color": "#FFFFFF"
+    },
+    {
       "name": "Campus Pilot",
+      "type": "Product",
+      "desc": "A school SaaS with role-based dashboards, designed and built as a working web app.",
       "tags": "EdTech, SaaS dashboards",
       "domain": "Open web app",
       "link": "https://campus-pilot-platform-695157361080.asia-southeast1.run.app/",
@@ -96,7 +120,31 @@
       "color": "#eef1ff"
     },
     {
+      "name": "CTIKS, IIT Bombay",
+      "type": "Website",
+      "desc": "The website for IIT Bombay's Centre for Traditional Indian Knowledge and Skills.",
+      "tags": "Education, Web design",
+      "domain": "ctiks.iitb.ac.in",
+      "link": "https://ctiks.iitb.ac.in/",
+      "preview": "images/ctiks/cs_ct_thumb.webp",
+      "logo": "images/ctiks/cs_ct_mark.webp",
+      "color": "#F3E7D4"
+    },
+    {
+      "name": "Pay Equity",
+      "type": "Website",
+      "desc": "A fresh brand identity and website for fairer pay.",
+      "tags": "HR technology, Brand identity",
+      "domain": "payequity.in",
+      "link": "https://payequity.in/",
+      "preview": "images/payequity/cs_pe_thumb.webp",
+      "logo": "images/payequity/pe-mark-light.svg",
+      "color": "#04392A"
+    },
+    {
       "name": "DigiMantra",
+      "type": "Website",
+      "desc": "A rebrand and website refresh for an IT services company, with 12× organic traffic after launch.",
       "tags": "IT services, Branding",
       "domain": "digimantra.com",
       "link": "https://digimantra.com/",

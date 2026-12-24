@@ -879,6 +879,7 @@ button.card:hover .media video{transform:scale(1.035)}
 .lc .media img,a.card.lc:hover .media img{transform:none!important;transition:none}
 .phone.plain .scr{border-radius:26px}
 .soon{cursor:default}
+[data-live][data-show="Product"]>[data-k="Website"],[data-live][data-show="Website"]>[data-k="Product"]{display:none}
 .soonb{position:absolute;top:20px;right:20px;z-index:3;padding:7px 10px;border-radius:8px;background:var(--bg);box-shadow:0 0 0 .8px rgba(32,32,32,.1),inset 0 1.5px 0 #fff;font:400 11px/1 var(--mono);letter-spacing:.04em;color:var(--mute)}
 .lc .soonb{top:auto;bottom:calc(var(--in) + 12px);right:calc(var(--in) + 12px)}
 </style>
@@ -933,7 +934,7 @@ button.card:hover .media video{transform:scale(1.035)}
 </div></section>
 
 <section class="sec" id="live"><div class="wrap">
-  <div class="sh rv"><div><p class="eyebrow">Shipped &amp; live</p><h2 class="h2">Live projects<br><span>Products and websites I designed that you can use right now.</span></h2></div></div>
+  <div class="sh rv"><div><p class="eyebrow">Shipped &amp; live</p><h2 class="h2">Live projects<br><span>Products and websites I designed that you can use right now.</span></h2></div><div class="seg lvt" role="tablist" aria-label="Live projects"><button class="sg on" type="button" role="tab" aria-selected="true" data-lv="Product">Products <span class="n"></span></button><button class="sg" type="button" role="tab" aria-selected="false" data-lv="Website">Websites <span class="n"></span></button></div></div>
   <div class="lcs" data-live></div>
 </div></section>
 
@@ -1021,7 +1022,7 @@ button.card:hover .media video{transform:scale(1.035)}
   <div class="g-2 wk" id="wkg"></div>
 </div></section>
 <section class="sec"><div class="wrap">
-  <div class="sh rv"><div><p class="eyebrow">Shipped &amp; live</p><h2 class="h2">Live projects<br><span>Products and websites I designed that you can use right now.</span></h2></div></div>
+  <div class="sh rv"><div><p class="eyebrow">Shipped &amp; live</p><h2 class="h2">Live projects<br><span>Products and websites I designed that you can use right now.</span></h2></div><div class="seg lvt" role="tablist" aria-label="Live projects"><button class="sg on" type="button" role="tab" aria-selected="true" data-lv="Product">Products <span class="n"></span></button><button class="sg" type="button" role="tab" aria-selected="false" data-lv="Website">Websites <span class="n"></span></button></div></div>
   <div class="lcs" data-live></div>
 </div></section>
 <section class="sec"><div class="wrap">@@CTA@@</div></section>
@@ -1097,6 +1098,7 @@ button.card:hover .media video{transform:scale(1.035)}
 <main data-page="cs-ctiks" hidden></main>
 <main data-page="cs-payequity" hidden></main>
 <main data-page="cs-prepia" hidden></main>
+<main data-page="cs-beenaround" hidden></main>
 @@CSTPL@@
 
 <!-- ======================================== FOOTER ======================================== -->
@@ -1170,7 +1172,12 @@ const lcard=p=>`<${p.link?'a':'div'} class="card lc rv${p.link?'':' soon'}"${p.l
  <span class="media"><img src="${p.thumb}" alt="${esc(p.t)} preview" loading="lazy"></span></${p.link?'a':'div'}>`;
 const CTS=Object.fromEntries(D.projects.filter(p=>p.link&&p.link.startsWith('#/projects/')).map(p=>[p.link.slice(11),p]));
 $('#selected').innerHTML=D.projects.reduce((a,p,i)=>(i%2?a[a.length-1].push(p):a.push([p]),a),[]).map((r,k)=>`<div class="g-a${k%2?' rev':''}">${r.map(wcard).join('')}</div>`).join('');
-$$('[data-live]').forEach(b=>b.innerHTML=D.live.map(lcard).join(''));
+$$('[data-live]').forEach(b=>{b.dataset.show='Product';b.innerHTML=D.live.map(p=>lcard(p).replace(/^<(a|div) /,`<$1 data-k="${p.k}" `)).join('')});
+/* Shipped & live: Products / Websites tabs (each section switches its own list) */
+$$('.lvt').forEach(sg=>{const list=sg.closest('.wrap').querySelector('[data-live]');
+ sg.querySelectorAll('.sg').forEach(b=>{b.querySelector('.n').textContent=D.live.filter(p=>p.k===b.dataset.lv).length;
+  b.addEventListener('click',()=>{list.dataset.show=b.dataset.lv;sg.querySelectorAll('.sg').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
+   list.querySelectorAll('.rv').forEach(x=>x.classList.add('on'));watch()})})});
 $('#wkl').innerHTML=D.projects.map(lcard).join('');
 $('#wkg').innerHTML=D.projects.map(wcard).join('');
 $$('.sg[data-v]').forEach(b=>b.addEventListener('click',()=>{$('#wkWrap').dataset.view=b.dataset.v;$$('.sg[data-v]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});watch()}));
@@ -1768,14 +1775,14 @@ function tick(){const [h,m,s]=fmt.format(new Date()).split(':').map(Number);$('#
 tick();setInterval(tick,1000);
 
 /* ---------- pages ---------- */
-const TITLES={home:'Mohammad Zeeshan · Product & UX/UI Designer',projects:'Projects · Mohammad Zeeshan',playground:'Playground · Mohammad Zeeshan',about:'About · Mohammad Zeeshan','cs-ctiks':'CTIKS, IIT Bombay · Case study · Mohammad Zeeshan','cs-payequity':'Pay Equity · Case study · Mohammad Zeeshan','cs-prepia':'Prepia · Case study · Mohammad Zeeshan'};
+const TITLES={home:'Mohammad Zeeshan · Product & UX/UI Designer',projects:'Projects · Mohammad Zeeshan',playground:'Playground · Mohammad Zeeshan',about:'About · Mohammad Zeeshan','cs-ctiks':'CTIKS, IIT Bombay · Case study · Mohammad Zeeshan','cs-payequity':'Pay Equity · Case study · Mohammad Zeeshan','cs-prepia':'Prepia · Case study · Mohammad Zeeshan','cs-beenaround':'BeenAround · Case study · Mohammad Zeeshan'};
 function show(pg){if(pg===cur)return false;cur=pg;if(pg.startsWith('cs-'))buildCS(pg.slice(3));
  $$('main[data-page]').forEach(x=>x.hidden=x.dataset.page!==pg);document.title=TITLES[pg];
  const nv=pg.startsWith('cs-')?'projects':pg;$$('[data-nav]').forEach(a=>{const on=a.dataset.nav===nv;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  const m=$(`main[data-page="${pg}"]`),band=m.querySelector('[data-band]');bandInit(band);glowFor(band,true);
  if(pg==='home')requestAnimationFrame(drawWires);if(pg==='playground')rePg.forEach(f=>f());if(pg.startsWith('cs-'))setTimeout(()=>autoFit(m),60);
  onScroll();watch();media();return true}
-function route(){const h=location.hash,m=h.match(/^#\/(?:(projects|playground|about)(?:\/(ctiks|payequity|prepia))?)?\/?$/);drop.classList.remove('open');
+function route(){const h=location.hash,m=h.match(/^#\/(?:(projects|playground|about)(?:\/(ctiks|payequity|prepia|beenaround))?)?\/?$/);drop.classList.remove('open');
  if(!m&&h.length>1){const t=document.getElementById(h.slice(1));if(t){const mm=t.closest('main');if(mm)show(mm.dataset.page);requestAnimationFrame(()=>t.scrollIntoView({behavior:'smooth'}))}return}
  const pg=m&&m[2]?'cs-'+m[2]:(m&&m[1])||'home';show(pg);scrollTo({top:0,behavior:'instant'});pageview('/'+[m&&m[1],m&&m[2]].filter(Boolean).join('/'))}
 /* visitor stats (Google Analytics): one clean page view per page (/, /projects, /projects/ctiks ...); gtag exists only on the live domain */

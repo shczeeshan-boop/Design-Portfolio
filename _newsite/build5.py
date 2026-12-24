@@ -1,4 +1,5 @@
-import base64, json, re, html
+import base64, json, re, html, os
+BA_PREVIEW=os.environ.get('BA_PREVIEW')=='1'
 A='/home/claude/variation/a2/'; A3='/home/claude/variation/a3/'; C='/home/claude/site/portfolio-site/content/'
 B='/home/claude/site/_base/'
 src=open('/home/claude/variation/src5.html',encoding='utf-8').read()
@@ -15,7 +16,19 @@ def _gf_css():
         return 'data:font/woff2;base64,'+base64.b64encode(data).decode()
     return re.sub(r'@@gff:(\w+)@@',lambda m:font(m.group(1)),open('/home/claude/variation/gf/gf.css',encoding='utf-8').read())
 assert src.count('/*@@GFCSS@@*/')==1
-src=src.replace('/*@@GFCSS@@*/',_gf_css())
+def _ba_css():
+    MAP={'#1662df':'#13906a','#e6effc':'#e2f4ec','#082a5e':'#0d3b2c','#f3f6fc':'#f0f8f4','#f1f5fd':'#eef7f2','#eef4fe':'#eaf6f0','#536a8f':'#4d6b5f','#dfeafb':'#d6f0e2'}
+    css=open('/home/claude/variation/gf/prepia3.css',encoding='utf-8').read()
+    out=[]
+    for sel,body in re.findall(r'([^{}@]+)\{([^{}]*)\}',css):
+        b=body
+        for k,v in MAP.items(): b=re.sub(re.escape(k),v,b,flags=re.I)
+        b=re.sub(r'rgba\(22,\s*98,\s*223,',"rgba(19,144,106,",b)
+        if b==body: continue
+        sels=','.join('.csx.ba '+x.strip().replace('.csx ','') if not x.strip().startswith('.csx') else '.csx.ba'+x.strip()[4:] for x in sel.split(',') if x.strip())
+        out.append(sels+'{'+b+'}')
+    return '\n/* BeenAround: Prepia diagram classes in green */\n'+'\n'.join(out)+'\n#ov-beenaround .cg{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:560px){#ov-beenaround .cg{grid-template-columns:1fr}}\n'
+src=src.replace('/*@@GFCSS@@*/',_gf_css()+(_ba_css() if BA_PREVIEW or '#/projects/beenaround' in open(C+'projects.json',encoding='utf-8').read() else ''))
 MIME={'webp':'image/webp','woff2':'font/woff2','png':'image/png','jpg':'image/jpeg','mp4':'video/mp4'}
 def b64(path): return f'data:{MIME[path.rsplit(".",1)[1]]};base64,'+base64.b64encode(open(path,'rb').read()).decode()
 def uri(f): return b64(A+f)
@@ -40,14 +53,25 @@ def pslug(x):
     if l.startswith('#/projects/'): return l[11:]
     return re.sub(r'[^a-z]','',x['title'].lower())
 for x in proj['projects']:
+    if BA_PREVIEW and x['title']=='BeenAround' and not x['link']: x=dict(x,link='#/projects/beenaround')
     k=pslug(x); c=PCFG[k]; s=sel[x['title']]
+    if k=='beenaround' and x['link']: c=dict(c,shot='ba_mobile.webp',thumb='th_ba2.webp')  # with a case study: real screens on its cards
     P.append(dict(t=x['title'],short=s['desc'],d=x['desc'],tags=s['tags'].split(' · '),dots=c['dots'],
       y=x['year'],ind=x['industry'],link=x['link'],bg=c.get('bg',x['color']),logo=c['logo'](),
       panel=c['panel'],url=c['url'],shot=uri(c['shot']) if c['shot'] else '',thumb=uri(c['thumb'])))
 LIVE_D={'Campus Pilot':'A school SaaS with role-based dashboards, designed and built as a working web app.','DigiMantra':'A rebrand and website refresh for an IT services company, with 12× organic traffic after launch.'}
-live=[dict(t=l['name'],d=LIVE_D[l['name']],ind=l['tags'],dom=l['domain'],link=l['link'],bg=l['color'],live=True,
-      thumb=uri('cp.webp') if l['name']=='Campus Pilot' else uri('dm.webp'),
-      logo=f'<span style="width:62%;height:62%;display:block">{cp_svg}</span>' if l['logo'] else l['name'][0]) for l in home['live']]
+LIVE_T={'Campus Pilot':'cp.webp','DigiMantra':'dm.webp','BeenAround':'th_ba2.webp','Prepia':'th_pr2.webp','CTIKS, IIT Bombay':'th_ct.webp','Pay Equity':'th_pe.webp'}
+_PB={p['t']:p for p in P}
+def _live(l):
+    n=l['name']; pp=_PB.get(n)
+    if n=='Campus Pilot': lg=f'<span style="width:62%;height:62%;display:block">{cp_svg}</span>'
+    elif n=='BeenAround': lg='B'
+    elif pp: lg=pp['logo']
+    else: lg=n[0]
+    th=uri(LIVE_T[n]) if n in LIVE_T else img(l['preview'])
+    bg=pp['bg'] if (pp and n!='BeenAround') else l['color']
+    return dict(t=n,d=l.get('desc') or LIVE_D.get(n,''),ind=l['tags'],dom=l['domain'],link=l['link'],bg=bg,live=True,k=l.get('type') or 'Product',thumb=th,logo=lg)
+live=[_live(l) for l in home['live']]
 tools=[dict(n=t['name'],use=t['use'],svg=LOGO.get(t['logo'],'')) for t in home['tools']]
 svc=[dict({k:v for k,v in s.items() if k!='image'},link=(s['link'] if s['link'].startswith(('#/projects/','http')) else 'https://zeeshandesign.space/'+s['link'])) for s in home['services']]
 pencil=open(A+'pencil.svg').read().strip().replace('<svg ','<svg style="width:20px;height:20px" ',1)
@@ -71,7 +95,7 @@ I_DOWN='<svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/><
 I_CHECK='<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>'
 I_LR='<svg viewBox="0 0 24 24"><path d="m9 6-6 6 6 6"/><path d="m15 6 6 6-6 6"/></svg>'
 I_STEP='<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
-PANEL={'ct':'beige','pe':'lime','pr':'blue'}
+PANEL={'ct':'beige','pe':'lime','pr':'blue','ba':'sky'}
 cur={'p':'pe'}
 def pic(key,alt): return f'<img src="@@cs:{key}@@" alt="{A_(alt)}" decoding="async">'
 def img_(key,alt,lazy=True): return pic(key,alt)
@@ -121,8 +145,10 @@ cur['p']='pe'; exec(spec_src[:a],G)
 cur['p']='ct'; exec(spec_src[a:],G)
 PE,CT=G['PE'],G['CT']
 cur['p']='pr'; exec(open('/home/claude/variation/cs_prepia.py',encoding='utf-8').read(),G); PR=G['PR']
-LOGOS={'pe':'<span class="lg" style="background:#04392A">'+pe_svg+'</span>','ct':'<span class="lg" style="background:#F3E7D4"><img src="@@cs:cs_ct_mark@@" alt=""></span>','pr':'<span class="lg" style="background:#fff"><img src="@@cs:cs_pr_mark@@" alt=""></span>'}
-TONE={'pe':('#04392A','#3f8f1f'),'ct':('#FFF6ED','#b3261e'),'pr':('#E6EFFC','#1662DF')}
+cur['p']='ba'; exec(open('/home/claude/variation/cs_beenaround.py',encoding='utf-8').read(),G); BA=G['BA']
+BA_ON=any(p['link']=='#/projects/beenaround' for p in P)
+LOGOS={'pe':'<span class="lg" style="background:#04392A">'+pe_svg+'</span>','ct':'<span class="lg" style="background:#F3E7D4"><img src="@@cs:cs_ct_mark@@" alt=""></span>','pr':'<span class="lg" style="background:#fff"><img src="@@cs:cs_pr_mark@@" alt=""></span>','ba':'<span class="lg" style="background:linear-gradient(145deg,#1caf80,#127f5c);font-size:26px">B</span>'}
+TONE={'pe':('#04392A','#3f8f1f'),'ct':('#FFF6ED','#b3261e'),'pr':('#E6EFFC','#1662DF'),'ba':('#E4F5EE','#13906a')}
 def page(c):
     p=c['p']; slug=c['slug']
     tags=''.join(f'<span class="tg"><i style="background:var(--acc)"></i>{X(s)}</span>' for s in c['tags'])
@@ -170,7 +196,11 @@ def page(c):
 </div></template>'''
 G.update(X=X,A_=A_,pic=pic,LOGOS=LOGOS,TONE=TONE,spans=spans,I_OUT=I_OUT,I_BACK=I_BACK,I_DOWN=I_DOWN,I_LR=I_LR,CT=CT)
 exec(open('/home/claude/variation/gf/ct_gf.py',encoding='utf-8').read(),G)
-CSTPL=G['page_gf']()+'\n'+page(PE)+'\n'+G['PRPOST'](page(PR))
+CSTPL=G['page_gf']()+'\n'+page(PE)+'\n'+G['PRPOST'](page(PR))+('\n'+G['BAPOST'](page(BA)) if BA_ON else '')
+if not BA_ON:  # no case study yet: no page or route for it
+    src=src.replace('\n<main data-page="cs-beenaround" hidden></main>','').replace('|beenaround))?','))?')
+else:  # footer: link the case study next to the others
+    src=src.replace('<a href="#/projects/payequity">Pay Equity</a><a href="@@BEHANCE@@"','<a href="#/projects/payequity">Pay Equity</a><a href="#/projects/beenaround">BeenAround</a><a href="@@BEHANCE@@"',1)
 CTA=('<div class="card pcta rv"><div class="panel"><p class="eyebrow">Available for thoughtful work</p><h2>Let\'s connect and cook something tasty together.</h2>'
      '<div class="acts"><a class="btn dark" href="mailto:@@EMAIL@@">Say hi <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a>'
      '<a class="btn light" href="@@RESUME@@" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>View resume</a></div></div></div>')
