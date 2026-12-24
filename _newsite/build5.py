@@ -16,13 +16,20 @@ pe_svg='<svg viewBox="0 0 136 136" style="width:58%;height:58%"><path fill="#fff
 cp_svg=open(A+'cp_logo.svg').read().strip()
 sel={x['title']:x for x in home['selected']}
 P=[]
+# per project: logo, chip colours, home-card panel and picture, projects-page thumbnail (projects come from the CMS list, in its order)
+PCFG={'ctiks':dict(logo=lambda:f'<img src="{uri("ct_mark.webp")}" alt="">',dots=['#b3261e','#c8932c'],panel='beige',url='ctiks.iitb.ac.in',shot='ct_shot.webp',thumb='th_ct.webp'),
+      'payequity':dict(logo=lambda:pe_svg,dots=['#04392a','#7cc51f'],panel='lime',url='payequity',shot='pe_mobile.webp',thumb='th_pe.webp'),
+      'prepia':dict(logo=lambda:f'<img src="{uri("pr_mark.webp")}" alt="">',dots=['#1662DF','#10AD69'],panel='blue',url='prepia',shot='pr_mobile.webp',thumb='th_pr2.webp'),
+      'beenaround':dict(logo=lambda:'B',bg='linear-gradient(145deg,#1f8f5f,#3cc68a)',dots=['#1f8f5f','#f2b84b'],panel='sky',url='beenaround',shot=None,thumb='th_ba.webp')}
+def pslug(x):
+    l=x['link']
+    if l.startswith('#/projects/'): return l[11:]
+    return re.sub(r'[^a-z]','',x['title'].lower())
 for x in proj['projects']:
-    ct=x['title'].startswith('CTIKS'); s=sel[x['title']]
-    P.append(dict(t=x['title'],short=s['desc'],d=x['desc'],tags=s['tags'].split(' · '),dots=['#b3261e','#c8932c'] if ct else ['#04392a','#7cc51f'],
-      y=x['year'],ind=x['industry'],link=x['link'],bg=x['color'],
-      logo=f'<img src="{uri("ct_mark.webp")}" alt="">' if ct else pe_svg,
-      panel='beige' if ct else 'lime',url='ctiks.iitb.ac.in' if ct else 'payequity',
-      shot=uri('ct_shot.webp') if ct else uri('pe_mobile.webp'),thumb=uri('th_ct.webp') if ct else uri('th_pe.webp')))
+    k=pslug(x); c=PCFG[k]; s=sel[x['title']]
+    P.append(dict(t=x['title'],short=s['desc'],d=x['desc'],tags=s['tags'].split(' · '),dots=c['dots'],
+      y=x['year'],ind=x['industry'],link=x['link'],bg=c.get('bg',x['color']),logo=c['logo'](),
+      panel=c['panel'],url=c['url'],shot=uri(c['shot']) if c['shot'] else '',thumb=uri(c['thumb'])))
 LIVE_D={'Campus Pilot':'A school SaaS with role-based dashboards, designed and built as a working web app.','DigiMantra':'A rebrand and website refresh for an IT services company, with 12× organic traffic after launch.'}
 live=[dict(t=l['name'],d=LIVE_D[l['name']],ind=l['tags'],dom=l['domain'],link=l['link'],bg=l['color'],live=True,
       thumb=uri('cp.webp') if l['name']=='Campus Pilot' else uri('dm.webp'),
@@ -50,7 +57,7 @@ I_DOWN='<svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/><
 I_CHECK='<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>'
 I_LR='<svg viewBox="0 0 24 24"><path d="m9 6-6 6 6 6"/><path d="m15 6 6 6-6 6"/></svg>'
 I_STEP='<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
-PANEL={'ct':'beige','pe':'lime'}
+PANEL={'ct':'beige','pe':'lime','pr':'blue'}
 cur={'p':'pe'}
 def pic(key,alt): return f'<img src="@@cs:{key}@@" alt="{A_(alt)}" decoding="async">'
 def img_(key,alt,lazy=True): return pic(key,alt)
@@ -99,8 +106,9 @@ a=spec_src.find('# ======================= CTIKS')
 cur['p']='pe'; exec(spec_src[:a],G)
 cur['p']='ct'; exec(spec_src[a:],G)
 PE,CT=G['PE'],G['CT']
-LOGOS={'pe':'<span class="lg" style="background:#04392A">'+pe_svg+'</span>','ct':'<span class="lg" style="background:#F3E7D4"><img src="@@cs:cs_ct_mark@@" alt=""></span>'}
-TONE={'pe':('#04392A','#3f8f1f'),'ct':('#FFF6ED','#b3261e')}
+cur['p']='pr'; exec(open('/home/claude/variation/cs_prepia.py',encoding='utf-8').read(),G); PR=G['PR']
+LOGOS={'pe':'<span class="lg" style="background:#04392A">'+pe_svg+'</span>','ct':'<span class="lg" style="background:#F3E7D4"><img src="@@cs:cs_ct_mark@@" alt=""></span>','pr':'<span class="lg" style="background:#fff"><img src="@@cs:cs_pr_mark@@" alt=""></span>'}
+TONE={'pe':('#04392A','#3f8f1f'),'ct':('#FFF6ED','#b3261e'),'pr':('#E6EFFC','#1662DF')}
 def page(c):
     p=c['p']; slug=c['slug']
     tags=''.join(f'<span class="tg"><i style="background:var(--acc)"></i>{X(s)}</span>' for s in c['tags'])
@@ -146,7 +154,9 @@ def page(c):
 <section class="sec"><div class="wrap"><div class="sh rv"><div><p class="eyebrow">Other work</p><h2 class="h2">Keep exploring<br><span>One more case study, a click away.</span></h2></div><a class="btn light sm" href="#/projects">All projects <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div><div class="lcs ow"></div></div></section>
 <nav class="chn" aria-label="Chapters">{nav}</nav>
 </div></template>'''
-CSTPL=page(CT)+'\n'+page(PE)
+G.update(X=X,A_=A_,pic=pic,LOGOS=LOGOS,TONE=TONE,spans=spans,I_OUT=I_OUT,I_BACK=I_BACK,I_DOWN=I_DOWN,I_LR=I_LR,CT=CT)
+exec(open('/home/claude/variation/gf/ct_gf.py',encoding='utf-8').read(),G)
+CSTPL=G['page_gf']()+'\n'+page(PE)+'\n'+G['PRPOST'](page(PR))
 CTA=('<div class="card pcta rv"><div class="panel"><p class="eyebrow">Available for thoughtful work</p><h2>Let\'s connect and cook something tasty together.</h2>'
      '<div class="acts"><a class="btn dark" href="mailto:@@EMAIL@@">Say hi <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a>'
      '<a class="btn light" href="@@RESUME@@" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>View resume</a></div></div></div>')

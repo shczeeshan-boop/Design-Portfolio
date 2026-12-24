@@ -12,6 +12,17 @@
       "logoFill": true
     },
     {
+      "title": "Prepia",
+      "desc": "Helping IT learners prepare for CompTIA exams",
+      "year": "2026",
+      "industry": "EdTech, Android app",
+      "image": "images/prepia/th_pr.webp",
+      "link": "#/projects/prepia",
+      "logo": "images/prepia/pr_mark.webp",
+      "color": "#FFFFFF",
+      "logoFill": true
+    },
+    {
       "title": "Pay Equity",
       "desc": "A fresh brand identity and website for fairer pay",
       "year": "2026",
@@ -21,6 +32,17 @@
       "logo": "images/payequity/pe-mark-light.svg",
       "color": "#04392A",
       "logoFill": false
+    },
+    {
+      "title": "BeenAround",
+      "desc": "Travel recommendations from people you trust",
+      "year": "2026",
+      "industry": "Travel, Social app",
+      "image": "images/beenaround/th_ba.webp",
+      "link": "",
+      "logo": "images/beenaround/ba_mark.webp",
+      "color": "#FFFFFF",
+      "logoFill": true
     }
   ],
   "moreCampusPilot": [
@@ -32,7 +54,7 @@
     "CTIKS, IIT Bombay"
   ],
   "moreCtiks": [
-    "Pay Equity"
+    "Prepia"
   ],
   "morePayEquity": [
     "CTIKS, IIT Bombay"

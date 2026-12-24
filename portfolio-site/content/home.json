@@ -61,12 +61,28 @@
       "color": "#F3E7D4"
     },
     {
+      "title": "Prepia",
+      "desc": "Helping IT learners prepare for CompTIA exams.",
+      "tags": "Android app · UX/UI design",
+      "image": "images/prepia/th_pr.webp",
+      "link": "#/projects/prepia",
+      "color": "#FFFFFF"
+    },
+    {
       "title": "Pay Equity",
       "desc": "A fresh brand identity and website for fairer pay.",
       "tags": "Brand identity · Website redesign",
       "image": "images/payequity/cs_pe_thumb.webp",
       "link": "#/projects/payequity",
       "color": "#04392A"
+    },
+    {
+      "title": "BeenAround",
+      "desc": "Discover the world through people you trust.",
+      "tags": "Mobile app design · UX/UI design",
+      "image": "images/beenaround/th_ba.webp",
+      "link": "",
+      "color": "#FFFFFF"
     }
   ],
   "live": [
