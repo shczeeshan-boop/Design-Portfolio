@@ -2,6 +2,20 @@ import base64, json, re, html
 A='/home/claude/variation/a2/'; A3='/home/claude/variation/a3/'; C='/home/claude/site/portfolio-site/content/'
 B='/home/claude/site/_base/'
 src=open('/home/claude/variation/src5.html',encoding='utf-8').read()
+# CTIKS case-study styles, with the CTIKS UI fonts (Devanagari subset to the glyphs used)
+def _gf_css():
+    import io as _io
+    from fontTools import subset as _sub
+    from fontTools.ttLib import TTFont as _TT
+    def font(n):
+        data=open('/home/claude/variation/gf/fonts/'+n+'.woff2','rb').read()
+        if n=='ld':
+            f=_TT(_io.BytesIO(data)); o=_sub.Options(); o.flavor='woff2'; o.layout_features=['*']
+            s_=_sub.Subsetter(o); s_.populate(text='ज्ञानमयं तपः सिंदूर कुमकुम हल्दी चंदन मलाई काजल'); s_.subset(f); bb=_io.BytesIO(); f.save(bb); data=bb.getvalue()
+        return 'data:font/woff2;base64,'+base64.b64encode(data).decode()
+    return re.sub(r'@@gff:(\w+)@@',lambda m:font(m.group(1)),open('/home/claude/variation/gf/gf.css',encoding='utf-8').read())
+assert src.count('/*@@GFCSS@@*/')==1
+src=src.replace('/*@@GFCSS@@*/',_gf_css())
 MIME={'webp':'image/webp','woff2':'font/woff2','png':'image/png','jpg':'image/jpeg','mp4':'video/mp4'}
 def b64(path): return f'data:{MIME[path.rsplit(".",1)[1]]};base64,'+base64.b64encode(open(path,'rb').read()).decode()
 def uri(f): return b64(A+f)

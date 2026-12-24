@@ -16,7 +16,7 @@ def wide(x): return f'<div class="gw rv">{x}</div>'
 def browser(key, alt, url='ctiks.iitb.ac.in', auto=False, speed=70, cls=''):
     body = (f'<button type="button" class="cauto media" data-speed="{speed}" data-z="{A_(alt)}">{pic(key, alt)}</button>' if auto
             else f'<button type="button" class="gbimg" data-z="{A_(alt)}">{pic(key, alt)}</button>')
-    return f'<div class="gbw {cls}"><span class="gbar"><i></i><i></i><i></i><em>{url}</em></span>{body}</div>'
+    return f'<div class="gbw {cls}">{body}</div>'
 def monitor(key, alt, auto=False):
     scr = (f'<button type="button" class="cauto media" data-speed="60" data-z="{A_(alt)}">{pic(key, alt)}</button>' if auto
            else f'<button type="button" class="gbimg" data-z="{A_(alt)}">{pic(key, alt)}</button>')
@@ -49,7 +49,7 @@ COVER = tile('<div class="gcol">'
              + '</div>', 'red', 'gcover', 'The website')
 
 LINKS = ('<div class="glinks">' + ''.join(f'<button type="button" data-to="{t}">{l}</button>' for t, l in
-         [('gf-ux', 'UX architecture'), ('gf-ui', 'UI design'), ('gf-kit', 'Components'), ('gf-mob', 'Mobile experience')]) + '</div>')
+         [('gf-ux', 'UX architecture'), ('gf-ui', 'UI design'), ('gf-mob', 'Mobile experience')]) + '</div>')
 
 def _steps(items):
     return ''.join('<span class="gst" style="--i:%d"><b>%s</b>%s</span>' % (i, ic, X(t)) for i, (ic, t) in enumerate(items))
@@ -131,7 +131,7 @@ MOOD = tile('<div class="gmood"><div class="mh"><span class="gtag inl">Moodboard
             f'<figure class="m8"><img src="@@cs:cs_gf_mb_workshop@@" alt=""><figcaption>People</figcaption></figure>'
             '</div></div>', 'paper', 'gmoodw')
 
-HERO_MON = tile(monitor('cs_gf_hero', 'The home page first screen: the Sanskrit motto over a carved temple hall'), 'red', 'gmonw', 'Home, first screen')
+HERO_MON = tile(browser('cs_gf_ff_home', 'The home page first screen: the Sanskrit motto over a carved temple hall'), 'paper', 'gbrw ghome', 'Home, first screen')
 
 BTNS = tile('<div class="gbtn">'
             f'<span class="b by">{cusp(184, "#FFCB65")}<b>KNOW MORE {CHEV}</b></span>'
@@ -145,7 +145,7 @@ TYPE = tile('<div class="gtype">'
             '<div class="ts ms"><b>Eligibility and admission</b><small><em>Montserrat</em>Body and interface</small></div>'
             '<div class="ts co"><b>Knowledge as disciplined pursuit</b><small><em>Cormorant Italic</em>Accent lines</small></div>'
             '<div class="ts la"><b>ज्ञानमयं तपः</b><small><em>Laila</em>Devanagari motto</small></div>'
-            '</div>', 'kajal', 'gtypew', 'Typography')
+            '</div>', 'cream', 'gtypew', 'Typography')
 
 EVT = tile(f'<div class="gevt">{pic("cs_gf_evcard", "Upcoming event card")}</div>', 'cream', 'sq', 'Event card')
 ANN = tile(f'<div class="gann">{pic("cs_gf_ann_c", "Recent announcements")}<span class="sweep" aria-hidden="true"></span></div>', 'paper', 'sq', 'Announcements')
@@ -235,17 +235,16 @@ def page_gf():
         f'<div class="cfw rv">{COVER}</div>{row("What I did", H("Website") + LINKS, rid="gf-web")}<div class="cfw rv">{PLAN}</div></section>'
         f'<section class="cchap" id="gf-ux" data-chap>{row("UX architecture", ux)}<div class="cfw">{carousel([CMP, SITEMAP, STRUCT, COMPARE])}</div></section>'
         f'<section class="cchap" id="gf-ui" data-chap>{row("UI design", ui)}<div class="cfw gstack">'
-        + grid2(ICONTILE, PALTILE) + wide(MOOD) + wide(HERO_MON) + wide(BTNS)
+        + grid2(ICONTILE, PALTILE) + wide(MOOD) + wide(HERO_MON)
         + grid2(tile(phone('cs_gf_m_home', 'The home page on a phone'), 'haldi', 'sq', 'Phone'), tile(tablet('cs_gf_tab_phd', 'Ph.D. programme page: admissions card and dates'), 'cream', 'sq', 'Ph.D. programme'))
         + wide(tile(browser('cs_gf_ff_prof', 'Faculty profile page'), 'red', 'gbrw', 'Faculty profile')) + wide(TYPE) + grid2(EVT, ANN)
         + '</div></section>'
-        f'<section class="cchap" id="gf-kit" data-chap>{row("Components", kit)}<div class="cfw gstack">' + wide(CARDS) + wide(NAVM) + wide(ACT) + wide(FOOT) + '</div></section>'
         f'<section class="cchap" id="gf-mob" data-chap>{row("Mobile experience", mob)}<div class="cfw gstack">' + wide(PHONES) + '</div></section>'
         f'<section class="cchap" id="res-{slug}" data-chap>{row("Project results", res + OUT)}<div class="cfw gstack">' + wide(HOMEFULL) + '</div>'
         f'{row("What I learnt", learn, rid="gf-learn")}</section>')
 
     nav = ''.join(f'<button type="button" data-to="{t}">{n}</button>' for t, n in
-                  [(f'ov-{slug}', 'Overview'), ('gf-ux', 'UX'), ('gf-ui', 'UI design'), ('gf-kit', 'Components'), ('gf-mob', 'Mobile'), (f'res-{slug}', 'Results')])
+                  [(f'ov-{slug}', 'Overview'), ('gf-ux', 'UX'), ('gf-ui', 'UI design'), ('gf-mob', 'Mobile'), (f'res-{slug}', 'Results')])
     return f'''<template id="tpl-{slug}"><div class="csx gf" style="--acc:{acc};--cvbg:{bg}">
 <section class="band pband csb" data-band data-base="0.16"><div class="hero-bg" aria-hidden="true"></div><canvas class="glow" aria-hidden="true"></canvas>
 <div class="wrap pb-in stagger" data-fade><div class="pb-l"><a class="btn light sm back" href="#/projects">{I_BACK}All projects</a>

@@ -109,6 +109,10 @@ def _chl(challenge, did):
 def PRPOST(t):
     """Prepia only: no separate glance card (its content lives in Developer handover), and 'Outcome' for results."""
     import re
+    # wide figures (rows of phones, the handover sheet) scroll sideways on phones instead of shrinking
+    for alt in ['Five screens from the app', 'Choosing an answer, a correct answer', 'Components from the handover file']:
+        i = t.index('data-z="' + alt); j = t.rindex('<div class="cfw rv">', 0, i)
+        t = t[:j] + '<div class="cfw rv prx">' + t[j + len('<div class="cfw rv">'):]
     t, n = re.subn(r'<div class="card cgl rv">.*?</a></div></div>', '', t, count=1, flags=re.S); assert n == 1
     for a, b in [('<p class="eyebrow cr-l">Project results</p>', '<p class="eyebrow cr-l">Outcome</p>'),
                  ('>Results</button>', '>Outcome</button>'),
