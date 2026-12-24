@@ -167,7 +167,10 @@ def page(c):
     res=f'<p class="clead">{X(r["lead"])}</p>'+(f'<p class="cp" style="margin-top:18px">{X(r["p"])}</p>' if r.get('p') else '')+(cards(r['cards']) if r.get('cards') else '')+r.get('html','')
     learned=''
     if c.get('learned'):
-        lab,lead,items=c['learned']; learned=row(lab,f'<p class="clead">{X(lead)}</p>'+decisions(items))
+        lab,lead,items=c['learned']; learned=row(lab,f'<p class="clead">{X(lead)}</p>'+decisions(items),rid=c.get('learn_id'))
+    chal=''
+    if c.get('challenges'):
+        lead,items=c['challenges']; chal=f'<section class="cchap" id="ch-{slug}" data-chap>'+row('Challenges',f'<p class="clead">{X(lead)}</p>'+cards(items))+'</section>'
     gt,deliver,skills,tools,link=c['glance']
     li=''.join(f'<li>{I_CHECK}<span>{X(d)}</span></li>' for d in deliver)
     tl=f'<div><h4>Tools</h4><div class="cc">{spans(tools)}</div></div>' if tools else ''
@@ -187,7 +190,7 @@ def page(c):
 <section class="cchap" id="ov-{slug}" data-chap>{row('About the project',about)}{c.get('key_fig','')}</section>
 {row('What I did',toc)}
 {chaps}
-<section class="cchap" id="res-{slug}" data-chap>{row('Project results',res)}{r.get('fig','')}{learned}</section>
+{chal}<section class="cchap" id="res-{slug}" data-chap>{row('Project results',res)}{r.get('fig','')}{learned}</section>
 {glance}
 </div></section>
 <section class="sec"><div class="wrap">@@CTA@@</div></section>

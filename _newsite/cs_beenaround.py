@@ -17,8 +17,8 @@ BIC.update(
     layers=_ic('<path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/>'),
 )
 
-_STEPS = [('doc', 'Read the PRD', 'List every feature and rule.'),
-          ('layers', 'Map the flows', 'Sort 17 flows into five tabs.'),
+_STEPS = [('doc', 'Understand the goal', 'List every feature and what it is for.'),
+          ('layers', 'Map the flows', 'Group features by what travellers want to do.'),
           ('results', 'Design every state', 'Empty, filled, first-time and error.'),
           ('plus', 'Add new features', 'Map explore and tagging, with the founder.')]
 BA_PROCESS = ('<div class="prproc">' + ''.join(
@@ -43,7 +43,7 @@ BA_LOOP = ('<div class="card prloop"><p class="eyebrow">The loop</p><ol>'
 def BAPOST(t):
     """BeenAround only: no glance card, 'Outcome' for results, wide figures swipe on phones, green diagram colours."""
     import re
-    for alt in ['Five screens from the app', 'My Passport, ratings by city', 'Explore on the map', 'Tagging, in four steps']:
+    for alt in ['Five screens from the app', 'My Passport, ratings by city', 'Explore on the map', 'Tagging, in four steps']:  # wide figures
         i = t.index('data-z="' + alt); j = t.rindex('<div class="cfw rv">', 0, i)
         t = t[:j] + '<div class="cfw rv prx">' + t[j + len('<div class="cfw rv">'):]
     t, n = re.subn(r'<div class="card cgl rv">.*?</a></div></div>', '', t, count=1, flags=re.S); assert n == 1
@@ -60,13 +60,13 @@ BA = dict(
     title='BeenAround. <span>Travel recommendations from people you trust.</span>',
     tags_label='Services', tags=['Mobile app design', 'UX/UI design'],
     meta=[('Category', 'Travel, Social app'), ('Period', '2026'), ('Role', 'UX/UI designer')],
-    info=[('Contribution', 'list', ['PRD to user flows', 'UX/UI design', 'iPhone and iPad']),
+    info=[('Contribution', 'list', ['UX/UI design', 'User flows', 'Feature design']),
           ('Built with', 'chips', ['Figma']),
-          ('Links', 'links', [(BA_IOS, 'App Store', None), (BA_PLAY, 'Google Play', None), (BA_SITE, 'Website', None)])],
-    about=dict(lead="BeenAround is a social travel journal. People rate the places they've been, and plan trips with tips from people they follow, not strangers. I designed the iOS and Android app, from the PRD to the final screens.",
-               parts=[('The brief', ['The project started with a PRD: a feed, reviews, a travel passport, city search and profiles. I turned it into flows and screens for iPhone and iPad, then kept designing new features with the founder.'], None),
+          ('Links', 'links', [(BA_SITE, 'beenaround.app', None)])],
+    about=dict(lead="BeenAround is a social travel journal. Instead of reviews from strangers, you see places that friends and people you follow recommend, and you keep every place you've been in one passport.",
+               parts=[('The brief', ['The project started with a PRD that listed the main features. I designed the iOS and Android app from there to the final screens, then kept adding features with the founder.'], None),
                       ('The problem', ['<b class="cs-b">Reviews from strangers are hard to trust.</b>',
-                                       'Star ratings online are full of fakes and ads. Tips from friends are trusted, but they get lost in chats and notes.'],
+                                       'Online reviews are easy to fake, and review sites are full of ads. Tips from friends are trusted, but they get lost in chats and notes.'],
                        [('Trust', 'Only people you follow', 'Every rating comes from your own circle.'),
                         ('Speed', 'Rate in seconds', 'Logging a place has to beat a note on your phone.'),
                         ('Memory', 'A passport of places', "Every city and place you've been, in one place."),
@@ -75,11 +75,10 @@ BA = dict(
                 cap='The app in five tabs: discover, rate, remember, explore and share.'),
     toc=[('The story', [('ba-proc', 'Design process'), ('ba-sol', 'The solution')]),
          ('New features', [('ba-map', 'Explore on the map'), ('ba-tag', 'Tag your friends')]),
-         ('The output', [('res-beenaround', 'Outcome'), ('ba-learn', 'What I learnt')])],
+         ('The output', [('ch-beenaround', 'Challenges'), ('res-beenaround', 'Outcome'), ('ba-learn', 'What I learnt')])],
     chapters=[
         ('ba-ch1', 'Process',
-         row('Design process', text('From a PRD to 17 flows.', ['Four steps, from a list of features to screens ready to build.'], 'ba-proc') + BA_PROCESS)
-         + row('', text('Five tabs, one loop', ['Each tab does one job. Together they make a loop: a review you post helps a friend find their next place.']) + BA_TABS + BA_LOOP, sub=True)),
+         row('Design process', text('From an idea to screens ready to build.', ['Four simple steps, done together with the founder.'], 'ba-proc') + BA_PROCESS)),
         ('ba-ch2', 'Solution',
          row('The solution', text('Four parts, one for each goal.', [], 'ba-sol'))
          + row('', text('1. A feed from your circle', [])
@@ -105,20 +104,22 @@ BA = dict(
                + _two('The idea', 'Friends on the same trip each had to write the same review from scratch.',
                       'What I designed', "Tag people while rating. Friends on BeenAround get a notification and add the review to their passport in one tap. Anyone else is invited from your phone's contacts."), sub=True)
          + fig(im('cs_ba_tag', 'Tagging, in four steps: tag friends, they get a notification, new users join from an invite, then add the review to their passport'),
-               cap='One review becomes an invite, and new users start with a filled passport.')
-         + row('', text('iPad too', ['The same five tabs, with a wider feed and a three-column city grid.']), sub=True)
-         + fig(im('cs_ba_ipad', 'The Home feed and ratings by city on iPad'))),
+               cap='One review becomes an invite, and new users start with a filled passport.')),
     ],
     results=dict(lead='Live on the App Store and Google Play.',
-                 p='The app is new, so these are design numbers, not usage numbers.',
-                 cards=[('Platforms', 'iOS + Android', 'iPhone and iPad layouts'), ('Flows', '17', 'From onboarding to badges'),
-                        ('Tabs', '5', 'One job each'), ('New features', '2', 'Map explore and tagging')],
+                 cards=[('Platforms', 'iOS + Android', 'Live in both app stores'), ('Main tabs', '5', 'Home, Rate, Explore, Passport, Profile'),
+                        ('New features', '2', 'Map explore and tagging'), ('Collaboration', 'Founder', 'Worked directly with the founder')],
                  html=decisions([('1', 'Trust', 'Only people you follow', 'Every rating in the app comes from your own circle.'),
                                  ('2', 'Growth', 'Invites built into reviews', 'Tagging brings friends in with a review already written.'),
                                  ('3', 'Discovery', 'A map, not just search', "Friends' ratings show up as you move around the map.")])),
-    learned=('What I learnt', 'Three lessons for my next project.',
-             [('01', 'Social apps', 'Design for two people at once', 'Every review is written by one person and used by another.'),
-              ('02', 'Options', 'Show options, not one answer', "Two map layouts made the founder's choice quick."),
-              ('03', 'Next time', 'Measure the loop', "I'd track how many tagged friends join, to see if tagging works.")]),
+    challenges=('Designing for a startup meant working fast, with ideas that kept growing.',
+                [('Shifting requirements', 'New ideas kept coming', 'The map and tagging came after the first release. I designed each one as its own small flow, so the app could grow without a redesign.'),
+                 ('Empty on day one', 'A social app starts quiet', 'With few friends on the app, it can feel empty. Walkthrough tips, milestone badges and tagging help new users get going.'),
+                 ('Client feedback', 'Quick decisions with the founder', 'I showed options side by side, like two map layouts, so the founder could compare and choose quickly.'),
+                 ('Creativity vs. clarity', 'Photos without the clutter', 'Travel photos are exciting, but busy. I kept cards simple, so the place and the rating are easy to scan.')]),
+    learned=('What I learnt', 'Three lessons I took from this project.',
+             [('01', 'Client communication', 'Show options, not one answer', 'Comparing two clear options is easier for a client than reacting to one.'),
+              ('02', 'Scope creep', 'Design new features as small flows', 'They fit into the app without breaking what already works.'),
+              ('03', 'Product thinking', 'Design for two people at once', 'Every review is written by one person and used by another.')]),
     glance=('What I delivered', [], [], [], (BA_SITE, 'Visit BeenAround', None)),
 )

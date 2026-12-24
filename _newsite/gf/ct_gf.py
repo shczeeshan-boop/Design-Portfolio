@@ -195,16 +195,14 @@ def page_gf():
         info += f'<div><h4>{X(h)}</h4>{v}</div>'
     bg, acc = TONE[p]
 
-    about = ('<p class="clead">The Centre for Traditional Indian Knowledge and Skills (CTIKS) at IIT Bombay studies India\'s knowledge systems, '
-             'from mathematics and astronomy to yoga and traditional crafts. It runs Ph.D. and M.Sc. programmes, research and public outreach.</p>'
-             + H('Challenge', big=False) +
-             more('CTIKS needed its first website. It had to feel like part of IIT Bombay, and also show the centre\'s own identity, rooted in Indian tradition.',
-                  'Most visitors come with a task: check Ph.D. eligibility, find a professor or see upcoming events. The cultural look could never get in the way of that.',
-                  'The content was long and uneven, from admission rules to faculty profiles, in English with Sanskrit terms.')
+    about = ('<p class="clead">The Centre for Traditional Indian Knowledge and Skills (CTIKS) at IIT Bombay studies India\'s traditional knowledge systems. '
+             'It runs a Ph.D. programme, research and community outreach.</p>'
+             + H('The brief', big=False) +
+             P('CTIKS needed its first website. Most visitors come with one task: check Ph.D. eligibility, find a professor or see upcoming events.',
+               'The site had to feel like part of IIT Bombay, and still show the centre\'s own identity, rooted in Indian tradition.')
              + H('Keep the structure academic. Let culture live in the details.') +
-             more('I designed the site in two layers. The structure stays calm and familiar: a clear header, a short menu, consistent cards and readable type.',
-                  'The cultural layer sits on top: the Sanskrit motto, colours from Indian pigments, buttons shaped like cusped arches, and block-print patterns kept to the edges.',
-                  'Every page is built from the same parts, so the site stays easy to learn as the centre adds content.'))
+             P('The structure stays calm and familiar: a clear header, a short menu, consistent cards and readable type.',
+               'The cultural layer sits on top: the Sanskrit motto, colours from Indian pigments and arch-shaped buttons, kept to the details.'))
 
     ux = (H('Help every visitor find their part fast', 'gf-ux-h')
           + P('CTIKS covers a lot: programmes, research, faculty, events and news. Each visitor needs only one part of it.',
@@ -225,10 +223,15 @@ def page_gf():
            + P('The centre now has a website that feels like IIT Bombay and like CTIKS at the same time.',
                'Students find dates, eligibility and Apply Now at the top of the programme pages. Faculty profiles share one structure, so expertise is easy to compare.',
                'Events, announcements and news each have a place ready as the centre grows. The site is live at ctiks.iitb.ac.in.'))
-    learn = (H('Cultural design is a set of small decisions')
-             + more('It was tempting to add motifs everywhere. Giving each one a single job kept the long academic pages easy to read.',
-                    'Sanskrit terms next to English took several rounds of type and spacing. Small details, like the meaning under the motto, make the site feel respectful.',
-                    'Working with the real content early, like long eligibility rules and faculty CVs, shaped the layouts more than any visual choice.'))
+    chal = ('<p class="clead">An academic website with a cultural identity, for many kinds of visitors.</p>'
+            + cards([('Many stakeholders', 'Faculty, staff and the institute', 'A centre at IIT Bombay has many voices. I agreed the structure first, so later feedback could focus on details.'),
+                     ('Creativity vs. function', 'Indian, but easy to use', 'Motifs could easily take over. Each one got a single job, and the structure stays simple and familiar.'),
+                     ('Lots of content', 'Rules, profiles and Sanskrit terms', 'Long admission rules and faculty CVs needed a home. Cards and page templates give each kind of content its place.'),
+                     ('Two identities', 'Part of IIT Bombay, but its own', "Both emblems sit in the header, while the centre gets its own colours and motto.")]))
+    learn = ('<p class="clead">Three lessons I took from this project.</p>'
+             + decisions([('01', 'Stakeholders', 'Agree on structure before visuals', 'A sitemap and wireframes are easier to review together than a finished design.'),
+                          ('02', 'Content first', 'Get real content early', 'Long eligibility rules and faculty CVs shaped the layouts more than any visual idea.'),
+                          ('03', 'Developer handoff', 'Build from a kit of parts', 'A reusable header, banner and cards make the site easier to build and to grow.')]))
 
     chaps = (
         f'<section class="cchap" id="ov-{slug}" data-chap>{row("About the project", about)}{row("Project team", TEAM)}'
@@ -240,6 +243,7 @@ def page_gf():
         + wide(tile(browser('cs_gf_ff_prof', 'Faculty profile page'), 'red', 'gbrw', 'Faculty profile')) + wide(TYPE) + grid2(EVT, ANN)
         + '</div></section>'
         f'<section class="cchap" id="gf-mob" data-chap>{row("Mobile experience", mob)}<div class="cfw gstack">' + wide(PHONES) + '</div></section>'
+        f'<section class="cchap" id="ch-{slug}" data-chap>{row("Challenges", chal)}</section>'
         f'<section class="cchap" id="res-{slug}" data-chap>{row("Project results", res + OUT)}<div class="cfw gstack">' + wide(HOMEFULL) + '</div>'
         f'{row("What I learnt", learn, rid="gf-learn")}</section>')
 

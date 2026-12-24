@@ -33,7 +33,7 @@ _FLOWS = [
 ]
 REQMAP = (
     '<div class="prmap">'
-    f'<div class="card prin"><span class="ic">{IC["doc"]}</span><div><p class="eyebrow">The PRD from Prepia</p>'
+    f'<div class="card prin"><span class="ic">{IC["doc"]}</span><div><p class="eyebrow">The requirements from Prepia</p>'
     '<b>A list of features and content rules</b>'
     '<p>11 exams, 10,500+ questions, three question types, free and paid plans, light and dark mode.</p></div></div>'
     f'<div class="prar" aria-hidden="true">{IC["down"]}<span>Grouped by what the learner is trying to do</span></div>'
@@ -133,7 +133,7 @@ _FLOWS = [
 ]
 REQMAP = (
     '<div class="prmap">'
-    f'<div class="card prin"><span class="ic">{IC["doc"]}</span><div><p class="eyebrow">The PRD from Prepia</p>'
+    f'<div class="card prin"><span class="ic">{IC["doc"]}</span><div><p class="eyebrow">The requirements from Prepia</p>'
     '<b>A list of features and content rules</b>'
     '<p>11 exams, 10,500+ questions, three question types, free and paid plans, light and dark.</p></div></div>'
     f'<div class="prar" aria-hidden="true">{IC["down"]}<span>Grouped by what the learner wants to do</span></div>'
@@ -157,7 +157,7 @@ def el(key, alt):
 
 
 IC['search'] = _ic('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')
-_STEPS = [('doc', 'Read the PRD', 'List every feature and rule.'),
+_STEPS = [('doc', 'Read the requirements', 'List every feature and rule.'),
           ('quiz', 'Map the flows', 'Group features into four user flows.'),
           ('search', 'Check references', 'See what other prep apps do.'),
           ('results', 'Design and hand over', 'Every screen and state, light and dark.')]
@@ -189,11 +189,11 @@ PR = dict(
     key_fig=fig(im('cs_pr_key', 'Five screens from the app: study plan, home, a reading question, answer feedback and stats'),
                 cap='The app in five steps: plan, practise, answer, learn, see progress.'),
     toc=[('The story', [('pr-proc', 'Design process'), ('pr-sol', 'The solution')]),
-         ('The output', [('pr-hand', 'Developer handover'), ('res-prepia', 'Outcome'), ('pr-learn', 'What I learnt')])],
+         ('The output', [('pr-hand', 'Developer handover'), ('ch-prepia', 'Challenges'), ('res-prepia', 'Outcome'), ('pr-learn', 'What I learnt')])],
     chapters=[
         ('pr-ch1', 'Process',
-         row('Design process', text('How I designed from a PRD.', ['Four steps, from a list of features to screens ready to build.'], 'pr-proc') + PROCESS)
-         + row('', text('Map the flows', ["I grouped the PRD's features by what the learner wants to do. That gave four flows, each with one job."]) + REQMAP, sub=True)
+         row('Design process', text('From a list of features to a finished app.', ['Four simple steps, in two months.'], 'pr-proc') + PROCESS)
+         + row('', text('Map the flows', ["I grouped the features by what the learner wants to do. That gave four flows, each with one job."]) + REQMAP, sub=True)
          + row('', text('Check references', ['Most CompTIA prep apps open on a menu of study modes. I wanted Prepia to open on a plan instead.']) + COMP, sub=True)),
         ('pr-ch2', 'Solution',
          row('The solution', text('Four parts, one for each goal.', [], 'pr-sol'))
@@ -222,7 +222,7 @@ PR = dict(
     results=dict(lead='50K+ downloads in the first six months.',
                  p='Figures from the Google Play listing.',
                  cards=[('Downloads', '50K+', 'In the first six months'), ('Reviews', '900+', '4.0 average rating'),
-                        ('Exams', '11', 'One design for all'), ('Design time', '2 months', 'From PRD to handover')],
+                        ('Exams', '11', 'One design for all'), ('Design time', '2 months', 'From brief to handover')],
                  html=(decisions([('1', 'Product', 'One design, 11 exams', 'New exams need content, not new screens.'),
                                   ('2', 'Learners', 'Explanations are the favourite', 'Reviewers praise the answer explanations most.'),
                                   ('3', 'Habit', 'A daily habit', 'Reviewers say they study a few questions a day.')])
@@ -230,9 +230,14 @@ PR = dict(
                        '<p class="cp">I sorted 115 Google Play reviews into themes. Some may be about earlier versions of the app.</p>'
                        + REVIEWS
                        + '<p class="cp">Most complaints are about price, content and bugs, not the design.</p>')),
-    learned=('What I learnt', 'Three lessons for my next project.',
-             [('01', 'Requirements', 'Ask why behind each feature', 'It kept the flows short and focused.'),
-              ('02', 'Content', 'Design with real content', 'Long questions and topic names showed layout problems early.'),
-              ('03', 'Next time', 'Test before launch', "I'd test with five learners before launch, not only read reviews after.")]),
+    challenges=('A big app, one designer and a fixed deadline.',
+                [('Tight deadline', 'A full app in two months', 'I was the only designer. I worked one flow at a time and reused the same components across light and dark.'),
+                 ('Lots of content', '11 exams, 10,500+ questions', 'Questions come as plain text, reading passages and charts. One flexible quiz layout handles all three.'),
+                 ('Business constraints', 'Free and paid plans', 'Paid features had to be clear without annoying learners. Locked items say what they unlock, instead of a hard stop.'),
+                 ('Working with developers', 'Dozens of screens, two themes', 'I organised the Figma file by flow, with every state, so the Android team could find every screen and state on their own.')]),
+    learned=('What I learnt', 'Three lessons I took from this project.',
+             [('01', 'Developer handoff', 'Design every state, not just the happy path', 'Developers need loading, locked, error and dark screens too.'),
+              ('02', 'Deadlines', 'Plan the work flow by flow', 'Finishing one flow at a time kept two months on track.'),
+              ('03', 'Real content', 'Design with real questions', 'Long questions and topic names showed layout problems early.')]),
     glance=('What I delivered', [], [], [], (PLAY, 'View on Google Play', None)),
 )
