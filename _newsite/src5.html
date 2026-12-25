@@ -1188,7 +1188,8 @@ if(box&&L.length){
  tr.innerHTML=one+dup;
  let W=0,x=0,v=0,tv=RM?0:SP,last=0,raf=0,vis=false,dr=null,moved=false,hold=false,kb=false;
  /* one set's width; keep enough copies to cover the screen twice over */
- const measure=()=>{const c=tr.children;W=c[L.length].offsetLeft-c[0].offsetLeft;while(tr.scrollWidth<box.clientWidth+W+40)tr.insertAdjacentHTML('beforeend',dup);watch()};
+ /* only while the strip is on a visible page: hidden (another page open), it has no width and must not loop */
+ const measure=()=>{if(!box.offsetParent||!box.clientWidth)return;const c=tr.children,w=c[L.length].offsetLeft-c[0].offsetLeft;if(w<=0)return;W=w;for(let n=0;n<16&&tr.scrollWidth<box.clientWidth+W+40;n++)tr.insertAdjacentHTML('beforeend',dup);watch()};
  const wrapX=()=>{if(!W||kb)return;x%=W;if(x>0)x-=W};
  const draw=()=>{wrapX();tr.style.transform=`translate3d(${x}px,0,0)`};
  const frame=t=>{const dt=Math.min(.05,(t-last)/1000||0);last=t;
@@ -1202,7 +1203,8 @@ if(box&&L.length){
  /* start with the first card on the content edge */
  const start=()=>{const w=$('#shots .wrap');x=w?w.getBoundingClientRect().left+parseFloat(getComputedStyle(w).paddingLeft):24;draw()};
  measure();start();
- addEventListener('resize',()=>{const f=W?(x/W):0;measure();x=f*W;draw()});
+ addEventListener('resize',()=>{if(!box.offsetParent)return;const f=W?(x/W):0;measure();x=f*W;draw()});
+  addEventListener('hashchange',()=>setTimeout(()=>{if(box.offsetParent){measure();draw()}},60));  /* back on the home page: measure again */
  box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hold=true});
  box.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hold=false});
  box.addEventListener('pointerdown',e=>{if(e.button)return;dr={x0:e.clientX,xs:x,lx:e.clientX,lt:performance.now(),vx:0,id:e.pointerId};moved=false;v=0});
