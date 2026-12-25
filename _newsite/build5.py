@@ -213,12 +213,13 @@ CTA=('<div class="card pcta rv"><div class="panel"><p class="eyebrow">Available 
 src=src.replace('@@CSTPL@@',CSTPL).replace('@@CTA@@',CTA)
 # UI strip on the home page: the playground's design experiments; a picture that is not 4:5 gets its own edge colours around it
 def _edge(n):
+    """Strip tiles are 4:5 (portrait or square shots) or 5:4 (landscape). A shot that is not that shape shows whole, on its own edge colours."""
     from PIL import Image
-    im=Image.open(A+n).convert('RGB');w,h=im.size;r=h/w
-    if abs(r-1.25)<.03 or abs(r-.8)<.03: return ''
+    im=Image.open(A+n).convert('RGB');w,h=im.size;r=h/w;T=.8 if w>h*1.02 else 1.25
+    if abs(r-T)<.03: return ''
     def avg(box):
         c=im.crop(box).resize((1,1),Image.BOX).getpixel((0,0));return 'rgb(%d,%d,%d)'%c
-    if r<1.25: return 'linear-gradient(180deg,%s,%s)'%(avg((0,0,w,3)),avg((0,h-3,w,h)))
+    if r<T: return 'linear-gradient(180deg,%s,%s)'%(avg((0,0,w,3)),avg((0,h-3,w,h)))
     return 'linear-gradient(90deg,%s,%s)'%(avg((0,0,3,h)),avg((w-3,0,w,h)))
 def _name(path):
     n=path.split('/')[-1]
@@ -226,8 +227,8 @@ def _name(path):
     return re.sub(r'\.(jpg|png)$','.webp',n)
 def _land(n):
     from PIL import Image
-    w,h=Image.open(A+n).size; return w>h
-DATA['strip']=[dict(img=img(x['image']),title=x['title'],cat=x['category'],brief=x['brief'],bg=_edge(_name(x['image'])),l=_land(_name(x['image']))) for x in pg['design']]
+    w,h=Image.open(A+n).size; return w>h*1.02
+DATA['strip']=[dict(img=img(x['image']),title=x['title'],cat=x['category'],brief=x['brief'],bg=_edge(_name(x['image'])),l=_land(_name(x['image']))) for x in pg['design'] if x.get('home')]
 js=json.dumps(DATA,ensure_ascii=False).replace('</','<\\/')
 src=src.replace('@@DATA@@',js)
 for k,v in {'EMAIL':st['email'],'RESUME':st['resume'],'LINKEDIN':st['linkedin'],'INSTAGRAM':st['instagram'],'BEHANCE':st['behance']}.items():

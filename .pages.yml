@@ -387,6 +387,10 @@ content:
           - name: brief
             label: Brief (shown in the preview)
             type: text
+          - name: home
+            label: Show on home page
+            type: boolean
+            description: Ticked shots also scroll in the UI strip on the home page. The Playground always shows all of them.
         list:
           collapsible:
             collapsed: true

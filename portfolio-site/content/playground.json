@@ -6,7 +6,8 @@
       "category": "Web design",
       "brief": "The home page for IIT Bombay's Centre for Traditional Indian Knowledge and Skills: the Sanskrit motto over temple pillars, then clear paths to the Ph.D. programme and outreach.",
       "video": "",
-      "embed": ""
+      "embed": "",
+      "home": true
     },
     {
       "image": "images/pg_nova_phone.webp",
@@ -14,31 +15,17 @@
       "category": "Mobile UI",
       "brief": "The NOVA landing page on a phone: one clear promise, compliance without the complexity, with the key numbers right below.",
       "video": "",
-      "embed": ""
+      "embed": "",
+      "home": true
     },
     {
-      "image": "images/pg_pe_notify.webp",
-      "title": "Pay gap report notification",
-      "category": "Product UI",
-      "brief": "A Pay Equity notification that tells HR teams their pay gap report is ready, with the next step in one line.",
-      "video": "",
-      "embed": ""
-    },
-    {
-      "image": "images/s_chippit.webp",
-      "title": "Chippit savings website",
+      "image": "images/pg_finova.webp",
+      "title": "Finance landing page",
       "category": "Web UI",
-      "brief": "A playful landing page for a social savings app, shown on a laptop.",
+      "brief": "A landing page for Finova, a personal finance brand: one calm mountain hero, a single headline and a short row of features underneath, so the first screen says one thing clearly.",
       "video": "",
-      "embed": ""
-    },
-    {
-      "image": "images/pg_nova_dash.webp",
-      "title": "NOVA compliance dashboard",
-      "category": "Dashboard UI",
-      "brief": "The overview for an AI compliance tool: open risks, a monthly risk chart, recent team activity and readiness for each regulation.",
-      "video": "",
-      "embed": ""
+      "embed": "",
+      "home": true
     },
     {
       "image": "images/pg_pe_phone.webp",
@@ -46,31 +33,35 @@
       "category": "Mobile UI",
       "brief": "The Pay Equity home page on a phone: the headline, one clear action and a photo of real people.",
       "video": "",
-      "embed": ""
+      "embed": "",
+      "home": true
     },
     {
-      "image": "images/s_taxfix.webp",
-      "title": "Taxfix website",
-      "category": "Web UI",
-      "brief": "A bright landing page for a tax app, shown on a laptop.",
+      "image": "images/pg_pe_notify.webp",
+      "title": "Pay gap report notification",
+      "category": "Product UI",
+      "brief": "A Pay Equity notification that tells HR teams their pay gap report is ready, with the next step in one line.",
       "video": "",
-      "embed": ""
+      "embed": "",
+      "home": true
     },
     {
-      "image": "images/s_tote.webp",
-      "title": "Tote bag graphic",
-      "category": "Visual design",
-      "brief": "A bold, playful graphic printed on a tote bag.",
+      "image": "images/pg_chat.webp",
+      "title": "Team chat thread",
+      "category": "Product UI",
+      "brief": "A team chat thread with names, timestamps and replies, spaced so a busy conversation stays easy to scan.",
       "video": "",
-      "embed": ""
+      "embed": "",
+      "home": true
     },
     {
-      "image": "images/s_card.webp",
-      "title": "Purple payment card",
-      "category": "Brand visual",
-      "brief": "A purple payment card in hand, for a fintech brand.",
+      "image": "images/pg_nova_dash.webp",
+      "title": "NOVA compliance dashboard",
+      "category": "Dashboard UI",
+      "brief": "The overview for an AI compliance tool: open risks, a monthly risk chart, recent team activity and readiness for each regulation.",
       "video": "",
-      "embed": ""
+      "embed": "",
+      "home": true
     },
     {
       "image": "images/pg_pe_profile.webp",
@@ -78,31 +69,35 @@
       "category": "Branding",
       "brief": "The Pay Equity profile with the new two-square logo, its handle and a one-line bio.",
       "video": "",
-      "embed": ""
+      "embed": "",
+      "home": false
     },
     {
-      "image": "images/s_social.webp",
-      "title": "Social app store screens",
-      "category": "App store design",
-      "brief": "Four app store screens for a social app, each with one short message.",
+      "image": "images/pg_cascade.webp",
+      "title": "Cascade brand cards",
+      "category": "Branding",
+      "brief": "Brand cards for Cascade in a dark and a light version, pairing one bold statement with a dotted graphic.",
       "video": "",
-      "embed": ""
+      "embed": "",
+      "home": false
     },
     {
-      "image": "images/s_sixpay.webp",
-      "title": "Sixpay virtual cards website",
-      "category": "Web UI",
-      "brief": "A website for virtual and disposable cards, shown on a laptop.",
+      "image": "images/pg_bag.webp",
+      "title": "Backpack product cards",
+      "category": "E-commerce UI",
+      "brief": "Stacked photo cards for a travel backpack with one short message underneath, an exploration of how a product card can feel more like a story than a listing.",
       "video": "",
-      "embed": ""
+      "embed": "",
+      "home": false
     },
     {
-      "image": "images/s_payop.webp",
-      "title": "Payment websites collage",
-      "category": "Web UI",
-      "brief": "A collage of website screens for a global payments brand.",
+      "image": "images/pg_expense.webp",
+      "title": "Expense report chart",
+      "category": "Data viz",
+      "brief": "An expense report card where each category gets its own colour and value label, so the biggest spend is obvious at a glance.",
       "video": "",
-      "embed": ""
+      "embed": "",
+      "home": false
     },
     {
       "image": "images/pg_pe_tote.webp",
@@ -110,41 +105,73 @@
       "category": "Merchandise",
       "brief": "The Pay Equity logo and the line \"Fair People. Stronger Workplaces.\" on a green tote bag.",
       "video": "",
-      "embed": ""
+      "embed": "",
+      "home": true
     },
     {
-      "image": "images/pg_dm_book.webp",
-      "title": "DigiMantra brochure",
-      "category": "Print design",
-      "brief": "A brochure for DigiMantra in the new brand colours.",
+      "image": "images/pg_posters.webp",
+      "title": "Abstract poster series",
+      "category": "Visual study",
+      "brief": "Three abstract posters built from halftone dots, stripes and bold curves, shown inside the design canvas while they were being made.",
       "video": "",
-      "embed": ""
+      "embed": "",
+      "home": false
     },
     {
-      "image": "images/s_class.webp",
-      "title": "Class details screen",
+      "image": "images/pg_pixel.webp",
+      "title": "Pixel icon set",
+      "category": "Illustration",
+      "brief": "Four pixel-art icons (a cactus, a cat, a pizza slice and a whale) drawn on a tight grid, with just enough detail to stay readable at small sizes.",
+      "video": "",
+      "embed": "",
+      "home": false
+    },
+    {
+      "image": "images/pg_card.webp",
+      "title": "Payment activity card",
+      "category": "Fintech UI",
+      "brief": "A layered card for a $100 payment between two people, with avatars, a short note and soft depth to show more activity behind it.",
+      "video": "",
+      "embed": "",
+      "home": false
+    },
+    {
+      "image": "images/pg_pay.webp",
+      "title": "Payment success screen",
       "category": "Mobile UI",
-      "brief": "A class details screen for a dance studio app: the time, the place and a map.",
+      "brief": "A mobile confirmation screen for a $250 payment: one success state, the amount and who it went to, and nothing else competing for attention.",
       "video": "",
-      "embed": ""
+      "embed": "",
+      "home": false
+    },
+    {
+      "image": "images/pg_stat.webp",
+      "title": "Stat card",
+      "category": "UI component",
+      "brief": "A single-stat card: 95% in large type with one supporting line, designed for decks and landing pages where one number has to land.",
+      "video": "",
+      "embed": "",
+      "home": false
     }
   ],
   "ai": [
     {
-      "image": "images/u_duck.jpg",
+      "image": "images/pg_duck.webp",
       "title": "Stat card with an AI visual",
       "category": "AI imagery",
       "brief": "A \"500K+ applications processed\" stat card that pairs a short message with a bold AI-made visual of a duck in sunglasses.",
       "video": "",
-      "embed": ""
+      "embed": "",
+      "home": false
     },
     {
-      "image": "images/u_avatars.jpg",
+      "image": "images/pg_avatars.webp",
       "title": "Team avatar stack",
       "category": "AI portraits",
       "brief": "A team avatar stack with a +3 overflow pill, built with AI-generated portraits.",
       "video": "",
-      "embed": ""
+      "embed": "",
+      "home": false
     }
   ]
 }
