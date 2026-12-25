@@ -156,43 +156,43 @@
   "tools": [
     {
       "name": "Figma",
-      "use": "UI design, components & design systems",
+      "use": "Where every screen starts, and where most of them end.",
       "logo": "figma",
       "icon": ""
     },
     {
       "name": "Framer",
-      "use": "Responsive websites & interactions",
+      "use": "Websites and small interactions that go live fast.",
       "logo": "framer",
       "icon": ""
     },
     {
       "name": "Google AI Studio",
-      "use": "Turning ideas into working prototypes",
+      "use": "Turning a design into something you can click.",
       "logo": "google-aistudio",
       "icon": ""
     },
     {
       "name": "Photoshop",
-      "use": "Visuals & marketing assets",
+      "use": "Photos, visuals and marketing graphics.",
       "logo": "adobe-photoshop",
       "icon": ""
     },
     {
       "name": "Notion",
-      "use": "Research notes & project docs",
+      "use": "Research notes, briefs and endless lists.",
       "logo": "notion-icon",
       "icon": ""
     },
     {
       "name": "ChatGPT",
-      "use": "Research, ideation & UX writing",
+      "use": "Research, first drafts and UX copy.",
       "logo": "openai-icon",
       "icon": ""
     },
     {
       "name": "Claude",
-      "use": "Thinking partner for research, writing & prototypes",
+      "use": "A second brain for research, writing and prototypes.",
       "logo": "claude",
       "icon": ""
     }

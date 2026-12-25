@@ -207,10 +207,13 @@ if not BA_ON:  # no case study yet: no page or route for it
     src=src.replace('\n<main data-page="cs-beenaround" hidden></main>','').replace('|beenaround))?','))?')
 else:  # footer: link the case study next to the others
     src=src.replace('<a href="#/projects/payequity">Pay Equity</a></div>','<a href="#/projects/payequity">Pay Equity</a><a href="#/projects/beenaround">BeenAround</a></div>',1)
-CTA=('<div class="card pcta rv"><div class="panel"><p class="eyebrow">Available for thoughtful work</p><h2>Let\'s connect and cook something tasty together.</h2>'
+CTA=('<div class="card pcta rv"><div class="panel"><p class="eyebrow">Open to new work</p><h2>Have an idea that needs to feel simple? Let\'s talk.</h2>'
      '<div class="acts"><a class="btn dark" href="mailto:@@EMAIL@@">Say hi <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a>'
      '<a class="btn light" href="@@RESUME@@" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>View resume</a></div></div></div>')
-src=src.replace('@@CSTPL@@',CSTPL).replace('@@CTA@@',CTA)
+# case studies keep their original contact block; the rest of the site gets the new one
+CTA_CS=CTA.replace('<p class="eyebrow">Open to new work</p><h2>Have an idea that needs to feel simple? Let\'s talk.</h2>','<p class="eyebrow">Available for thoughtful work</p><h2>Let\'s connect and cook something tasty together.</h2>')
+assert CTA_CS!=CTA
+src=src.replace('@@CSTPL@@',CSTPL.replace('@@CTA@@',CTA_CS)).replace('@@CTA@@',CTA)
 # UI strip on the home page: the playground's design experiments; a picture that is not 4:5 gets its own edge colours around it
 def _edge(n):
     """Strip tiles are 4:5 (portrait or square shots) or 5:4 (landscape). A shot that is not that shape shows whole, on its own edge colours."""
