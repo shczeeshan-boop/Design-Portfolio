@@ -47,7 +47,7 @@ P=[]
 PCFG={'ctiks':dict(logo=lambda:f'<img src="{uri("ct_mark.webp")}" alt="">',dots=['#b3261e','#c8932c'],panel='beige',url='ctiks.iitb.ac.in',shot='ct_shot.webp',thumb='th_ct.webp'),
       'payequity':dict(logo=lambda:pe_svg,dots=['#04392a','#7cc51f'],panel='lime',url='payequity',shot='pe_mobile.webp',thumb='th_pe.webp'),
       'prepia':dict(logo=lambda:f'<img src="{uri("pr_mark.webp")}" alt="">',dots=['#1662DF','#10AD69'],panel='blue',url='prepia',shot='pr_mobile.webp',thumb='th_pr2.webp'),
-      'beenaround':dict(logo=lambda:'B',bg='linear-gradient(145deg,#1f8f5f,#3cc68a)',dots=['#1f8f5f','#f2b84b'],panel='sky',url='beenaround',shot=None,thumb='th_ba.webp')}
+      'beenaround':dict(logo=lambda:f'<img src="{uri("ba_mark.webp")}" alt="">',bg='#ffffff',dots=['#1f8f5f','#f2b84b'],panel='sky',url='beenaround',shot=None,thumb='th_ba.webp')}
 def pslug(x):
     l=x['link']
     if l.startswith('#/projects/'): return l[11:]
@@ -59,23 +59,26 @@ for x in proj['projects']:
     P.append(dict(t=x['title'],short=s['desc'],d=x['desc'],tags=s['tags'].split(' · '),dots=c['dots'],
       y=x['year'],ind=x['industry'],link=x['link'],bg=c.get('bg',x['color']),logo=c['logo'](),
       panel=c['panel'],url=c['url'],shot=uri(c['shot']) if c['shot'] else '',thumb=uri(c['thumb'])))
-LIVE_D={'Campus Pilot':'A school SaaS with role-based dashboards, designed and built as a working web app.','DigiMantra':'A rebrand and website refresh for an IT services company, with 12× organic traffic after launch.'}
+LIVE_D={'Campus Pilot':'A school SaaS with role-based dashboards, designed and built as a working web app.','DigiMantra':'A rebrand and website refresh for an IT services company.'}
 LIVE_T={'Campus Pilot':'cp.webp','DigiMantra':'dm.webp','BeenAround':'th_ba2.webp','Prepia':'th_pr2.webp','CTIKS, IIT Bombay':'th_ct.webp','Pay Equity':'th_pe.webp'}
 _PB={p['t']:p for p in P}
 def _live(l):
     n=l['name']; pp=_PB.get(n)
     if n=='Campus Pilot': lg=f'<span style="width:62%;height:62%;display:block">{cp_svg}</span>'
-    elif n=='BeenAround': lg='B'
     elif pp: lg=pp['logo']
     else: lg=n[0]
     th=uri(LIVE_T[n]) if n in LIVE_T else img(l['preview'])
-    bg=pp['bg'] if (pp and n!='BeenAround') else l['color']
+    bg=pp['bg'] if pp else l['color']
+    if n=='DigiMantra': lg=f'<img src="{uri("dm_icon.webp")}" alt="">'; bg='#0a111b'
     return dict(t=n,d=l.get('desc') or LIVE_D.get(n,''),ind=l['tags'],dom=l['domain'],link=l['link'],bg=bg,live=True,k=l.get('type') or 'Product',thumb=th,logo=lg)
 live=[_live(l) for l in home['live']]
 tools=[dict(n=t['name'],use=t['use'],svg=LOGO.get(t['logo'],'')) for t in home['tools']]
 svc=[dict({k:v for k,v in s.items() if k!='image'},link=(s['link'] if s['link'].startswith(('#/projects/','http')) else 'https://zeeshandesign.space/'+s['link'])) for s in home['services']]
 pencil=open(A+'pencil.svg').read().strip().replace('<svg ','<svg style="width:20px;height:20px" ',1)
-def jr(r): return dict(role=r['role'],org=r['org'],years=r['years'],letter=r.get('letter',''),color=('#efefea' if 'var(' in r['color'] else r['color']),logo=(pencil if r.get('logo') else ''))
+def jr(r):
+    lg=r.get('logo') or ''
+    logo=pencil if lg.endswith('icon-pencil.svg') else (f'<img src="{img(lg)}" alt="">' if lg else '')
+    return dict(role=r['role'],org=r['org'],years=r['years'],letter=r.get('letter',''),color=('#efefea' if 'var(' in r['color'] else r['color']),logo=logo)
 about=dict(tags=ab['tags'],stats=ab['stats'],experience=[jr(r) for r in ab['experience']],education=[jr(r) for r in ab['education']],steps=ab['steps'],
       outside=[dict(img=img(x['image']),caption=x['caption']) for x in ab['outsidePhotos']])
 pgd={k:[dict(img=img(x['image']),title=x['title'],cat=x['category'],brief=x['brief']) for x in pg[k]] for k in ('design','ai')}
@@ -147,7 +150,7 @@ PE,CT=G['PE'],G['CT']
 cur['p']='pr'; exec(open('/home/claude/variation/cs_prepia.py',encoding='utf-8').read(),G); PR=G['PR']
 cur['p']='ba'; exec(open('/home/claude/variation/cs_beenaround.py',encoding='utf-8').read(),G); BA=G['BA']
 BA_ON=any(p['link']=='#/projects/beenaround' for p in P)
-LOGOS={'pe':'<span class="lg" style="background:#04392A">'+pe_svg+'</span>','ct':'<span class="lg" style="background:#F3E7D4"><img src="@@cs:cs_ct_mark@@" alt=""></span>','pr':'<span class="lg" style="background:#fff"><img src="@@cs:cs_pr_mark@@" alt=""></span>','ba':'<span class="lg" style="background:linear-gradient(145deg,#1caf80,#127f5c);font-size:26px">B</span>'}
+LOGOS={'pe':'<span class="lg" style="background:#04392A">'+pe_svg+'</span>','ct':'<span class="lg" style="background:#F3E7D4"><img src="@@cs:cs_ct_mark@@" alt=""></span>','pr':'<span class="lg" style="background:#fff"><img src="@@cs:cs_pr_mark@@" alt=""></span>','ba':'<span class="lg" style="background:#fff"><img src="@@cs:cs_ba_mark@@" alt=""></span>'}
 TONE={'pe':('#04392A','#3f8f1f'),'ct':('#FFF6ED','#b3261e'),'pr':('#E6EFFC','#1662DF'),'ba':('#E4F5EE','#13906a')}
 def page(c):
     p=c['p']; slug=c['slug']
@@ -203,7 +206,7 @@ CSTPL=G['page_gf']()+'\n'+page(PE)+'\n'+G['PRPOST'](page(PR))+('\n'+G['BAPOST'](
 if not BA_ON:  # no case study yet: no page or route for it
     src=src.replace('\n<main data-page="cs-beenaround" hidden></main>','').replace('|beenaround))?','))?')
 else:  # footer: link the case study next to the others
-    src=src.replace('<a href="#/projects/payequity">Pay Equity</a><a href="@@BEHANCE@@"','<a href="#/projects/payequity">Pay Equity</a><a href="#/projects/beenaround">BeenAround</a><a href="@@BEHANCE@@"',1)
+    src=src.replace('<a href="#/projects/payequity">Pay Equity</a></div>','<a href="#/projects/payequity">Pay Equity</a><a href="#/projects/beenaround">BeenAround</a></div>',1)
 CTA=('<div class="card pcta rv"><div class="panel"><p class="eyebrow">Available for thoughtful work</p><h2>Let\'s connect and cook something tasty together.</h2>'
      '<div class="acts"><a class="btn dark" href="mailto:@@EMAIL@@">Say hi <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a>'
      '<a class="btn light" href="@@RESUME@@" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>View resume</a></div></div></div>')

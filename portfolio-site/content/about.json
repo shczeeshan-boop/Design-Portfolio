@@ -22,10 +22,6 @@
     {
       "value": "1.5 yrs",
       "label": "of industry experience"
-    },
-    {
-      "value": "12×",
-      "label": "organic traffic after the DigiMantra rebrand"
     }
   ],
   "experience": [
@@ -34,16 +30,16 @@
       "org": "DigiMantra",
       "years": "2025 – 2026",
       "letter": "D",
-      "logo": "",
-      "color": "linear-gradient(145deg,#1d4ed8,#0ea5a4)"
+      "logo": "images/dm_icon.webp",
+      "color": "#0a111b"
     },
     {
       "role": "UX/UI Design Intern",
       "org": "DigiMantra",
       "years": "2024 – 2025",
       "letter": "D",
-      "logo": "",
-      "color": "linear-gradient(145deg,#1d4ed8,#0ea5a4)"
+      "logo": "images/dm_icon.webp",
+      "color": "#0a111b"
     },
     {
       "role": "Shop banners & posters",
@@ -60,8 +56,8 @@
       "org": "Chitkara University",
       "years": "2023 – 2025",
       "letter": "C",
-      "logo": "",
-      "color": "#1a1a12"
+      "logo": "images/ck_icon.webp",
+      "color": "#e31e25"
     }
   ],
   "educationPhoto": "images/l_conv.jpg",

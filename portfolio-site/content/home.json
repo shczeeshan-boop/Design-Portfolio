@@ -144,13 +144,13 @@
     {
       "name": "DigiMantra",
       "type": "Website",
-      "desc": "A rebrand and website refresh for an IT services company, with 12× organic traffic after launch.",
+      "desc": "A rebrand and website refresh for an IT services company.",
       "tags": "IT services, Branding",
       "domain": "digimantra.com",
       "link": "https://digimantra.com/",
       "preview": "images/dm.jpg",
-      "logo": "",
-      "color": "linear-gradient(145deg,#1d4ed8,#0ea5a4)"
+      "logo": "images/dm_icon.webp",
+      "color": "#0a111b"
     }
   ],
   "tools": [

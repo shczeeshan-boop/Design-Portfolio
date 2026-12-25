@@ -163,6 +163,7 @@ canvas.px{position:absolute;left:0;bottom:-1px;width:100%;pointer-events:none;z-
 .csb .back{margin-bottom:26px}
 .cs-id{display:flex;align-items:flex-start;gap:18px}
 .cs-id .lg{width:56px;height:56px;border-radius:14px;margin-top:6px;box-shadow:0 0 0 3px rgba(255,255,255,.55),0 10px 24px -10px rgba(0,30,70,.4)}
+.csb .pb-l h1 span{color:#fff}
 .csb .pb-l h1{margin-top:0;max-width:15em;font-size:clamp(32px,4vw,52px);line-height:1.1}
 .csb .tgs{justify-content:flex-start;max-width:none;margin-top:24px}
 .csb .tgs em{font:400 11px/32px var(--mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.85);margin-right:2px}
@@ -296,6 +297,7 @@ a.card:hover .phone{transform:translateY(-8px)}
 .jrow:hover{background:rgba(255,255,255,.6)}
 .jrow+.jrow{border-top:1px solid rgba(255,255,255,.55)}
 .jrow .av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--ink2)}
+.jrow .av.ico{overflow:hidden;border-radius:9px}.jrow .av.ico img{width:100%;height:100%;object-fit:cover}
 .jrow .tx{flex:1;min-width:0}
 .jrow b{display:block;font-size:13.5px;font-weight:500;color:var(--ink2);line-height:18px}
 .jrow small{display:block;font-size:12px;color:rgba(38,35,35,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -421,7 +423,7 @@ button.bf.card:hover{transform:none}
 .polp img{width:100%;aspect-ratio:1/1.08;object-fit:cover;border-radius:8px}
 .abi .big{font-size:clamp(21px,2.1vw,27px);line-height:1.32;letter-spacing:-.02em;color:var(--ink)}
 .abi p.d{font-size:16px;margin-top:14px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
 .stats .ct{padding:var(--cp)}
 .stats b{display:block;font-weight:450;font-size:40px;line-height:1;letter-spacing:-.04em;color:var(--ink2)}
 .stats span{display:block;margin-top:10px;font-size:14px;line-height:1.4;color:var(--mute)}
@@ -437,9 +439,9 @@ button.bf.card:hover{transform:none}
 .jr .y{font:400 12px/1 var(--mono);color:var(--mute);white-space:nowrap}
 .eb{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:22px;align-items:start}
 .eb .jr{border-bottom:none}
-.conv{margin:12px 6px 0 0;padding:8px 8px 0;border-radius:10px;background:#fff;rotate:3deg;box-shadow:0 0 0 1px rgba(38,35,35,.07),0 22px 36px -26px rgba(7,7,3,.4);transition:rotate .45s cubic-bezier(.34,1.4,.64,1)}
-.conv:hover{rotate:0deg}
-.conv img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.conv{margin:12px 0 0;padding:8px 8px 0;border-radius:10px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px rgba(38,35,35,.07),0 22px 36px -26px rgba(7,7,3,.4);transition:translate .45s cubic-bezier(.34,1.4,.64,1)}
+.conv:hover{translate:0 -4px}
+.conv img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 60%;border-radius:6px}
 .conv figcaption{padding:9px 3px 11px;font-size:12.5px;line-height:16px;color:var(--ink2)}
 .steps5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .steps5 li{min-height:170px;padding:var(--cp);font-size:17px;line-height:1.3;color:var(--ink2);transition:transform .45s var(--ease)}
@@ -455,7 +457,9 @@ button.bf.card:hover{transform:none}
 .apol:hover{transform:translateY(-10px) rotate(0)!important;z-index:5}
 .apol img{width:100%;aspect-ratio:1/.92;object-fit:cover;border-radius:7px}
 .apol span{display:block;padding:9px 3px 12px;font-size:13.5px;line-height:17px;color:var(--ink2)}
-.apol:nth-child(1){left:6%;top:16%;transform:rotate(-6deg)}.apol:nth-child(2){left:30%;top:6%;transform:rotate(3deg);z-index:2}.apol:nth-child(3){right:5%;top:24%;transform:rotate(7deg)}
+#abPh3{display:grid;place-items:center}
+.apst{position:relative;width:100%;max-width:520px;aspect-ratio:1.18}
+.apol:nth-child(1){left:4%;top:25%;transform:rotate(-6deg)}.apol:nth-child(2){left:29%;top:15%;transform:rotate(3deg);z-index:2}.apol:nth-child(3){right:3%;top:33%;transform:rotate(7deg)}
 
 /* ---------- case study ---------- */
 .cvid{padding:var(--in)}
@@ -693,7 +697,7 @@ a.card:hover .cauto img,button.cauto:hover img{transform:none}
  .pgrid,.pcol{gap:14px}.pc .go{display:none}
  .lbx{padding:64px 16px 20px}.lbx-im{height:min(56vh,440px)}.lbx.tall .lbx-im{height:min(66vh,560px)}.lbx-nav{top:auto;bottom:22px}.lbx-nav.prev{left:16px}.lbx-nav.next{right:16px}.lbx-cap{padding-bottom:64px}
  .abi .panel{min-height:340px}.abi .ct{padding:var(--cp)}
- .stats{grid-template-columns:1fr 1fr;gap:12px}.stats b{font-size:30px}.stats .card:last-child{grid-column:span 2}
+ .stats{grid-template-columns:1fr 1fr;gap:12px}.stats b{font-size:30px}
  .jg{grid-template-columns:1fr}
  .steps5{grid-template-columns:1fr 1fr;gap:12px}.steps5 li{min-height:130px;font-size:16px}.steps5 li:last-child{grid-column:span 2}
  .abo .ct{padding:var(--cp)}
@@ -948,16 +952,16 @@ button.card:hover .media video{transform:scale(1.035)}
       <div class="acts">
         <a class="btn dark sm" href="@@RESUME@@" target="_blank" rel="noopener">View resume <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a>
         <a class="btn light sm" href="@@LINKEDIN@@" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-        <a class="btn light sm" href="@@BEHANCE@@" target="_blank" rel="noopener">Behance <svg viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        
       </div>
     </div></div>
     <div class="card rv"><div class="panel">
       <div class="mecard frost"><img src="@@me_pol.webp@@" alt="Mohammad Zeeshan"><div><b>Mohammad Zeeshan</b><small>Product &amp; UX/UI Designer · Chandigarh</small><span class="okc"><i></i>Open to work</span></div></div>
       <div class="hjl frost">
         <div class="h">Journey<span>4 stops</span></div>
-        <div class="jrow"><span class="av" style="background:#dbe7ff">UX</span><span class="tx"><b>UX/UI Designer</b><small>DigiMantra</small></span><span class="tg2"><span style="background:rgba(61,143,227,.12);color:#2c6fb5"><i></i>Full-time</span><time>2025 – 2026</time></span></div>
-        <div class="jrow"><span class="av" style="background:#e2f5e8">IN</span><span class="tx"><b>UX/UI Design Intern</b><small>DigiMantra</small></span><span class="tg2"><span style="background:rgba(47,191,91,.12);color:#1d7a3a"><i></i>Internship</span><time>2024 – 2025</time></span></div>
-        <div class="jrow"><span class="av" style="background:#f6ecd9">MD</span><span class="tx"><b>M.Design (UX/UI)</b><small>Chitkara University</small></span><span class="tg2"><span style="background:rgba(200,147,44,.14);color:#8a6215"><i></i>Education</span><time>2023 – 2025</time></span></div>
+        <div class="jrow"><span class="av ico"><img src="@@dm_icon.webp@@" alt="DigiMantra"></span><span class="tx"><b>UX/UI Designer</b><small>DigiMantra</small></span><span class="tg2"><span style="background:rgba(61,143,227,.12);color:#2c6fb5"><i></i>Full-time</span><time>2025 – 2026</time></span></div>
+        <div class="jrow"><span class="av ico"><img src="@@dm_icon.webp@@" alt="DigiMantra"></span><span class="tx"><b>UX/UI Design Intern</b><small>DigiMantra</small></span><span class="tg2"><span style="background:rgba(47,191,91,.12);color:#1d7a3a"><i></i>Internship</span><time>2024 – 2025</time></span></div>
+        <div class="jrow"><span class="av ico"><img src="@@ck_icon.webp@@" alt="Chitkara University"></span><span class="tx"><b>M.Design (UX/UI)</b><small>Chitkara University</small></span><span class="tg2"><span style="background:rgba(200,147,44,.14);color:#8a6215"><i></i>Education</span><time>2023 – 2025</time></span></div>
         <div class="jrow"><span class="av" style="background:#f1e6f8">PP</span><span class="tx"><b>Shop banners &amp; posters</b><small>Printing press</small></span><span class="tg2"><span style="background:rgba(140,82,190,.12);color:#6b3a96"><i></i>Where it started</span><time>Before</time></span></div>
       </div>
     </div></div>
@@ -1108,7 +1112,7 @@ button.card:hover .media video{transform:scale(1.035)}
       <div class="f1">
         <div><p class="eyebrow">Socials</p><div class="soc">
           <a href="@@LINKEDIN@@" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 448 512"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a>
-          <a href="@@BEHANCE@@" target="_blank" rel="noopener" aria-label="Behance"><svg viewBox="0 0 576 512"><path d="M232 237.2c31.8-15.2 48.4-38.2 48.4-74 0-70.6-52.6-87.8-113.3-87.8H0v354.4h171.8c64.4 0 124.9-30.9 124.9-102.9 0-44.5-21.1-77.4-64.7-89.7zM77.9 135.9H151c28.1 0 53.4 7.9 53.4 40.5 0 30.1-19.7 42.2-47.5 42.2h-79v-82.7zm83.3 233.7H77.9V272h84.9c34.3 0 56 14.3 56 50.6 0 35.8-25.9 47-57.6 47zm358.5-240.7H376V94h143.7v34.9zM576 305.2c0-75.9-44.4-139.2-124.9-139.2-78.2 0-131.3 58.8-131.3 135.8 0 79.9 50.3 134.7 131.3 134.7 61.3 0 101-27.6 120.1-86.3H509c-6.7 21.9-34.3 33.5-55.7 33.5-41.3 0-63-24.2-63-65.3h185.1c.3-4.2.6-8.7.6-13.2zM390.4 274c2.3-33.7 24.7-54.8 58.5-54.8 35.4 0 53.2 20.8 56.2 54.8H390.4z"/></svg></a>
+          
           <a href="@@INSTAGRAM@@" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a>
           <a class="pg" href="#/playground" aria-label="Playground"><svg viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></a>
         </div></div>
@@ -1118,8 +1122,8 @@ button.card:hover .media video{transform:scale(1.035)}
         <div><h5>Available for thoughtful work</h5><p class="s">Full-time roles, freelance projects and brand refreshes.</p>
           <form class="nl" id="nl"><input type="text" placeholder="Tell me about your project" aria-label="Your message" required><button class="btn dark sm" type="submit">Send</button></form></div>
         <div class="cols">
-          <div><a href="#/">Home</a><a href="#/projects">Projects</a><a href="#/about">About <span class="tag">Open to work</span></a><a href="#/playground">Playground</a><a href="mailto:@@EMAIL@@">Contact</a></div>
-          <div><a href="#/projects/ctiks">CTIKS, IIT Bombay</a><a href="#/projects/prepia">Prepia</a><a href="#/projects/payequity">Pay Equity</a><a href="@@BEHANCE@@" target="_blank" rel="noopener">View more +</a></div>
+          <div><a href="#/">Home</a><a href="#/projects">Projects</a><a href="#/about">About</a><a href="#/playground">Playground</a><a href="mailto:@@EMAIL@@">Contact</a></div>
+          <div><a href="#/projects/ctiks">CTIKS, IIT Bombay</a><a href="#/projects/prepia">Prepia</a><a href="#/projects/payequity">Pay Equity</a></div>
         </div>
         <div><p class="eyebrow">Where I am</p><div class="clk"><div class="face" id="face"><i class="h"></i><i class="m"></i><i class="s"></i></div><div><div class="t" id="time">--:--</div><div class="c"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="4" fill="#FF9933"/><rect y="4" width="18" height="4" fill="#fff"/><rect y="8" width="18" height="4" fill="#138808"/><circle cx="9" cy="6" r="1.45" fill="none" stroke="#000080" stroke-width=".55"/></svg>India · IST</div></div></div></div>
       </div>
@@ -1279,7 +1283,7 @@ const jr=r=>`<div class="jr"><span class="lg" style="background:${r.color}">${r.
 $('#abExp').innerHTML=A.experience.map(jr).join('');$('#abEdu').innerHTML=A.education.map(jr).join('');
 const SC=['#e9e1ff','#dcefff','#dcf5e5','#ffefd6','#ffe2ef'];
 $('#abSteps').innerHTML=A.steps.map((s,i)=>`<li class="card rv" style="--c:${SC[i%5]}"><i></i><b>${String(i+1).padStart(2,'0')}</b>${esc(s)}</li>`).join('');
-$('#abPh3').innerHTML=A.outside.map(x=>`<figure class="apol"><img src="${x.img}" alt="${esc(x.caption)}" loading="lazy"><span>${esc(x.caption)}</span></figure>`).join('');
+$('#abPh3').innerHTML='<div class="apst">'+A.outside.map(x=>`<figure class="apol"><img src="${x.img}" alt="${esc(x.caption)}" loading="lazy"><span>${esc(x.caption)}</span></figure>`).join('')+'</div>';
 
 /* ---------- one preview for every picture ---------- */
 const lb=$('#lbx'),im=$('#lbxi'),lbw=$('#lbxw'),vd=$('#lbxv');
