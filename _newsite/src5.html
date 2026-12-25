@@ -727,6 +727,7 @@ a.card:hover .cauto img,button.cauto:hover img{transform:none}
 .strip-t{display:flex;gap:18px;width:max-content;will-change:transform}
 .sc{flex:none;width:clamp(216px,21vw,288px)}
 .sc .media{aspect-ratio:4/5}
+.sc.l{width:calc((clamp(216px,21vw,288px) - 2*var(--in))*1.5625 + 2*var(--in))}.sc.l .media{aspect-ratio:5/4}
 .sc .media img,.sc .media video{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;transition:transform .9s var(--ease)}
 button.card:hover .media video{transform:scale(1.035)}
 .sc.fit .media img{object-fit:contain}
@@ -1230,7 +1231,7 @@ const PGALL=D.pg.design.concat(D.pg.ai);const rePg=[masonry($('#pgd'),PGALL,'d')
 {const box=$('#strip'),tr=$('#stripT'),L=D.strip||[];
 if(box&&L.length){
  /* a picture that is not 4:5 shows whole, on its own edge colour */
- const SP=32,card=(x,i,dup)=>{const t=esc(x.title);return `<button class="card pc sc${x.bg?' fit':''}" type="button" data-set="s" data-i="${i}"${dup?' aria-hidden="true" tabindex="-1"':''} aria-label="Preview ${t}"><span class="go">${EXP}</span><span class="media"${x.bg?` style="background:${x.bg}"`:''}>${x.video
+ const SP=32,card=(x,i,dup)=>{const t=esc(x.title);return `<button class="card pc sc${x.bg?' fit':''}${x.l?' l':''}" type="button" data-set="s" data-i="${i}"${dup?' aria-hidden="true" tabindex="-1"':''} aria-label="Preview ${t}"><span class="go">${EXP}</span><span class="media"${x.bg?` style="background:${x.bg}"`:''}>${x.video
   ?`<video muted loop playsinline preload="none" poster="${x.img}" src="${x.video}" aria-label="${t}"></video>`
   :`<img src="${x.img}" alt="${t}" loading="lazy" draggable="false">`}</span></button>`};
  const one=L.map((x,i)=>card(x,i,false)).join(''),dup=L.map((x,i)=>card(x,i,true)).join('');

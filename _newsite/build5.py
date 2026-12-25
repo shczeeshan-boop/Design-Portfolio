@@ -215,7 +215,7 @@ src=src.replace('@@CSTPL@@',CSTPL).replace('@@CTA@@',CTA)
 def _edge(n):
     from PIL import Image
     im=Image.open(A+n).convert('RGB');w,h=im.size;r=h/w
-    if abs(r-1.25)<.03: return ''
+    if abs(r-1.25)<.03 or abs(r-.8)<.03: return ''
     def avg(box):
         c=im.crop(box).resize((1,1),Image.BOX).getpixel((0,0));return 'rgb(%d,%d,%d)'%c
     if r<1.25: return 'linear-gradient(180deg,%s,%s)'%(avg((0,0,w,3)),avg((0,h-3,w,h)))
@@ -224,7 +224,10 @@ def _name(path):
     n=path.split('/')[-1]
     n={'cs_dm_book.jpg':'s_book.webp','cpd.jpg':'sv_build.webp','cs_pe_after.webp':'sv_redesign.webp','cs_dm_cover.jpg':'sv_brand.webp'}.get(n,n)
     return re.sub(r'\.(jpg|png)$','.webp',n)
-DATA['strip']=[dict(img=img(x['image']),title=x['title'],cat=x['category'],brief=x['brief'],bg=_edge(_name(x['image']))) for x in pg['design']]
+def _land(n):
+    from PIL import Image
+    w,h=Image.open(A+n).size; return w>h
+DATA['strip']=[dict(img=img(x['image']),title=x['title'],cat=x['category'],brief=x['brief'],bg=_edge(_name(x['image'])),l=_land(_name(x['image']))) for x in pg['design']]
 js=json.dumps(DATA,ensure_ascii=False).replace('</','<\\/')
 src=src.replace('@@DATA@@',js)
 for k,v in {'EMAIL':st['email'],'RESUME':st['resume'],'LINKEDIN':st['linkedin'],'INSTAGRAM':st['instagram'],'BEHANCE':st['behance']}.items():
