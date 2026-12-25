@@ -35,12 +35,12 @@ head=('<link rel="canonical" href="https://zeeshandesign.space/">'
  '<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">'
  '<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">'
  '<meta property="og:type" content="website"><meta property="og:url" content="https://zeeshandesign.space/">'
- '<meta property="og:title" content="Mohammad Zeeshan · Product &amp; UX/UI Designer">'
- '<meta property="og:description" content="Mohammad Zeeshan is a product and UX/UI designer in Chandigarh. Case studies for IIT Bombay, Prepia, Pay Equity and BeenAround, plus UI experiments from between projects.">'
+ '<meta property="og:title" content="Mohammad Zeeshan · UX/UI Designer">'
+ '<meta property="og:description" content="Mohammad Zeeshan is a UX/UI designer in Chandigarh. Case studies for IIT Bombay, Prepia, Pay Equity and BeenAround, plus UI experiments from between projects.">'
  '<meta property="og:image" content="https://zeeshandesign.space/assets/og.jpg">'
  '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
  '<meta name="twitter:card" content="summary_large_image">')
-anchor='<meta name="description" content="Mohammad Zeeshan is a product and UX/UI designer in Chandigarh. Case studies for IIT Bombay, Prepia, Pay Equity and BeenAround, plus UI experiments from between projects.">'
+anchor='<meta name="description" content="Mohammad Zeeshan is a UX/UI designer in Chandigarh. Case studies for IIT Bombay, Prepia, Pay Equity and BeenAround, plus UI experiments from between projects.">'
 assert out.count(anchor)==1
 out=out.replace(anchor,anchor+head)
 # visitor stats (Google Analytics 4): page views are sent by the site's own router (send_page_view:false),

@@ -244,5 +244,12 @@ def rep(m):
     return uri(f)
 out=re.sub(r'@@([\w.\-]+)@@',rep,src)
 assert '@@' not in out, re.findall(r'@@[^@]{0,30}@@',out)[:3]
+# every picture outside the scripts loads when it comes near the screen, and decodes off the main thread
+def _lazy(html):
+    parts=re.split(r'(<script\b.*?</script>)',html,flags=re.S)
+    for k in range(0,len(parts),2):
+        parts[k]=re.sub(r'<img(?![^>]*\bloading=)','<img loading="lazy" decoding="async"',parts[k])
+    return ''.join(parts)
+out=_lazy(out)
 p='/home/claude/variation/out/Zeeshan-Portfolio-Final-2.html'
 open(p,'w',encoding='utf-8').write(out); print(p,len(out)//1024,'KB')

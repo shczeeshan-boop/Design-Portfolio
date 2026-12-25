@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mohammad Zeeshan · Product &amp; UX/UI Designer</title>
-<meta name="description" content="Mohammad Zeeshan is a product and UX/UI designer in Chandigarh. Case studies for IIT Bombay, Prepia, Pay Equity and BeenAround, plus UI experiments from between projects.">
+<title>Mohammad Zeeshan · UX/UI Designer</title>
+<meta name="description" content="Mohammad Zeeshan is a UX/UI designer in Chandigarh. Case studies for IIT Bombay, Prepia, Pay Equity and BeenAround, plus UI experiments from between projects.">
 <style>
 @font-face{font-family:"Figtree";src:url(@@figtree-latin-wght-normal.woff2@@) format("woff2");font-weight:300 900;font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url(@@instrument-serif-latin-400-normal.woff2@@) format("woff2");font-weight:400;font-display:swap}
@@ -884,6 +884,13 @@ button.card:hover .media video{transform:scale(1.035)}
 .lc .media img,a.card.lc:hover .media img{transform:none!important;transition:none}
 .phone.plain .scr{border-radius:26px}
 .soon{cursor:default}
+@media (hover:none) and (pointer:coarse),(max-width:767px){
+ *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .frost{background:rgba(255,255,255,.92)}.hd.solid{background:rgba(245,245,242,.97)}.chn{background:rgba(250,250,247,.97)}
+ .see{background:rgba(255,255,255,.92)}.drop{background:#fafaf7}.lbx{background:rgba(18,18,12,.92)}.pxw i{background:rgba(255,255,255,.5)}
+ .rv{opacity:1;transform:none;transition:none}
+}
+@media(max-width:767px){main[data-page="projects"] .pb-r{display:none}}
 [data-live][data-show="Product"]>[data-k="Website"],[data-live][data-show="Website"]>[data-k="Product"]{display:none}
 .soonb{position:absolute;top:20px;right:20px;z-index:3;padding:7px 10px;border-radius:8px;background:var(--bg);box-shadow:0 0 0 .8px rgba(32,32,32,.1),inset 0 1.5px 0 #fff;font:400 11px/1 var(--mono);letter-spacing:.04em;color:var(--mute)}
 .lc .soonb{top:auto;bottom:calc(var(--in) + 12px);right:calc(var(--in) + 12px)}
@@ -915,7 +922,7 @@ button.card:hover .media video{transform:scale(1.035)}
   <div class="wrap hero-g">
     <div class="hero-in stagger" data-fade>
       <h1>I design apps and websites people understand on the first try.</h1>
-      <p class="sub">I'm Zeeshan, a product and UX/UI designer in Chandigarh. I started out making shop banners in a printing press. Today I design apps, websites and brands, with 1.5 years in the industry.</p>
+      <p class="sub">I'm Zeeshan, a UX/UI designer in Chandigarh. I started out making shop banners in a printing press. Today I design apps, websites and brands, with 1.5 years in the industry.</p>
       <div class="acts">
         <a class="btn dark" href="#work">See my work <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a>
         <a class="btn light" href="@@RESUME@@" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>View resume</a>
@@ -957,7 +964,7 @@ button.card:hover .media video{transform:scale(1.035)}
       </div>
     </div></div>
     <div class="card rv"><div class="panel">
-      <div class="mecard frost"><img src="@@me_pol.webp@@" alt="Mohammad Zeeshan"><div><b>Mohammad Zeeshan</b><small>Product &amp; UX/UI Designer · Chandigarh</small><span class="okc"><i></i>Open to work</span></div></div>
+      <div class="mecard frost"><img src="@@me_pol.webp@@" alt="Mohammad Zeeshan"><div><b>Mohammad Zeeshan</b><small>UX/UI Designer · Chandigarh</small><span class="okc"><i></i>Open to work</span></div></div>
       <div class="hjl frost">
         <div class="h">Journey<span>4 stops</span></div>
         <div class="jrow"><span class="av ico"><img src="@@dm_icon.webp@@" alt="DigiMantra"></span><span class="tx"><b>UX/UI Designer</b><small>DigiMantra</small></span><span class="tg2"><span style="background:rgba(61,143,227,.12);color:#2c6fb5"><i></i>Full-time</span><time>2025 – 2026</time></span></div>
@@ -1025,7 +1032,7 @@ button.card:hover .media video{transform:scale(1.035)}
 <section class="band pband" data-band data-base="0.16">
   <div class="hero-bg" aria-hidden="true"></div><canvas class="glow" aria-hidden="true"></canvas>
   <div class="wrap pb-in stagger" data-fade>
-    <div class="pb-l"><p class="eyebrow">About</p><h1>Hi, I'm Zeeshan.</h1><p class="sub">Product and UX/UI designer in Chandigarh. I started in a printing press and never stopped asking why things work.</p></div>
+    <div class="pb-l"><p class="eyebrow">About</p><h1>Hi, I'm Zeeshan.</h1><p class="sub">UX/UI designer in Chandigarh. I started in a printing press and never stopped asking why things work.</p></div>
     <div class="pb-r"><div class="tgs" id="abTags"></div></div>
   </div>
   <canvas class="px" aria-hidden="true"></canvas>
@@ -1176,7 +1183,7 @@ if(box&&L.length){
  /* a picture that is not 4:5 shows whole, on its own edge colour */
  const SP=32,card=(x,i,dup)=>{const t=esc(x.title);return `<button class="card pc sc${x.bg?' fit':''}${x.l?' l':''}" type="button" data-set="s" data-i="${i}"${dup?' aria-hidden="true" tabindex="-1"':''} aria-label="Preview ${t}"><span class="go">${EXP}</span><span class="media"${x.bg?` style="background:${x.bg}"`:''}>${x.video
   ?`<video muted loop playsinline preload="none" poster="${x.img}" src="${x.video}" aria-label="${t}"></video>`
-  :`<img src="${x.img}" alt="${t}" loading="lazy" draggable="false">`}</span></button>`};
+  :`<img src="${x.img}" alt="${t}" decoding="async" draggable="false">`}</span></button>`};
  const one=L.map((x,i)=>card(x,i,false)).join(''),dup=L.map((x,i)=>card(x,i,true)).join('');
  tr.innerHTML=one+dup;
  let W=0,x=0,v=0,tv=RM?0:SP,last=0,raf=0,vis=false,dr=null,moved=false,hold=false,kb=false;
@@ -1278,6 +1285,7 @@ if(!RM&&matchMedia('(pointer:fine)').matches)document.addEventListener('pointerm
 const I_LR='<svg viewBox="0 0 24 24"><path d="m9 6-6 6 6 6"/><path d="m15 6 6 6-6 6"/></svg>';
 function autoFit(m){$$('.cauto',m).forEach(v=>{const i=v.querySelector('img');if(!i||!i.naturalWidth||!v.clientHeight)return;const d=Math.max(0,i.offsetHeight-v.clientHeight+(i.offsetTop||0));i.style.setProperty('--d',-d+'px');i.style.setProperty('--t',Math.max(10,d/(+v.dataset.speed||60)).toFixed(1)+'s')})}
 function buildCS(slug){const m=$(`main[data-page="cs-${slug}"]`);if(m.dataset.built)return m;const t=$('#tpl-'+slug);m.appendChild(t.content.cloneNode(true));m.dataset.built=1;
+  $$('.cstrip img',m).forEach(i=>{i.loading='eager'});  /* strips slide sideways, so their pictures load up front */
  const SEQ=Object.keys(CTS),other=SEQ[(SEQ.indexOf(slug)+1)%SEQ.length];m.querySelector('.ow').innerHTML=lcard(CTS[other]);
  $$('.cstrip .tr',m).forEach(tr=>{[...tr.children].forEach((c,i)=>{const k=c.cloneNode(true);k.setAttribute('aria-hidden','true');k.tabIndex=-1;k.dataset.zr=i;tr.appendChild(k)})});
  $$('.ccmp',m).forEach(c=>{const r=c.querySelector('input');let drag=false,used=false;const setp=v=>{v=Math.max(0,Math.min(100,v));c.style.setProperty('--p',v+'%');r.value=Math.round(v)};const at=e=>{const b=c.getBoundingClientRect();setp((e.clientX-b.left)/b.width*100)};
@@ -1717,7 +1725,7 @@ function tick(){const [h,m,s]=fmt.format(new Date()).split(':').map(Number);$('#
 tick();setInterval(tick,1000);
 
 /* ---------- pages ---------- */
-const TITLES={home:'Mohammad Zeeshan · Product & UX/UI Designer',projects:'Projects · Mohammad Zeeshan',playground:'Playground · Mohammad Zeeshan',about:'About · Mohammad Zeeshan','cs-ctiks':'CTIKS, IIT Bombay · Case study · Mohammad Zeeshan','cs-payequity':'Pay Equity · Case study · Mohammad Zeeshan','cs-prepia':'Prepia · Case study · Mohammad Zeeshan','cs-beenaround':'BeenAround · Case study · Mohammad Zeeshan'};
+const TITLES={home:'Mohammad Zeeshan · UX/UI Designer',projects:'Projects · Mohammad Zeeshan',playground:'Playground · Mohammad Zeeshan',about:'About · Mohammad Zeeshan','cs-ctiks':'CTIKS, IIT Bombay · Case study · Mohammad Zeeshan','cs-payequity':'Pay Equity · Case study · Mohammad Zeeshan','cs-prepia':'Prepia · Case study · Mohammad Zeeshan','cs-beenaround':'BeenAround · Case study · Mohammad Zeeshan'};
 function show(pg){if(pg===cur)return false;cur=pg;if(pg.startsWith('cs-'))buildCS(pg.slice(3));
  $$('main[data-page]').forEach(x=>x.hidden=x.dataset.page!==pg);document.title=TITLES[pg];
  const nv=pg.startsWith('cs-')?'projects':pg;$$('[data-nav]').forEach(a=>{const on=a.dataset.nav===nv;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
@@ -1726,7 +1734,7 @@ function show(pg){if(pg===cur)return false;cur=pg;if(pg.startsWith('cs-'))buildC
  onScroll();watch();media();return true}
 function route(){const h=location.hash,m=h.match(/^#\/(?:(projects|playground|about)(?:\/(ctiks|payequity|prepia|beenaround))?)?\/?$/);drop.classList.remove('open');
  if(!m&&h.length>1){const t=document.getElementById(h.slice(1));if(t){const mm=t.closest('main');if(mm)show(mm.dataset.page);requestAnimationFrame(()=>t.scrollIntoView({behavior:'smooth'}))}return}
- const pg=m&&m[2]?'cs-'+m[2]:(m&&m[1])||'home';show(pg);scrollTo({top:0,behavior:'instant'});pageview('/'+[m&&m[1],m&&m[2]].filter(Boolean).join('/'))}
+ const pg=m&&m[2]?'cs-'+m[2]:(m&&m[1])||'home';show(pg);window.scrollTo(0,0);pageview('/'+[m&&m[1],m&&m[2]].filter(Boolean).join('/'))}
 /* visitor stats (Google Analytics): one clean page view per page (/, /projects, /projects/ctiks ...); gtag exists only on the live domain */
 const PV={last:'',ref:''};function pageview(path){if(path===PV.last)return;PV.last=path;if(typeof window.gtag!=='function')return;
  const loc=location.origin+path+location.search,p={page_location:loc,page_title:document.title};if(PV.ref)p.page_referrer=PV.ref;PV.ref=loc;
