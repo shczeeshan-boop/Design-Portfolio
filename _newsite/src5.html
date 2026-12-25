@@ -1038,13 +1038,11 @@ button.card:hover .media video{transform:scale(1.035)}
   <div class="hero-bg" aria-hidden="true"></div><canvas class="glow" aria-hidden="true"></canvas>
   <div class="wrap pb-in stagger" data-fade>
     <div class="pb-l"><p class="eyebrow">Playground</p><h1>Experiments &amp; side quests</h1><p class="sub">UI shots, brand bits and AI experiments.</p></div>
-    <div class="pb-r"><div class="seg" role="tablist" aria-label="Playground"><button class="sg on" type="button" role="tab" aria-selected="true" data-t="0">Design experiments <span class="n" id="pn0"></span></button><button class="sg" type="button" role="tab" aria-selected="false" data-t="1">AI experiments <span class="n" id="pn1"></span></button></div></div>
   </div>
   <canvas class="px" aria-hidden="true"></canvas>
 </section>
 <section class="sec1"><div class="wrap">
   <div class="pgrid" id="pgd"></div>
-  <div class="pgrid" id="pga" hidden></div>
   <p class="psoon">More to come soon…</p>
 </div></section>
 <section class="sec"><div class="wrap">@@CTA@@</div></section>
@@ -1227,10 +1225,7 @@ function masonry(box,list,set){box.innerHTML=list.map((x,i)=>`<button class="car
   tiles.forEach(t=>{const k=hs.indexOf(Math.min(...hs));cs[k].appendChild(t);hs[k]+=ar(t)+.1});box.replaceChildren(...cs)};
  tiles.forEach(t=>t.querySelector('img').addEventListener('load',()=>requestAnimationFrame(()=>pack(true)),{once:true}));
  addEventListener('resize',()=>pack(false));pack(true);return()=>pack(true)}
-const rePg=[masonry($('#pgd'),D.pg.design,'d'),masonry($('#pga'),D.pg.ai,'a')];
-$('#pn0').textContent=D.pg.design.length;$('#pn1').textContent=D.pg.ai.length;
-$$('[data-t]').forEach(b=>b.addEventListener('click',()=>{const t=+b.dataset.t;$$('[data-t]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});$('#pgd').hidden=t!==0;$('#pga').hidden=t!==1;rePg[t]()}));
-
+const PGALL=D.pg.design.concat(D.pg.ai);const rePg=[masonry($('#pgd'),PGALL,'d')];
 /* ---------- UI shot strip: drifts left, waits under the pointer, drag or swipe to browse ---------- */
 {const box=$('#strip'),tr=$('#stripT'),L=D.strip||[];
 if(box&&L.length){
@@ -1287,7 +1282,7 @@ $('#abPh3').innerHTML='<div class="apst">'+A.outside.map(x=>`<figure class="apol
 
 /* ---------- one preview for every picture ---------- */
 const lb=$('#lbx'),im=$('#lbxi'),lbw=$('#lbxw'),vd=$('#lbxv');
-const SETS={d:D.pg.design,a:D.pg.ai,s:D.strip||[],l:D.life.map(x=>({img:x.img,title:x.caption,cat:'Beyond work',brief:x.bubble}))};let set=[],idx=0,last=null,mode='';
+const SETS={d:PGALL,a:D.pg.ai,s:D.strip||[],l:D.life.map(x=>({img:x.img,title:x.caption,cat:'Beyond work',brief:x.bubble}))};let set=[],idx=0,last=null,mode='';
 const fill=()=>{const x=set[idx];if(x.video){im.hidden=true;vd.hidden=false;vd.poster=x.img;if(vd.getAttribute('src')!==x.video)vd.src=x.video;vd.play().catch(()=>{})}else{vd.pause();vd.hidden=true;vd.removeAttribute('src');im.hidden=false}im.src=x.img;im.alt=x.title;$('#lbxt').textContent=x.title;$('#lbxg').textContent=x.cat||'';$('#lbxd').textContent=x.brief||'';$('#lbxn').textContent=`${idx+1} / ${set.length}`;$('#lbxp').hidden=$('#lbxnx').hidden=set.length<2;
  lb.classList.toggle('small',mode==='l');lbw.scrollTop=0;const chk=()=>lb.classList.toggle('tall',!x.video&&im.naturalHeight/im.naturalWidth>1.9);im.complete?chk():im.onload=chk};
 const go=d=>{idx=(idx+d+set.length)%set.length;im.style.opacity=vd.style.opacity=0;setTimeout(()=>{fill();im.style.opacity=vd.style.opacity=1},150)};
